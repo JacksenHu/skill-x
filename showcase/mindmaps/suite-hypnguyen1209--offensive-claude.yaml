@@ -1,0 +1,24 @@
+root: hypnguyen1209/offensive-claude
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (22)
+      - label: 红队渗透与漏洞利用 (11)
+      - label: 恶意样本与载荷分析 (2)
+      - label: 蓝队取证与威胁狩猎 (1)
+  - label: 代表技能
+    children:
+      - label: 活动目录(AD)（active-directory-at
+      - label: 样本与载荷分析：advanced-redteam-ops
+      - label: 逆向分析：ai-agent-redteam
+      - label: 红队渗透与审计：ai-security
+  - label: 接入与合规
+    children:
+      - label: 精选 38 / 共 38 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

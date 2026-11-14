@@ -1,0 +1,24 @@
+root: briiirussell/cybersecurity-skills
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (34)
+      - label: 红队渗透与漏洞利用 (4)
+      - label: 安全防御与对抗规避 (3)
+      - label: 蓝队取证与威胁狩猎 (1)
+  - label: 代表技能
+    children:
+      - label: 软件供应链安全（agent-supply-chain-a
+      - label: 逆向分析：ai-risk-management
+      - label: 红队渗透与审计：api-audit
+      - label: 逆向分析：breach-patterns
+  - label: 接入与合规
+    children:
+      - label: 精选 42 / 共 42 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

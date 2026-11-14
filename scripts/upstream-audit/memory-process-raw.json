@@ -1,0 +1,920 @@
+{
+ "generatedAt": "2026-10-17",
+ "count": 62,
+ "candidates": [
+  {
+   "full_name": "Dujltqzv/Some-Many-Books",
+   "description": "个人收藏书籍列表　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+   "stars": 24870,
+   "language": null,
+   "license": "",
+   "pushed_at": "2026-06-18",
+   "topics": [],
+   "html_url": "https://github.com/Dujltqzv/Some-Many-Books"
+  },
+  {
+   "full_name": "ufrisk/pcileech",
+   "description": "Direct Memory Access (DMA) Attack Software",
+   "stars": 7953,
+   "language": "C",
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-10-05",
+   "topics": [],
+   "html_url": "https://github.com/ufrisk/pcileech"
+  },
+  {
+   "full_name": "open-sdr/openwifi",
+   "description": "open-source IEEE 802.11 WiFi baseband FPGA (chip) design: driver, software",
+   "stars": 4842,
+   "language": "C",
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-09-21",
+   "topics": [
+    "802-11",
+    "ad9361",
+    "analog-devices",
+    "csma",
+    "dma",
+    "fpga",
+    "hardware",
+    "hls",
+    "ieee80211",
+    "linux",
+    "mac80211",
+    "ofdm"
+   ],
+   "html_url": "https://github.com/open-sdr/openwifi"
+  },
+  {
+   "full_name": "ufrisk/MemProcFS",
+   "description": "MemProcFS",
+   "stars": 4374,
+   "language": "C",
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-10-05",
+   "topics": [],
+   "html_url": "https://github.com/ufrisk/MemProcFS"
+  },
+  {
+   "full_name": "HyperDbg/HyperDbg",
+   "description": "State-of-the-art native debugging tools",
+   "stars": 4138,
+   "language": "C",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-07",
+   "topics": [
+    "anti-debug",
+    "anti-debugging",
+    "anti-virtualization",
+    "binary-analysis",
+    "debug",
+    "debugger",
+    "debugging",
+    "debugging-tool",
+    "ept",
+    "game-security",
+    "hook",
+    "hyperdbg"
+   ],
+   "html_url": "https://github.com/HyperDbg/HyperDbg"
+  },
+  {
+   "full_name": "cirosantilli/china-dictatorship",
+   "description": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends who live in China and have real name on ac",
+   "stars": 3273,
+   "language": "HTML",
+   "license": "CC-BY-SA-4.0",
+   "pushed_at": "2026-02-05",
+   "topics": [
+    "996",
+    "censorship",
+    "censorship-circumvention",
+    "china",
+    "china-dictatorship",
+    "chinese-communist-party",
+    "covid-19",
+    "covid-19-china",
+    "dictator",
+    "dictatorship",
+    "falun-gong",
+    "gfw"
+   ],
+   "html_url": "https://github.com/cirosantilli/china-dictatorship"
+  },
+  {
+   "full_name": "gege-circle/.github",
+   "description": "这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community place for Gege circle lovers, mainly discusses anime, games, technology, lifing and other t",
+   "stars": 2048,
+   "language": null,
+   "license": "",
+   "pushed_at": "2025-10-04",
+   "topics": [
+    "a-soul",
+    "acfun",
+    "bilibili",
+    "china",
+    "gege-circle",
+    "message-board",
+    "vtuber",
+    "vup"
+   ],
+   "html_url": "https://github.com/gege-circle/.github"
+  },
+  {
+   "full_name": "ufrisk/pcileech-fpga",
+   "description": "FPGA modules used together with the PCILeech Direct Memory Access (DMA) Attack Software",
+   "stars": 1836,
+   "language": "Verilog",
+   "license": "",
+   "pushed_at": "2026-04-08",
+   "topics": [],
+   "html_url": "https://github.com/ufrisk/pcileech-fpga"
+  },
+  {
+   "full_name": "Tokeii0/LovelyMem",
+   "description": "基于Memprocfs和Volatility的可视化内存取证工具",
+   "stars": 1760,
+   "language": "TypeScript",
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-08-10",
+   "topics": [
+    "ctf",
+    "ctftools",
+    "memprocfs",
+    "volatility",
+    "volatility3"
+   ],
+   "html_url": "https://github.com/Tokeii0/LovelyMem"
+  },
+  {
+   "full_name": "Silverr12/DMA-CFW-Guide",
+   "description": "Detailed Instructions on the creation of custom/modified DMA (attack) Firmware based on pcileech-fpga",
+   "stars": 1060,
+   "language": null,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-09-19",
+   "topics": [],
+   "html_url": "https://github.com/Silverr12/DMA-CFW-Guide"
+  },
+  {
+   "full_name": "kyleavery/AceLdr",
+   "description": "Cobalt Strike UDRL for memory scanner evasion.",
+   "stars": 1033,
+   "language": "C",
+   "license": "MIT",
+   "pushed_at": "2024-06-04",
+   "topics": [],
+   "html_url": "https://github.com/kyleavery/AceLdr"
+  },
+  {
+   "full_name": "Gbps/gbhv",
+   "description": "Simple x86-64 VT-x Hypervisor with EPT Hooking",
+   "stars": 985,
+   "language": "C",
+   "license": "CC-BY-4.0",
+   "pushed_at": "2023-04-24",
+   "topics": [],
+   "html_url": "https://github.com/Gbps/gbhv"
+  },
+  {
+   "full_name": "open-sdr/openwifi-hw",
+   "description": "open-source IEEE 802.11 WiFi baseband FPGA (chip) design: FPGA, hardware",
+   "stars": 912,
+   "language": "Verilog",
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-10-13",
+   "topics": [
+    "ad9361",
+    "analog-devices",
+    "csma",
+    "dma",
+    "fpga",
+    "hardware",
+    "hls",
+    "ieee80211",
+    "linux",
+    "mac80211",
+    "ofdm",
+    "rtl"
+   ],
+   "html_url": "https://github.com/open-sdr/openwifi-hw"
+  },
+  {
+   "full_name": "Cr4sh/s6_pcie_microblaze",
+   "description": "PCI Express DIY hacking toolkit for Xilinx SP605. This repository is also home of Hyper-V Backdoor and Boot Backdoor, check readme for links and info",
+   "stars": 891,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2026-03-07",
+   "topics": [
+    "backdoor",
+    "dma",
+    "fpga",
+    "hyper-v",
+    "hypervisor",
+    "kernel",
+    "microblaze",
+    "pci-e",
+    "rootkit",
+    "uefi",
+    "xilinx"
+   ],
+   "html_url": "https://github.com/Cr4sh/s6_pcie_microblaze"
+  },
+  {
+   "full_name": "noahware/hyper-reV",
+   "description": "memory introspection and reverse engineering hypervisor powered by leveraging Hyper-V",
+   "stars": 806,
+   "language": "C++",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-07-24",
+   "topics": [
+    "amd",
+    "debugger",
+    "ept",
+    "hyper-rev",
+    "hyper-v",
+    "hyperv",
+    "hypervisor",
+    "intel",
+    "npt",
+    "reverse-engineering",
+    "windows"
+   ],
+   "html_url": "https://github.com/noahware/hyper-reV"
+  },
+  {
+   "full_name": "ekknod/pcileech-wifi",
+   "description": "pcileech-fpga with wireless card emulation",
+   "stars": 794,
+   "language": "Verilog",
+   "license": "",
+   "pushed_at": "2024-05-28",
+   "topics": [],
+   "html_url": "https://github.com/ekknod/pcileech-wifi"
+  },
+  {
+   "full_name": "LETHAL-FORENSICS/MemProcFS-Analyzer",
+   "description": "MemProcFS-Analyzer - Automated Forensic Analysis of Windows Memory Dumps for DFIR",
+   "stars": 740,
+   "language": "PowerShell",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-08-31",
+   "topics": [
+    "dfir",
+    "digital-forensics",
+    "incident-response",
+    "live-response",
+    "memory-forensics",
+    "memprocfs",
+    "powershell"
+   ],
+   "html_url": "https://github.com/LETHAL-FORENSICS/MemProcFS-Analyzer"
+  },
+  {
+   "full_name": "Metick/DMALibrary",
+   "description": "Simple but extensive library for DMA users, made for gamehacking",
+   "stars": 715,
+   "language": "C",
+   "license": "MIT",
+   "pushed_at": "2025-04-09",
+   "topics": [
+    "cheat",
+    "cpp",
+    "dma",
+    "gamehacking",
+    "hack",
+    "library",
+    "pcileech"
+   ],
+   "html_url": "https://github.com/Metick/DMALibrary"
+  },
+  {
+   "full_name": "JPShag/PCILeech-DMA-Firmware",
+   "description": "The last Pcileech DMA CFW guide you will ever need. Sponsored by DMAPolice.com",
+   "stars": 649,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2026-07-17",
+   "topics": [
+    "arbor",
+    "chinese",
+    "dma",
+    "dmafw",
+    "emulation",
+    "firmware",
+    "fpga",
+    "full-emu",
+    "hardware",
+    "pci",
+    "pcie",
+    "pcileech"
+   ],
+   "html_url": "https://github.com/JPShag/PCILeech-DMA-Firmware"
+  },
+  {
+   "full_name": "Idov31/Cronos",
+   "description": "PoC for a sleep obfuscation technique leveraging waitable timers to evade memory scanners.",
+   "stars": 629,
+   "language": "C",
+   "license": "GPL-3.0",
+   "pushed_at": "2023-09-26",
+   "topics": [
+    "assembly",
+    "c",
+    "cyber-security",
+    "cybersecurity",
+    "encryption",
+    "evasion",
+    "infosec",
+    "red-team",
+    "redteam",
+    "windows"
+   ],
+   "html_url": "https://github.com/Idov31/Cronos"
+  },
+  {
+   "full_name": "btbd/umap",
+   "description": "UEFI bootkit for driver manual mapping",
+   "stars": 606,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2024-01-01",
+   "topics": [],
+   "html_url": "https://github.com/btbd/umap"
+  },
+  {
+   "full_name": "bperez77/xilinx_axidma",
+   "description": "A zero-copy Linux driver and a userspace interface library for Xilinx's AXI DMA and VDMA IP blocks. These serve as bridges for communication between the processing system and FPGA programmable logic f",
+   "stars": 558,
+   "language": "C",
+   "license": "MIT",
+   "pushed_at": "2023-01-12",
+   "topics": [
+    "axi-dma",
+    "axi-vdma",
+    "dma-driver",
+    "driver",
+    "fpga",
+    "fpga-dma",
+    "linux-driver",
+    "userspace-dma",
+    "xilinx",
+    "xilinx-axi-dma",
+    "xilinx-axi-vdma",
+    "zedboard"
+   ],
+   "html_url": "https://github.com/bperez77/xilinx_axidma"
+  },
+  {
+   "full_name": "TheCruZ/Simple-Manual-Map-Injector",
+   "description": "Simple C++ DLL Manual Map Injector For x86 and x64",
+   "stars": 526,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2026-10-15",
+   "topics": [],
+   "html_url": "https://github.com/TheCruZ/Simple-Manual-Map-Injector"
+  },
+  {
+   "full_name": "TheCruZ/EFI_Driver_Access",
+   "description": "Efi Driver Access is a simply project to load a driver during system boot with the idea to give the user kernel access for read/write memory without restrictions",
+   "stars": 519,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2023-01-08",
+   "topics": [],
+   "html_url": "https://github.com/TheCruZ/EFI_Driver_Access"
+  },
+  {
+   "full_name": "SamuelTulach/memhv",
+   "description": "Minimalistic AMD-V/SVM hypervisor with memory introspection capabilities",
+   "stars": 437,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2025-02-26",
+   "topics": [],
+   "html_url": "https://github.com/SamuelTulach/memhv"
+  },
+  {
+   "full_name": "sercanarga/PCILeechGen",
+   "description": "PCILeech firmware generator tool",
+   "stars": 400,
+   "language": "Go",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-13",
+   "topics": [
+    "dma",
+    "firmware",
+    "pcie",
+    "pcileech",
+    "pcileech-dma",
+    "pcileech-fpga"
+   ],
+   "html_url": "https://github.com/sercanarga/PCILeechGen"
+  },
+  {
+   "full_name": "VollRagm/KernelBypassSharp",
+   "description": "C# Kernel Mode Driver to read and write memory in protected processes",
+   "stars": 388,
+   "language": "C#",
+   "license": "MIT",
+   "pushed_at": "2023-08-03",
+   "topics": [],
+   "html_url": "https://github.com/VollRagm/KernelBypassSharp"
+  },
+  {
+   "full_name": "16SalomonArs/Pcileech-DMA-Firmware-Guide",
+   "description": "A practical DMA firmware development guide that remains relevant in 2026—far better than vague, bloated AI-generated tutorials.(DMA)",
+   "stars": 384,
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-07-20",
+   "topics": [],
+   "html_url": "https://github.com/16SalomonArs/Pcileech-DMA-Firmware-Guide"
+  },
+  {
+   "full_name": "cirosantilli/china-dictatroship-7",
+   "description": "反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件",
+   "stars": 375,
+   "language": "HTML",
+   "license": "CC-BY-SA-4.0",
+   "pushed_at": "2026-02-05",
+   "topics": [],
+   "html_url": "https://github.com/cirosantilli/china-dictatroship-7"
+  },
+  {
+   "full_name": "YouNeverKnow00/Kernelmode-DLL-Injector",
+   "description": "Simple Kernelmode DLL Injector with Manual mapping",
+   "stars": 373,
+   "language": "C++",
+   "license": "",
+   "pushed_at": "2023-11-29",
+   "topics": [],
+   "html_url": "https://github.com/YouNeverKnow00/Kernelmode-DLL-Injector"
+  },
+  {
+   "full_name": "momo5502/hypervisor",
+   "description": "🧪 Intel VT-x type 2 hypervisor with EPT hooking support",
+   "stars": 364,
+   "language": "C++",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-09-01",
+   "topics": [],
+   "html_url": "https://github.com/momo5502/hypervisor"
+  },
+  {
+   "full_name": "zszszszsz/.config",
+   "description": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not set # CONFIG_TARGET_",
+   "stars": 363,
+   "language": "Shell",
+   "license": "MIT",
+   "pushed_at": "2023-10-05",
+   "topics": [],
+   "html_url": "https://github.com/zszszszsz/.config"
+  },
+  {
+   "full_name": "16SalomonArs/Pcileech-DMA-NVMe-VMD",
+   "description": "NVMe firmware featuring real read/write behavior, temperature reporting, and VMD-based device presentation.(DMA)",
+   "stars": 353,
+   "language": "Verilog",
+   "license": "MIT",
+   "pushed_at": "2026-07-17",
+   "topics": [],
+   "html_url": "https://github.com/16SalomonArs/Pcileech-DMA-NVMe-VMD"
+  },
+  {
+   "full_name": "JOKOSAHS/DMA-Pcileech",
+   "description": "DMA-Pcileech-AX200",
+   "stars": 319,
+   "language": "Verilog",
+   "license": "",
+   "pushed_at": "2024-12-04",
+   "topics": [],
+   "html_url": "https://github.com/JOKOSAHS/DMA-Pcileech"
+  },
+  {
+   "full_name": "cirosantilli/cirosantilli",
+   "description": "小粉红小朋友们，新issue 在这儿开： https://github.com/cirosantilli/china-dictatorship/issues # 21世纪新政宣言（2020年4月5曰笫四次修改稿)（2020年6月19曰第七次修改，以下“【】”内文字为非正文内容的说明）20世纪苏联的消亡和东欧的大变革，使这21世纪初的现中国大陆成为世界关注的最主要焦点和影响新世纪文明发展的关键。特别",
+   "stars": 318,
+   "language": "JavaScript",
+   "license": "",
+   "pushed_at": "2026-09-22",
+   "topics": [],
+   "html_url": "https://github.com/cirosantilli/cirosantilli"
+  },
+  {
+   "full_name": "chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020",
+   "description": "NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) competition season. If you are looking for the current season's FTC SDK software, please visit the new and permanent hom",
+   "stars": 316,
+   "language": "Java",
+   "license": "",
+   "pushed_at": "2024-04-12",
+   "topics": [],
+   "html_url": "https://github.com/chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020"
+  },
+  {
+   "full_name": "VoltCyclone/PCILeechFWGenerator",
+   "description": "Automatically generates custom pcileech firmware locally from real pcie devices",
+   "stars": 306,
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "dma",
+    "pcie",
+    "pcileech",
+    "pcileech-fpga",
+    "pcileech-stealth",
+    "security"
+   ],
+   "html_url": "https://github.com/VoltCyclone/PCILeechFWGenerator"
+  },
+  {
+   "full_name": "ShaneK2/inVtero.net",
+   "description": "inVtero.net: A high speed (Gbps) Forensics, Memory integrity & assurance.  Includes offensive & defensive memory capabilities.  Find/Extract processes, hypervisors (including nested) in memory dumps u",
+   "stars": 296,
+   "language": "C#",
+   "license": "AGPL-3.0",
+   "pushed_at": "2023-09-30",
+   "topics": [
+    "attestation",
+    "cloud-computing",
+    "forensics",
+    "hypervisor",
+    "integrity-monitoring",
+    "memory-analysis",
+    "memory-dump",
+    "memory-hacking",
+    "microarchitecture",
+    "patch-management",
+    "reverse-engineering",
+    "secure-hash"
+   ],
+   "html_url": "https://github.com/ShaneK2/inVtero.net"
+  },
+  {
+   "full_name": "IntelSDM/RustDMACheat",
+   "description": "Small DMA Cheat For Rust",
+   "stars": 289,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2024-07-04",
+   "topics": [
+    "cheat",
+    "cpp",
+    "dma",
+    "external",
+    "hack",
+    "pcileech",
+    "rust",
+    "unity"
+   ],
+   "html_url": "https://github.com/IntelSDM/RustDMACheat"
+  },
+  {
+   "full_name": "JasonYANG170/WinProcessHide",
+   "description": "适用于 Windows 10/11 的应用与进程隐藏工具，无需注入 DLL。 | Application and process hiding tool for Windows 10/11, without DLL injection.",
+   "stars": 255,
+   "language": null,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-02",
+   "topics": [
+    "kernel-debugging",
+    "process-hiding",
+    "process-management",
+    "windbg",
+    "windows",
+    "windows-kernel"
+   ],
+   "html_url": "https://github.com/JasonYANG170/WinProcessHide"
+  },
+  {
+   "full_name": "FreeXR/eureka_panther-adreno-gpu-exploit-1",
+   "description": "Our first exploit: a memory corruption vulnerability in the Adreno GPU driver for Eureka/Panther (3/3s) devices, enabling arbitrary kernel memory read/write and privilege escalation.",
+   "stars": 248,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2026-09-25",
+   "topics": [],
+   "html_url": "https://github.com/FreeXR/eureka_panther-adreno-gpu-exploit-1"
+  },
+  {
+   "full_name": "oakboat/HyperCE",
+   "description": "Bypass protection and hide CE via VT-x hypervisor and ept hook to use cheat engine .",
+   "stars": 235,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2025-01-02",
+   "topics": [],
+   "html_url": "https://github.com/oakboat/HyperCE"
+  },
+  {
+   "full_name": "NiaLark/PCILEECH-DMA-FW---3.0-",
+   "description": "基于 pcileech-fpga 的自定义/修改 DMA固件创建的详细说明",
+   "stars": 228,
+   "language": null,
+   "license": "",
+   "pushed_at": "2024-11-28",
+   "topics": [
+    "chinese",
+    "dma",
+    "fpga",
+    "pcileech",
+    "vivado"
+   ],
+   "html_url": "https://github.com/NiaLark/PCILEECH-DMA-FW---3.0-"
+  },
+  {
+   "full_name": "danderfer/Comp_Sci_Sem_2",
+   "description": "According to all known laws of aviation, there is no way that a bee should be able to fly. Its wings are too small to get its fat little body off the ground. The bee, of course, flies anyway. Because ",
+   "stars": 214,
+   "language": "Python",
+   "license": "",
+   "pushed_at": "2023-04-03",
+   "topics": [],
+   "html_url": "https://github.com/danderfer/Comp_Sci_Sem_2"
+  },
+  {
+   "full_name": "mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8",
+   "description": "反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件",
+   "stars": 212,
+   "language": "HTML",
+   "license": "CC-BY-SA-4.0",
+   "pushed_at": "2026-02-05",
+   "topics": [],
+   "html_url": "https://github.com/mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8"
+  },
+  {
+   "full_name": "acageduser/DMA-Attack-Firmware-Customization",
+   "description": "This cybersecurity guide provides a comprehensive approach to hardware obfuscation using LambdaConcept's PCIe Screamer Squirrel DMA board. It is intended for educational and research purposes only.",
+   "stars": 193,
+   "language": null,
+   "license": "MIT",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "arbor",
+    "dma",
+    "pcileech",
+    "visual-studio",
+    "xilinx-vivado"
+   ],
+   "html_url": "https://github.com/acageduser/DMA-Attack-Firmware-Customization"
+  },
+  {
+   "full_name": "rigbetellabs/tortoisebot",
+   "description": "TortoiseBot is an extremely learner-friendly and cost-efficient ROS-based Open-sourced Mobile Robot that is capable of doing Teleoperation, Manual as well as Autonomous Mapping, Navigation, Simulation",
+   "stars": 191,
+   "language": "Makefile",
+   "license": "",
+   "pushed_at": "2026-08-05",
+   "topics": [
+    "galactic",
+    "gazebo",
+    "humble",
+    "jazzy",
+    "navigation",
+    "robot",
+    "robotics",
+    "ros",
+    "ros2",
+    "slam",
+    "turtlebot",
+    "turtlebot3"
+   ],
+   "html_url": "https://github.com/rigbetellabs/tortoisebot"
+  },
+  {
+   "full_name": "Huai-Tian/GeptHooks",
+   "description": "General EPT hook framework for Windows (Windows 10 - 11)",
+   "stars": 185,
+   "language": "C",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-05",
+   "topics": [
+    "ept",
+    "ept-hook",
+    "hypervisor-framework",
+    "kernel-driver",
+    "patchguard-bypass",
+    "security-research",
+    "vmx",
+    "vt-x",
+    "windows-driver"
+   ],
+   "html_url": "https://github.com/Huai-Tian/GeptHooks"
+  },
+  {
+   "full_name": "momo5502/ept-hook-detection",
+   "description": "🪝 Various EPT hook detection approaches",
+   "stars": 160,
+   "language": "C++",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-02-22",
+   "topics": [],
+   "html_url": "https://github.com/momo5502/ept-hook-detection"
+  },
+  {
+   "full_name": "dom0ng/pcileech-wifi-v2",
+   "description": "pcileech-fpga with wireless card emulation (D-Link DWA-556 Xtreme N PCIe Desktop Adapter)",
+   "stars": 157,
+   "language": "Verilog",
+   "license": "",
+   "pushed_at": "2025-05-25",
+   "topics": [],
+   "html_url": "https://github.com/dom0ng/pcileech-wifi-v2"
+  },
+  {
+   "full_name": "Don-No7/Hack-SQL",
+   "description": "-- -- File generated with SQLiteStudio v3.2.1 on Sun Feb 7 14:58:28 2021 -- -- Text encoding used: System -- PRAGMA foreign_keys = off; BEGIN TRANSACTION;  -- Table: Commands CREATE TABLE Commands (Co",
+   "stars": 148,
+   "language": null,
+   "license": "",
+   "pushed_at": "2024-06-19",
+   "topics": [],
+   "html_url": "https://github.com/Don-No7/Hack-SQL"
+  },
+  {
+   "full_name": "IntelSDM/HuntDMA",
+   "description": "DMA Cheat For Hunt Showdown. Aimbot/ESP/Chams",
+   "stars": 133,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2024-10-07",
+   "topics": [
+    "cheat",
+    "cpp",
+    "cryengine",
+    "crytek",
+    "dma",
+    "external",
+    "hack",
+    "hunt",
+    "hunt-showdown-cheat",
+    "hunt-showdown-esp",
+    "hunt-showdown-hack",
+    "huntshowdown"
+   ],
+   "html_url": "https://github.com/IntelSDM/HuntDMA"
+  },
+  {
+   "full_name": "antmicro/fastvdma",
+   "description": "Antmicro's fast, vendor-neutral DMA IP in Chisel",
+   "stars": 132,
+   "language": "Scala",
+   "license": "Apache-2.0",
+   "pushed_at": "2026-03-06",
+   "topics": [
+    "dma",
+    "fpga"
+   ],
+   "html_url": "https://github.com/antmicro/fastvdma"
+  },
+  {
+   "full_name": "Herooyyy/Free-DMA-Firmware-pcileech",
+   "description": "Free DMA Firmware.Bypass VGK/FAC and MSI-X interrupt",
+   "stars": 131,
+   "language": "Verilog",
+   "license": "MIT",
+   "pushed_at": "2026-06-10",
+   "topics": [],
+   "html_url": "https://github.com/Herooyyy/Free-DMA-Firmware-pcileech"
+  },
+  {
+   "full_name": "vibheksoni/dma-spoofer",
+   "description": "First open-source DMA-based HWID spoofer written in Rust. Spoof hardware IDs via direct memory access.",
+   "stars": 129,
+   "language": "Rust",
+   "license": "MIT",
+   "pushed_at": "2026-03-26",
+   "topics": [
+    "anti-cheat",
+    "cybersecurity",
+    "dma",
+    "dse-bypass",
+    "hardware-id",
+    "hardware-spoofing",
+    "hwid",
+    "hwid-spoofer",
+    "kernel-bypass",
+    "memory-forensics",
+    "memprocfs",
+    "patchguard-bypass"
+   ],
+   "html_url": "https://github.com/vibheksoni/dma-spoofer"
+  },
+  {
+   "full_name": "si1kyyy/Read-Write-Driver-2.0",
+   "description": "（communication detected）a kernel driver for game cheater. includes read&write memory / key&mouse simulator / kernel DWM render / process hider / kernel remote call / force delete file / remote thread ",
+   "stars": 124,
+   "language": "C",
+   "license": "GPL-3.0",
+   "pushed_at": "2025-05-09",
+   "topics": [],
+   "html_url": "https://github.com/si1kyyy/Read-Write-Driver-2.0"
+  },
+  {
+   "full_name": "JokerJohn/Manual-Loop-Closure-Tools",
+   "description": "Offline manual loop closure editing and optimization tools for LiDAR mapping pose graphs.  用于激光雷达建图位姿图的离线手动闭环编辑与优化工具。",
+   "stars": 123,
+   "language": "C++",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-05-06",
+   "topics": [
+    "gtsam",
+    "lidar-mapping",
+    "lidar-odometry",
+    "lidar-slam",
+    "loop-closure",
+    "loop-detection",
+    "loop-optimization",
+    "pose-graph-optimization",
+    "pose-graph-slam",
+    "python"
+   ],
+   "html_url": "https://github.com/JokerJohn/Manual-Loop-Closure-Tools"
+  },
+  {
+   "full_name": "isiddique2024/Page-Table-Injector",
+   "description": "Windows x64 DLL/Driver manual map injection on a non-present PML4E using physical memory read/writes, direct page table manipulation and contextualized address space cloning",
+   "stars": 120,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2025-09-28",
+   "topics": [],
+   "html_url": "https://github.com/isiddique2024/Page-Table-Injector"
+  },
+  {
+   "full_name": "OneB1ank/pcileech-stealth",
+   "description": "禁止顶层访问端点设备的隐藏固，目前无任何封禁记录，良好运行",
+   "stars": 113,
+   "language": null,
+   "license": "",
+   "pushed_at": "2025-08-09",
+   "topics": [
+    "pcileech",
+    "pcileech-fpga",
+    "pcileech-stealth",
+    "stealth"
+   ],
+   "html_url": "https://github.com/OneB1ank/pcileech-stealth"
+  },
+  {
+   "full_name": "IntelSDM/DMAByDaylight",
+   "description": "DMA Dead By Daylight ESP",
+   "stars": 113,
+   "language": "C++",
+   "license": "MIT",
+   "pushed_at": "2024-06-14",
+   "topics": [
+    "cheat",
+    "cpp",
+    "dbd",
+    "deadbydaylight",
+    "dma",
+    "esp",
+    "external",
+    "hack",
+    "pcileech",
+    "unrealengine"
+   ],
+   "html_url": "https://github.com/IntelSDM/DMAByDaylight"
+  },
+  {
+   "full_name": "Cr4sh/pico_dma",
+   "description": "Autonomous pre-boot DMA attack hardware implant for M.2 slot based on PicoEVB development board",
+   "stars": 102,
+   "language": "C",
+   "license": "",
+   "pushed_at": "2023-10-21",
+   "topics": [
+    "axi-dma",
+    "backdoor",
+    "dma",
+    "fpga",
+    "implant",
+    "microblaze",
+    "pci-e",
+    "uefi",
+    "xilinx"
+   ],
+   "html_url": "https://github.com/Cr4sh/pico_dma"
+  },
+  {
+   "full_name": "chao-shushu/CS2-DMA",
+   "description": "基于 DMA（Direct Memory Access）硬件的 CS2 外部辅助工具，使用 C++ 开发，全开源免费公益，通过 FPGA 设备读取游戏内存，在独立副机上渲染 ESP、雷达、投掷物助手等功能 An external CS2 (Counter-Strike 2) tool built with C++, using DMA (Direct Memory Access) hardware",
+   "stars": 101,
+   "language": "C",
+   "license": "MIT",
+   "pushed_at": "2026-10-11",
+   "topics": [
+    "counter-strike-2",
+    "cs2",
+    "dma",
+    "hack",
+    "webradar"
+   ],
+   "html_url": "https://github.com/chao-shushu/CS2-DMA"
+  }
+ ]
+}

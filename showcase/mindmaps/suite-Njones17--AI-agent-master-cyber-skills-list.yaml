@@ -1,0 +1,21 @@
+root: Njones17/AI-agent-master-cyber-skills-list
+children:
+  - label: 领域覆盖
+    children:
+      - label: 安全防御与对抗规避 (40)
+  - label: 代表技能
+    children:
+      - label: AI agent 安全
+      - label: AI red teaming
+      - label: AI 安全 加固
+      - label: Burp Suite project parser
+  - label: 接入与合规
+    children:
+      - label: 精选 40 / 共 40 个技能
+      - label: 许可证 UNKNOWN
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

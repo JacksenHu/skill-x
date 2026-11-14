@@ -6,12 +6,31 @@ on:
     branches: [main]
 
 jobs:
-  skills:
+  quality-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Validate SKILL.md files
+      - name: Validate SKILL.md & registries
         run: python scripts/validate.py
+      - name: Check Expert Packs & API whitelist drift
+        run: |
+          python scripts/pack_ingest.py --check
+          python scripts/sync_api_registry.py --check
+          python scripts/verify_dl_repack.py
+      - name: Build static site & assert zero CSP inline styles
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python showcase/build_index.py
+          python - <<'PY'
+          import pathlib, re, sys
+          dist = pathlib.Path("showcase/dist")
+          bad = [p.as_posix() for p in dist.rglob("*.html") if re.search(r'\sstyle\s*=\s*["\x27]', p.read_text(encoding="utf-8"))]
+          if bad:
+              print("[FAIL] CSP inline style found:", bad[:10])
+              sys.exit(1)
+          print("[OK] Build & CSP check passed across", sum(1 for _ in dist.rglob("*.html")), "HTML pages")
+          PY

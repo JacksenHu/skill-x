@@ -1,0 +1,23 @@
+root: AgentFlocks/flocks
+children:
+  - label: 领域覆盖
+    children:
+      - label: 蓝队取证与威胁狩猎 (8)
+      - label: 红队渗透与漏洞利用 (2)
+      - label: 恶意样本与载荷分析 (1)
+  - label: 代表技能
+    children:
+      - label: 样本与载荷分析：detect-malicious-ski
+      - label: NDR流量告警研判（ndr-alert-analysis
+      - label: 微步OneSEC终端响应
+      - label: OneSIG安全网关分析
+  - label: 接入与合规
+    children:
+      - label: 精选 11 / 共 20 个技能
+      - label: 许可证 Apache-2.0
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

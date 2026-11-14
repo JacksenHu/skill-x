@@ -89,23 +89,27 @@ def load_index(root: Path = ROOT) -> dict:
 
     external = _read_json(root / "external.json", {"suites": []})
     curation = _read_json(root / "showcase" / "curation.json", {"include": {}})
+    i18n_ext = _read_json(root / "showcase" / "i18n-ext.json", {})
     for suite in external.get("suites", []):
         if (suite.get("verified") or {}).get("execReview") != "passed":
             continue
         ns = suite.get("namespace", "")
         allow = (curation.get("include") or {}).get(ns)
         lic = (suite.get("license") or {}).get("spdx", "")
+        tbl = i18n_ext.get(ns) or {}
         for s in suite.get("skills", []):
             if allow is not None and s.get("name") not in allow:
                 continue  # 被方向白名单排除,视同未收录
+            extra = tbl.get(s["name"]) or {}
             key = f"{ns}/{s['name']}"
+            sk_slug = re.sub(r"[^\w.-]+", "-", s["name"]).strip("-")
             ext[key] = {
                 "name": key,
-                "title": s.get("name", ""),
-                "description-zh": s.get("description-zh", s.get("description", "")),
+                "title": extra.get("name-zh") or s.get("name", ""),
+                "description-zh": extra.get("description-zh") or s.get("description-zh") or s.get("description", ""),
                 "description": s.get("description", ""),
-                "category": s.get("category", "dev-workflow"),
-                "page": f"/skills/ext-{_slug(ns)}--{s['name']}.html",
+                "category": extra.get("category") or s.get("category", "dev-workflow"),
+                "page": f"/skills/ext-{_slug(ns)}--{sk_slug}.html",
                 "install": f"npx skills add {ns} --skill {s['name']}",
                 "suite": ns,
                 "license": lic,

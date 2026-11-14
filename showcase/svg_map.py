@@ -153,11 +153,9 @@ def render_svg(root, title=""):
         for yy, label in ys:
             child_color = color_idx if depth else [c["label"] for c in children].index(label)
             link((depth, my[1]), (depth + 1, yy), child_color)
-        for ch in children:
-            for yy, label in ys:
-                if label == ch["label"]:
-                    draw(ch, depth + 1, yy, color_idx if depth else (children.index(ch)))
-                    break
+        for idx_c, ch in enumerate(children):
+            yy = ys[idx_c][0] if idx_c < len(ys) else y
+            draw(ch, depth + 1, yy, color_idx if depth else idx_c)
 
     root_y = None
     for d, yy, w, label in nodes:
@@ -171,7 +169,7 @@ def render_svg(root, title=""):
 
 
 def _esc(s):
-    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;")
 
 
 def render_file(yaml_path, out_path, title=""):

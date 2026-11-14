@@ -13,11 +13,19 @@ node_modules/
 .env
 *.local
 
-# Build output (CI 生成物)
+# Build output & scratch backups
 dist/
 .well-known/
 *.tar.gz
+*.bak
+*.pre-ingest.json
+.tmp-ingest/
+api/cache/
 deploy/nginx-backup/
+scripts/_tmp_*.py
+scripts/_fix_*.py
+scripts/_patch*.py
+scripts/_verify.py
 
 # finesse 本地构建记忆(仅本机,样式戳随代码提交)
 .finesse/

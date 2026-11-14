@@ -1,0 +1,21 @@
+root: P4nda0s/reverse-skills
+children:
+  - label: 领域覆盖
+    children:
+      - label: 安全防御与对抗规避 (8)
+  - label: 代表技能
+    children:
+      - label: rev DEX dumper
+      - label: rev Frida
+      - label: rev idapython
+      - label: rev iOS dump
+  - label: 接入与合规
+    children:
+      - label: 精选 8 / 共 8 个技能
+      - label: 许可证 UNKNOWN
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

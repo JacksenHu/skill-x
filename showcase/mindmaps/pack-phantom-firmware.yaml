@@ -1,0 +1,12 @@
+root: 幽影 · 移动与固件逆向
+children:
+  - label: 编排能力
+    children:
+      - label: APK 脱壳与固件解包
+      - label: JADX + 原生 SO 联合反编译
+      - label: Frida/GDB 动态插桩联调
+  - label: 闭环产出
+    children:
+      - label: JNI 签名与私有协议还原
+      - label: QEMU 异构固件仿真
+      - label: 测试向量可复现核验

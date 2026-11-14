@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""SkillHub SKILL.md 规范校验(零第三方依赖)。
+"""SkillHub SKILL.md 与核心注册表规范校验(零第三方依赖)。
 
-检查项(对应 docs/skill-authoring-guide.md):
-1. frontmatter 存在且闭合
-2. name 必填、命名合规、与目录名一致
-3. description 必填、<=1024 字符
-4. 禁用顶层字段:allowed-tools / context / hooks / triggers
-5. compatibility <=500 字符
-6. 正文 <=500 行(超出请拆 references/)
+检查项:
+1. skills/*/SKILL.md: frontmatter 存在且闭合、name 合规且与目录一致、description <=1024、无禁用字段、正文 <=500 行
+2. external.json: 每个 suite 含 namespace / upstream / license.spdx / verified / skills 列表
+3. mcp-registry.json: 每个条目含唯一 name 与合法 _meta.top.skillx/curated
+4. tools-store: api-import-payload.json 的 categories 与 categories.json 对齐,所有工具 category_id 合法且无重复 slug
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -24,7 +23,6 @@ MAX_BODY_LINES = 500
 
 
 def parse_frontmatter(text: str):
-    """返回 ((顶层字段 dict, 正文行数), None) 或 (None, 错误信息)。"""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None, "缺少 frontmatter(首行必须是 ---)"
@@ -38,7 +36,7 @@ def parse_frontmatter(text: str):
     fields = {}
     for line in lines[1:end]:
         if not line.strip() or line.startswith((" ", "\t")):
-            continue  # 跳过嵌套与列表行
+            continue
         m = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$", line)
         if m:
             fields[m.group(1)] = m.group(2).strip()
@@ -84,7 +82,70 @@ def check_skill(skill_md: Path):
     return errors
 
 
+def check_registries() -> list[str]:
+    errs = []
+    ext_p = ROOT / "external.json"
+    if ext_p.is_file():
+        ext = json.loads(ext_p.read_text(encoding="utf-8"))
+        seen_ns = set()
+        for i, s in enumerate(ext.get("suites", [])):
+            ns = s.get("namespace")
+            if not ns:
+                errs.append(f"external.json suites[{i}] 缺少 namespace")
+                continue
+            if ns in seen_ns:
+                errs.append(f"external.json 重复 namespace: {ns}")
+            seen_ns.add(ns)
+            if not isinstance(s.get("license"), dict) or "spdx" not in s["license"]:
+                errs.append(f"external.json {ns} license 必须为含 spdx 的对象")
+            if not isinstance(s.get("verified"), dict) or "execReview" not in s["verified"]:
+                errs.append(f"external.json {ns} 缺少 verified.execReview")
+            if not isinstance(s.get("skills"), list):
+                errs.append(f"external.json {ns} skills 必须为数组")
+
+    mcp_p = ROOT / "mcp-registry.json"
+    if mcp_p.is_file():
+        mcp = json.loads(mcp_p.read_text(encoding="utf-8"))
+        seen_mcp = set()
+        for i, s in enumerate(mcp.get("servers", [])):
+            nm = s.get("name")
+            if not nm:
+                errs.append(f"mcp-registry.json servers[{i}] 缺少 name")
+                continue
+            if nm in seen_mcp:
+                errs.append(f"mcp-registry.json 重复 name: {nm}")
+            seen_mcp.add(nm)
+            cur = (s.get("_meta") or {}).get("top.skillx/curated")
+            if not isinstance(cur, dict) or not cur.get("category"):
+                errs.append(f"mcp-registry.json {nm} 缺少 curated.category")
+
+    tc_p = ROOT / "tools-store" / "categories.json"
+    tp_p = ROOT / "tools-store" / "api-import-payload.json"
+    if tc_p.is_file() and tp_p.is_file():
+        tc_ids = {c["id"] for c in json.loads(tc_p.read_text(encoding="utf-8")).get("categories", [])}
+        tp = json.loads(tp_p.read_text(encoding="utf-8"))
+        tp_ids = {c["id"] for c in tp.get("categories", [])}
+        if tc_ids != tp_ids:
+            errs.append(f"tools-store 分类不一致: categories.json={sorted(tc_ids)} vs payload={sorted(tp_ids)}")
+        seen_slugs = set()
+        for t in tp.get("tools", []):
+            slug = t.get("slug")
+            if not slug:
+                errs.append("tools-store 存在无 slug 条目")
+                continue
+            if slug in seen_slugs:
+                errs.append(f"tools-store 重复 slug: {slug}")
+            seen_slugs.add(slug)
+            if t.get("category_id") not in tc_ids:
+                errs.append(f"tools-store {slug} 非法 category_id: {t.get('category_id')}")
+    return errs
+
+
 def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     if not SKILLS_DIR.is_dir():
         print("[!] 未找到 skills/ 目录")
         return 1
@@ -105,7 +166,15 @@ def main():
         else:
             print(f"[ OK ] {rel}")
 
-    print(f"\n共 {len(skill_files)} 个 skill,{len(skill_files) - failed} 通过,{failed} 失败")
+    reg_errs = check_registries()
+    if reg_errs:
+        failed += len(reg_errs)
+        for e in reg_errs:
+            print(f"[FAIL] registry: {e}")
+    else:
+        print("[ OK ] registries (external.json / mcp-registry.json / tools-store)")
+
+    print(f"\n共 {len(skill_files)} 个 skill + 3 个注册表, 失败项: {failed}")
     return 1 if failed else 0
 
 

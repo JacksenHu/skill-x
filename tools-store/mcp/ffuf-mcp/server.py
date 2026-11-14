@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
+from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("ffuf")
+URL_RE = re.compile(r"^https?://[^\s]+$")
+CODES_RE = re.compile(r"^[0-9,-]+$")
+EXT_RE = re.compile(r"^[A-Za-z0-9.,_-]+$")
 
 
 def _bin() -> str:
@@ -27,11 +32,17 @@ def _build_command(
 ) -> list[str]:
     cmd = [_bin(), "-u", url, "-w", wordlist, "-json", "-silent"]
     if match_codes:
-        cmd += ["-mc", match_codes]
+        if not CODES_RE.fullmatch(match_codes.strip()):
+            raise ValueError("match_codes 格式非法")
+        cmd += ["-mc", match_codes.strip()]
     if filter_codes:
-        cmd += ["-fc", filter_codes]
+        if not CODES_RE.fullmatch(filter_codes.strip()):
+            raise ValueError("filter_codes 格式非法")
+        cmd += ["-fc", filter_codes.strip()]
     if extensions:
-        cmd += ["-e", extensions]
+        if not EXT_RE.fullmatch(extensions.strip()) or extensions.strip().startswith("-"):
+            raise ValueError("extensions 格式非法")
+        cmd += ["-e", extensions.strip()]
     return cmd
 
 
@@ -66,27 +77,20 @@ def fuzz(
     filter_codes: str | None = None,
     extensions: str | None = None,
 ) -> str:
-    """对目标 URL 做目录/文件模糊测试（URL 中需包含 FUZZ 占位符）。
-
-    参数:
-        url: 含 FUZZ 占位符的目标 URL，例如 https://example.com/FUZZ
-        wordlist: 本机字典文件绝对路径
-        match_codes: 匹配的 HTTP 状态码（逗号分隔）
-        filter_codes: 排除的 HTTP 状态码（逗号分隔）
-        extensions: 可选，追加扩展名（逗号分隔），例如 "php,html"
-
-    返回:
-        JSON 字符串，包含 url、count、results。
-    """
-    if "FUZZ" not in url:
-        raise ValueError("url 必须包含 FUZZ 占位符")
-    if not wordlist:
-        raise ValueError("wordlist 不能为空")
+    """对目标 URL 做目录/文件模糊测试（URL 中需包含 FUZZ 占位符）。"""
+    url = (url or "").strip()
+    wordlist = (wordlist or "").strip()
+    if "FUZZ" not in url or not URL_RE.fullmatch(url):
+        raise ValueError("url 必须是含 FUZZ 占位符的 http(s) URL")
+    if not wordlist or wordlist.startswith("-") or not Path(wordlist).is_file():
+        raise ValueError("wordlist 必须是本机已存在的字典文件路径")
 
     proc = subprocess.run(
         _build_command(url, wordlist, match_codes, filter_codes, extensions),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=600,
     )
     if proc.returncode != 0:

@@ -68,11 +68,11 @@ def main():
                 st["failSince"] = str(today)
             st["alive"] = False
             days = (today - datetime.strptime(st["failSince"], "%Y-%m-%d").date()).days
-            print(f"[DEAD] {s['namespace']} -> {detail}(连续 {days} 天)")
+            print(f"[DEAD] {s.get('namespace') or s.get('repo') or '?'} -> {detail}(连续 {days} 天)")
             if days >= 7:
-                print(f"[下架提醒] {s['namespace']} 已连续失联 {days} 天,应从橱窗下架")
-        results.append({"namespace": s["namespace"], "upstream": url, "alive": ok, "detail": str(detail)})
-        print(f"[{' OK ' if ok else 'FAIL'}] {s['namespace']} ({url})")
+                print(f"[下架提醒] {s.get('namespace') or s.get('repo') or '?'} 已连续失联 {days} 天,应从橱窗下架")
+        results.append({"namespace": (s.get("namespace") or s.get("repo") or "?"), "upstream": url, "alive": ok, "detail": str(detail)})
+        print(f"[{' OK ' if ok else 'FAIL'}] {s.get('namespace') or s.get('repo') or '?'} ({url})")
 
     # MCP/plugin 条目:探活远程端点或 plugin install.url,状态回写 curated.upstreamStatus
     if ENTRIES.is_file():
@@ -84,7 +84,7 @@ def main():
             entry_type = cur.get("entryType", "mcp")
             remotes = s.get("remotes") or []
             install = cur.get("install") or {}
-            url = (remotes[0].get("url") if remotes else "") or install.get("url") or s.get("websiteUrl") or ""
+            url = (remotes[0].get("url") if remotes else "") or install.get("url") or s.get("websiteUrl") or ((s.get("repository") or {}).get("url")) or ""
             if not url:
                 continue
             name = s.get("name", "?")

@@ -1,6 +1,6 @@
 # Code Index — 代码地图（自动生成，请勿手改）
 
-- 生成时间：2026-09-28 19:34
+- 生成时间：2026-11-15
 - 源码文件：80 个，合计约 8207 行
 - 用法：先在本文件定位目标，再精读对应源码；不要全仓遍历。增删/移动文件后用 build_index.py 重建。
 
@@ -183,3 +183,10 @@ skills/
 ### skills/verification-run-hygiene/references
 
 - `anti-patterns.md` (29 行) — 反模式清单与可归档性  <!-- skills/verification-run-hygiene/references/anti-patterns.md -->
+
+## 2026-11-15 增量源码与资产索引
+
+- `skills/pack-aegis-blueteam/SKILL.md` — 蓝队威胁狩猎与 DFIR 应急专家团编排剧本(苍盾 Aegis)
+- `skills/pack-phantom-firmware/SKILL.md` — 移动端 APK/JNI 与嵌入式固件逆向专家团编排剧本(幽影 Phantom)
+- `showcase/assets/avatars/aegis-blueteam.svg` — 苍盾专家团几何徽记 SVG
+- `showcase/assets/avatars/phantom-firmware.svg` — 幽影专家团几何徽记 SVG

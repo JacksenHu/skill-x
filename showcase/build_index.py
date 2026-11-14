@@ -34,7 +34,7 @@ I18N_PACKS = Path(__file__).resolve().parent / "i18n-packs.json"
 CURATION = Path(__file__).resolve().parent / "curation.json"
 DIST = Path(__file__).resolve().parent / "dist"
 MANIFEST = Path(__file__).resolve().parent / ".build-manifest.json"
-TEMPLATE_VERSION = "3.2"
+TEMPLATE_VERSION = "3.4"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from resolve_members import load_index, resolve_pack  # noqa: E402
@@ -78,7 +78,7 @@ zero inline style/script · strict CSP · zero third-party deps
   --signal:#54A8FF;
   --ok:#34D399; --warn:#FBBF24; --danger:#F87171;
   --c-reverse-engineering:#FF6B2C; --c-network-engineering-defense:#7DD3FC; --c-pentest:#FF5B6E; --c-malware:#B06BFF; --c-forensics:#2AD4C9;
-  --c-engineering-hygiene:#54A8FF; --c-dev-workflow:#8B98A9; --c-web-frontend:#34D399; --c-data:#FBBF24;
+  --c-engineering-hygiene:#54A8FF; --c-dev-workflow:#8B98A9; --c-web-frontend:#34D399; --c-data:#FBBF24; --c-ai-media:#F472B6; --c-memory-process:#38BDF8;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Code",Consolas,monospace;
   --r-sm:4px; --r-md:8px; --r-lg:12px;
@@ -206,6 +206,10 @@ p{max-width:76ch}
 .cat-dev-workflow{--cat:var(--c-dev-workflow)}
 .cat-web-frontend{--cat:var(--c-web-frontend)}
 .cat-data{--cat:var(--c-data)}
+.cat-ai-media{--cat:var(--c-ai-media)}
+.cat-memory-process{--cat:var(--c-memory-process)}
+.avatar-sm{width:44px;height:44px}
+.card:not(.pack-card) h3::before{content:"";display:inline-block;width:28px;height:28px;margin-right:8px;vertical-align:middle;background:url("/assets/avatars/icon-default.svg") center/contain no-repeat;border:1px solid var(--line2);border-radius:3px;flex:none}
 
 /* ---------- 标签 / 徽标 ---------- */
 .tag{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line2);border-radius:5px;color:var(--text2);white-space:nowrap}
@@ -550,14 +554,26 @@ APP_JS = """
   }).catch(()=>{});
 
   /* ---- 技能推荐(优先后端 API,失败降级本地匹配) ---- */
+  function escHtml(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
   const CAT_KW = {
-    'reverse-engineering': ['逆向','反编译','脱壳','汇编','ida','ghidra','radare','补丁','patch','还原','破解','二进制','固件','elf','pe','exe','dll','apk','so','安卓','混淆'],
-    'pentest': ['渗透','漏洞','越权','idor','注入','sql','xss','ssrf','扫描','红队','靶场','接口','api','鉴权','认证','oauth','jwt','csrf','上传','命令执行'],
+    'reverse-engineering': ['逆向','反编译','脱壳','汇编','ida','ghidra','radare','rizin','frida','jadx','补丁','patch','还原','破解','二进制','固件','elf','pe','exe','dll','apk','so','安卓','混淆'],
+    'pentest': ['渗透','漏洞','越权','idor','注入','sql','xss','ssrf','扫描','红队','靶场','接口','api','鉴权','认证','oauth','jwt','csrf','上传','命令执行','c2','内网','ad','域控'],
     'malware': ['样本','恶意','病毒','木马','后门','勒索','c2','ioc','yara','加壳','免杀','远控'],
-    'forensics': ['内存','转储','dump','进程','指针','偏移','aob','特征码','基址','崩溃'],
+    'forensics': ['内存','转储','dump','进程','指针','偏移','aob','特征码','基址','崩溃','取证','dfir','应急','狩猎','sigma','日志'],
+    'network-engineering-defense': ['加壳','脱壳','混淆','加解密','防调试','反调试','加固','防逆向','反破解','蓝队','waf','检测'],
+    'defense': ['蓝队','蜜罐','防守','soc','siem','edr','wazuh','suricata','zeek','waf'],
     'engineering-hygiene': ['测试','回归','验证','质量','审查','纪律','假红','污染'],
     'dev-workflow': ['开发','流程','工程','ci','部署','调试']
   };
+  let siteDataPromise = null;
+  function getSiteData(){
+    if (!siteDataPromise){
+      siteDataPromise = fetch('/site-data.json').then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); }).catch(function(e){ siteDataPromise = null; throw e; });
+    }
+    return siteDataPromise;
+  }
   function tokenize(s){
     const low = (s||'').toLowerCase();
     const out = new Set();
@@ -566,6 +582,14 @@ APP_JS = """
     for (let i=0;i<zh.length-1;i++) out.add(zh.slice(i,i+2));
     return [...out];
   }
+  function kindBadge(k){
+    if (k === 'own') return '<span class="badge ext">本站技能</span>';
+    if (k === 'pack') return '<span class="badge auth">专家团</span>';
+    if (k === 'mcp') return '<span class="badge ext">MCP 服务</span>';
+    if (k === 'plugin') return '<span class="badge ext">Agent 插件</span>';
+    if (k === 'tool') return '<span class="badge ext">安全工具</span>';
+    return '<span class="badge ext">社区精选</span>';
+  }
   function renderRecs(list){
     const box = document.getElementById('rec-results');
     const empty = document.getElementById('rec-empty');
@@ -573,15 +597,20 @@ APP_JS = """
     if (!list || !list.length){ box.innerHTML=''; empty?.classList.remove('hidden'); return; }
     empty?.classList.add('hidden');
     box.innerHTML = list.map(function(r){
-      const kind = r.kind === 'own' ? '<span class="badge ext">本站收录</span>' : (r.kind === 'pack' ? '<span class="badge auth">专家团</span>' : '<span class="badge ext">社区精选</span>');
+      const kind = kindBadge(r.kind);
       const cmd = r.install || '';
-      const why = (r.matched || []).join(' · ');
-      return '<div class="card"><div class="card-head"><h3><a href="'+r.page+'">'+((r['name-zh'])||r.name)+'</a></h3>'+kind+'</div>'+
-        '<div class="en-name">'+r.name+'</div>'+
-        '<p>'+((r['description-zh'])||r.description||'')+'</p>'+
-        '<div class="meta"><span class="badge cat">'+(r.category||'')+'</span><span class="dl">匹配: '+why+'</span></div>'+
-        '<div class="cmd">'+cmd+'</div>'+
-        '<button class="chip on copy-btn" data-copy="'+cmd.replace(/"/g,'&quot;')+'" data-skill="'+r.name+'">复制安装命令</button></div>';
+      const why = escHtml((r.matched || []).join(' · '));
+      const page = escHtml(r.page || '#');
+      const title = escHtml(r['name-zh'] || r.name || '');
+      const enName = escHtml(r.name || '');
+      const desc = escHtml(r['description-zh'] || r.description || '');
+      const cat = escHtml(r.category || '');
+      const cmdHtml = cmd ? '<div class="cmd">'+escHtml(cmd)+'</div><button class="chip on copy-btn" data-copy="'+escHtml(cmd)+'" data-skill="'+enName+'">复制命令</button>' : '';
+      return '<div class="card"><div class="card-head"><h3><a href="'+page+'">'+title+'</a></h3>'+kind+'</div>'+
+        '<div class="en-name">'+enName+'</div>'+
+        '<p>'+desc+'</p>'+
+        '<div class="meta"><span class="badge cat">'+cat+'</span><span class="dl">匹配: '+why+'</span></div>'+
+        cmdHtml + '</div>';
     }).join('');
     box.querySelectorAll('.copy-btn').forEach(function(b){
       b.addEventListener('click', function(){ window.sxCopy(b, b.dataset.copy || '', b.dataset.skill || ''); });
@@ -605,7 +634,41 @@ APP_JS = """
         else if (desc.indexOf(t) >= 0){ score += 3; why.add(t); }
       });
       if (catBoost[sk.category]){ score += catBoost[sk.category]; why.add(sk.category); }
-      if (score > 0){ sk.score = score; sk.matched = [...why].slice(0,6); scored.push(sk); }
+      if (score > 0){ scored.push(Object.assign({}, sk, {score: score, matched: [...why].slice(0,6)})); }
+    });
+    (data.packs || []).forEach(function(pk){
+      let score = 0; const why = new Set();
+      const pers = pk.persona || {};
+      const nm = ((pk.displayName||'') + ' ' + (pk.displayNameEn||'') + ' ' + (pk.slug||'')).toLowerCase();
+      const desc = ((pk.summary||'') + ' ' + (pers.role||'')).toLowerCase();
+      toks.forEach(function(t){
+        if (nm.indexOf(t) >= 0){ score += 10; why.add(t); }
+        else if (desc.indexOf(t) >= 0){ score += 3; why.add(t); }
+      });
+      if (catBoost[pers.scene]){ score += catBoost[pers.scene]; why.add(pers.scene); }
+      if (score > 0){ scored.push({name: pk.skill||pk.slug, 'name-zh': pk.displayName, kind: 'pack', description: pk.summaryEn||'', 'description-zh': pk.summary||'', category: pers.scene||'', page: pk.page, install: pk.installPrompt||'', score: score + 2, matched: [...why].slice(0,6)}); }
+    });
+    (data.mcps || []).forEach(function(mc){
+      let score = 0; const why = new Set();
+      const nm = ((mc.name||'') + ' ' + (mc.title||'')).toLowerCase();
+      const desc = ((mc.description||'') + ' ' + (mc['description-zh']||'')).toLowerCase();
+      toks.forEach(function(t){
+        if (nm.indexOf(t) >= 0){ score += 10; why.add(t); }
+        else if (desc.indexOf(t) >= 0){ score += 3; why.add(t); }
+      });
+      if (catBoost[mc.category]){ score += catBoost[mc.category]; why.add(mc.category); }
+      if (score > 0){ scored.push({name: mc.name, 'name-zh': mc.title||mc.name, kind: mc.entryType||'mcp', description: mc.description||'', 'description-zh': mc['description-zh']||'', category: mc.category||'', page: mc.page, install: mc.installHint||'', score: score, matched: [...why].slice(0,6)}); }
+    });
+    (data.tools || []).forEach(function(tl){
+      let score = 0; const why = new Set();
+      const nm = ((tl.name||'') + ' ' + (tl.nameZh||'') + ' ' + (tl.slug||'')).toLowerCase();
+      const desc = (tl.summary||'').toLowerCase();
+      toks.forEach(function(t){
+        if (nm.indexOf(t) >= 0){ score += 9; why.add(t); }
+        else if (desc.indexOf(t) >= 0){ score += 3; why.add(t); }
+      });
+      if (catBoost[tl.category]){ score += catBoost[tl.category]; why.add(tl.category); }
+      if (score > 0){ scored.push({name: tl.name, 'name-zh': tl.nameZh||tl.name, kind: 'tool', description: tl.summary||'', 'description-zh': tl.summary||'', category: tl.category||'', page: tl.page, install: tl.deployCommand||'', score: score, matched: [...why].slice(0,6)}); }
     });
     scored.sort(function(a,b){ return b.score - a.score; });
     return scored.slice(0,6);
@@ -621,7 +684,7 @@ APP_JS = """
       .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
       .then(function(d){ renderRecs(d.results || []); })
       .catch(function(){
-        fetch('/site-data.json').then(function(r){ return r.json(); })
+        getSiteData()
           .then(function(data){ renderRecs(localRecommend(raw, data)); })
           .catch(function(){ box.innerHTML=''; empty?.classList.remove('hidden'); });
       });
@@ -654,22 +717,7 @@ APP_JS = """
   if (heroVideo && reduceMotion){ heroVideo.pause(); heroVideo.removeAttribute('autoplay'); }
 
   /* 滚动动效降级:不支持 animation-timeline 时用 rAF 进度条 + IntersectionObserver 入场 */
-  const rail = document.querySelector('.scroll-progress');
   const supportsScrollAnim = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
-  if (rail && !supportsScrollAnim){
-    let ticking = false;
-    const syncRail = function(){
-      const h = document.documentElement;
-      const max = (h.scrollHeight - h.clientHeight) || 1;
-      rail.style.transform = 'scaleX(' + Math.min(1, Math.max(0, h.scrollTop / max)) + ')';
-    };
-    window.addEventListener('scroll', function(){
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function(){ syncRail(); ticking = false; });
-    }, { passive: true });
-    syncRail();
-  }
   if (!supportsScrollAnim && !reduceMotion && 'IntersectionObserver' in window){
     const reveals = document.querySelectorAll('.reveal');
     const io2 = new IntersectionObserver(function(entries){
@@ -748,7 +796,7 @@ APP_JS = """
     ideaEl.addEventListener('input', function(){
       if (recTimer) clearTimeout(recTimer);
       const v = ideaEl.value.trim();
-      if (v.length < 4){
+      if (v.length < 2){
         if (!v){ const box = document.getElementById('rec-results'); if (box) box.innerHTML = ''; }
         return;
       }
@@ -1051,11 +1099,20 @@ def media_ver(rel: str) -> str:
 
 
 def leak_assert(pages: dict, bodies):
-    for path, text in pages.items():
-        for body in bodies:
-            for s in [ln.strip() for ln in body.splitlines() if len(ln.strip()) >= 40][:5]:
-                if s in text or esc(s) in text:
-                    raise SystemExit(f"[FAIL] 泄露断言命中 {path}: {s[:60]}...")
+    probes = []
+    seen_p = set()
+    for body in bodies:
+        for s in [ln.strip() for ln in body.splitlines() if len(ln.strip()) >= 40][:5]:
+            for cand in (s, esc(s)):
+                if cand and cand not in seen_p:
+                    seen_p.add(cand)
+                    probes.append(cand)
+    if probes:
+        pat = re.compile("|".join(re.escape(p) for p in probes))
+        for path, text in pages.items():
+            m = pat.search(text)
+            if m:
+                raise SystemExit(f"[FAIL] 泄露断言命中 {path}: {m.group(0)[:60]}...")
     print(f"[+] 泄露断言通过({len(pages)} 页 x {len(bodies)} 个技能正文)")
 
 
@@ -1069,6 +1126,8 @@ def nav(active="home"):
   <a href="/packages.html"{cls("packs")} data-zh="专家团" data-en="Expert Packs">专家团</a>
   <a href="/mcp.html"{cls("mcp")} data-zh="MCP" data-en="MCP">MCP</a>
   <a href="/plugins.html"{cls("plugins")} data-zh="插件" data-en="Plugins">插件</a>
+  <a href="/tools.html"{cls("tools")} data-zh="工具商店" data-en="Tool Store">工具商店</a>
+  <a href="/kb.html"{cls("kb")} data-zh="知识库" data-en="Knowledge Base">知识库</a>
   <a href="/api.html"{cls("api")} data-zh="API" data-en="API">API</a>
   <a href="/about.html"{cls("about")} data-zh="关于" data-en="About">关于</a>
   <button class="lang-btn">EN</button>
@@ -1430,9 +1489,10 @@ def render_mcp(mcps):
 </div>''')
     body = "".join(cards) if cards else '<p class="hint-dim" data-zh="暂无已过审的 MCP 服务" data-en="No reviewed MCP servers yet">暂无已过审的 MCP 服务</p>'
     inner = f'''
-<h2 data-zh="MCP 服务" data-en="MCP Servers">MCP 服务 <span class="n">{len(mcps)} 个 · 官方 server.json 标准</span></h2>
+<h2><span data-zh="MCP 服务" data-en="MCP Servers">MCP 服务</span> <span class="n">{len(mcps)} 个 · 官方 server.json 标准</span></h2>
 <p class="hint-dim" data-zh="Model Context Protocol 服务的安装与连接入口。远程服务填入 URL 即可连接;本地包由客户端从公共包仓库拉取并在本机起进程。用户密钥在安装时填入本地配置,不经过本站。" data-en="Install & connect entries for Model Context Protocol servers. Remote ones connect via URL; local packages are pulled by the client from public registries. Secrets are filled locally at install time, never passing through this site.">Model Context Protocol 服务的安装与连接入口。远程服务填入 URL 即可连接;本地包由客户端从公共包仓库拉取并在本机起进程。用户密钥在安装时填入本地配置,不经过本站。</p>
 <div class="grid">{body}</div>
+<div id="empty" class="empty hidden" data-zh="没有匹配的条目" data-en="No matching entries">没有匹配的条目</div>
 <div class="notice"><span data-zh="收录与风险说明:stdio 本地包=在本机执行第三方代码(标高风险),远程服务=连接到他人服务器(标低风险);所有条目均已获授权收录并经过人工审查(execReview=passed)才放出。" data-en="Curation & risk: stdio local packages execute third-party code on your machine (high risk); remote servers connect to third-party hosts (low risk). All entries are authorized for listing and pass manual review before release.">收录与风险说明:stdio 本地包=在本机执行第三方代码(标高风险),远程服务=连接到他人服务器(标低风险);所有条目均已获授权收录并经过人工审查(execReview=passed)才放出。</span></div>'''
     return page_shell("MCP 服务", "MCP Servers", "mcp", inner)
 
@@ -1453,9 +1513,10 @@ def render_plugins(plugins):
 </div>''')
     body = "".join(cards) if cards else '<p class="hint-dim" data-zh="暂无已过审的插件" data-en="No reviewed plugins yet">暂无已过审的插件</p>'
     inner = f'''
-<h2 data-zh="Agent 插件" data-en="Agent Plugins">Agent 插件 <span class="n">{len(plugins)} 个 · 已收录</span></h2>
+<h2><span data-zh="Agent 插件" data-en="Agent Plugins">Agent 插件</span> <span class="n">{len(plugins)} 个 · 已收录</span></h2>
 <p class="hint-dim" data-zh="面向 AI 编程客户端(VS Code / Cursor / Claude / Codex 等)的插件与扩展入口。条目均已获授权收录:安装命令在本地客户端执行,本体不经本站分发。凭据在安装时填入本地客户端,不经过本站。" data-en="Plugins & extensions for AI coding clients (VS Code / Cursor / Claude / Codex). All entries are authorized for listing; install commands run in your local client, nothing is redistributed. Credentials are filled locally, never passing through this site.">面向 AI 编程客户端(VS Code / Cursor / Claude / Codex 等)的插件与扩展入口。条目均已获授权收录:安装命令在本地客户端执行,本体不经本站分发。凭据在安装时填入本地客户端,不经过本站。</p>
 <div class="grid">{body}</div>
+<div id="empty" class="empty hidden" data-zh="没有匹配的条目" data-en="No matching entries">没有匹配的条目</div>
 <div class="notice"><span data-zh="收录与风险说明:插件=安装后在本机客户端内运行第三方代码(标中风险);所有条目均已获授权收录并经过人工审查(execReview=passed)才放出。" data-en="Curation & risk: plugins run third-party code inside your local client (medium risk). All entries are authorized for listing and pass manual review before release.">收录与风险说明:插件=安装后在本机客户端内运行第三方代码(标中风险);所有条目均已获授权收录并经过人工审查(execReview=passed)才放出。</span></div>'''
     return page_shell("Agent 插件", "Agent Plugins", "plugins", inner)
 
@@ -1584,7 +1645,7 @@ def render_mcp_detail(m):
         conn_html = (f'<h2 data-zh="安装方式" data-en="Install method">安装方式</h2>'
                      f'<table class="api"><tr><th data-zh="方式" data-en="Method">方式</th><td><code class="inl">{esc(install.get("method", "link"))}</code></td></tr>'
                      f'<tr><th data-zh="适用客户端" data-en="Clients">适用客户端</th><td>{esc(clients)}</td></tr></table>'
-                     f'<p class="hint-dim" data-zh="收录条目:本体由原分发渠道提供,本站不托管;安装后在本地客户端内运行第三方代码,收录已过人工审查。" data-en="Curated entry: distributed by its official channel, not hosted here; runs third-party code inside your local client; manually reviewed at curation time.">收录条目:本体由原分发渠道提供,本站不托管;安装后在本地客户端内运行第三方代码,收录已过人工审查。</p>')
+                     f'<p class="hint-dim" data-zh="指路牌条目:本体由原分发渠道提供,本站不托管;仅核验仓库与许可证(未逐行审计源码),本地运行前请自行核验源码。" data-en="Index entry: distributed by its official channel, not hosted here; only repo/license checked (no full source audit), review code before local execution.">指路牌条目:本体由原分发渠道提供,本站不托管;仅核验仓库与许可证(未逐行审计源码),本地运行前请自行核验源码。</p>')
     elif m["kind"] == "remote":
         for r in m["remotes"]:
             conn_rows += f'<tr><td><code class="inl">{esc(r.get("type",""))}</code></td><td><code class="inl">{esc(r.get("url",""))}</code></td></tr>'
@@ -1608,7 +1669,7 @@ def render_mcp_detail(m):
                           f'<td><code class="inl">{esc((p.get("transport") or {}).get("type",""))}</code></td></tr>')
         conn_html = (f'<h2 data-zh="安装包" data-en="Package">安装包</h2>'
                      f'<table class="api"><tr><th data-zh="仓库" data-en="Registry">仓库</th><th data-zh="标识" data-en="Identifier">标识</th><th data-zh="版本" data-en="Version">版本</th><th data-zh="传输" data-en="Transport">传输</th></tr>{conn_rows}</table>'
-                     f'<p class="hint-warn" data-zh="stdio 本地包:安装即在本机执行第三方进程,收录已过人工供应链审查;请确认客户端来源可信。" data-en="stdio local package: installs and runs third-party code on your machine; supply-chain reviewed at curation time.">stdio 本地包:安装即在本机执行第三方进程,收录已过人工供应链审查;请确认客户端来源可信。</p>'
+                     f'<p class="hint-warn" data-zh="stdio 本地包 / 指路牌条目:在本机执行第三方进程前请先核验上游源码、包签名与维护者身份。" data-en="stdio local package / index entry: verify upstream source, package integrity, and maintainer before executing locally.">stdio 本地包 / 指路牌条目:在本机执行第三方进程前请先核验上游源码、包签名与维护者身份。</p>'
                      + env_table)
     rev = m["reviewed"]
     badge = "MCP" if m.get("entryType", "mcp") == "mcp" else "插件"
@@ -2105,7 +2166,7 @@ def render_about(own, suites):
 
 
 # ---- 构建后处理(wrapper 集成的图标 / 复制配置 / 卡片图标 CSS)----
-DEFAULT_ICON = "assets/avatars/icon-default.svg"
+DEFAULT_ICON = "/assets/avatars/icon-default.svg"
 SHOWCASE = Path(__file__).resolve().parent
 
 slug = mcp_slug  # wrapper 兼容别名(与 mcp_slug 同一规则)
@@ -2152,9 +2213,9 @@ def insert_detail_icons():
                     icon = src
                     break
         html = path.read_text(encoding="utf-8", errors="replace")
-        if '<img class="avatar" style="width:44px;height:44px"' in html:
+        if '<img class="avatar avatar-sm"' in html:
             continue
-        img = f'<img class="avatar" style="width:44px;height:44px" src="{icon}" alt="" width="44" height="44">'
+        img = f'<img class="avatar avatar-sm" src="{icon}" alt="" width="44" height="44">'
         html = html.replace('<div class="card-head"><h1>', '<div class="card-head">' + img + '<h1>', 1)
         path.write_text(html, encoding="utf-8")
 
@@ -2172,7 +2233,7 @@ def inject_mcp_plugin_filters():
         chips = ['<span class="chip on" data-cat="" data-zh="全部" data-en="All">全部</span>']
         for c in cats:
             zh = CAT_LABELS.get(c, c)
-            chips.append(f'<span class="chip" data-cat="{c}" data-zh="{zh}" data-en="{c}">{zh}</span>')
+            chips.append(f'<span class="chip" data-cat="{c}" data-zh="{zh}" data-en="{CATEGORIES_EN.get(c, c)}">{zh}</span>')
         block = ('<div class="search"><input id="q" type="search" '
                  'data-zh="按名称或关键词筛选…" data-en="Filter by name or keyword…" '
                  'data-attr="placeholder" placeholder="按名称或关键词筛选…"></div>\n'
@@ -2265,8 +2326,9 @@ def main():
     _tools_src = ROOT / "tools-store" / "api-import-payload.json"
     src_all += (_tools_src.read_text(encoding="utf-8") if _tools_src.is_file() else "")
 
+    src_hash = sha(src_all)
     for rel, text in pages.items():
-        key = sha(TEMPLATE_VERSION + rel + src_all + text)
+        key = sha(TEMPLATE_VERSION + rel + src_hash + text)
         new_manifest[rel] = key
         p = DIST / rel
         if old_manifest.get(rel) == key and p.is_file():
@@ -2337,7 +2399,7 @@ def main():
         if not f.is_file() or f.is_symlink():
             continue
         rel = str(f.relative_to(DIST)).replace("\\", "/")
-        if rel == "tools.html" or rel.startswith("tools/"):
+        if rel in ("tools.html", "kb.html") or rel.startswith(("tools/", "kb/", "mindmaps/tool-", "mindmaps/kb-")):
             continue  # 工具商店由 render_tools_store 在 manifest 之后生成,不参与清理
         stale_page = rel.endswith((".html", ".svg", ".md")) and rel not in valid
         stale_media = rel.startswith("assets/") and rel not in valid
@@ -2420,6 +2482,7 @@ def main():
                 "slug": t.get("slug"), "name": t.get("name"), "nameZh": t.get("name_zh", ""),
                 "category": t.get("category_id", ""), "form": t.get("form", ""),
                 "summary": t.get("summary", "") or t.get("description", ""),
+                "deployCommand": (t.get("deploy") or {}).get("command", ""),
                 "page": f"/tools/{t.get('slug')}.html",
             } for t in tp.get("tools", []) if t.get("slug")]
         except Exception as e:  # noqa: BLE001
@@ -2452,6 +2515,11 @@ def main():
         render_tools(ASSET_VER)
     except Exception as e:  # noqa: BLE001
         print("[!] 工具商店渲染失败:", e)
+    try:
+        from render_kb import main as render_kb
+        render_kb(ASSET_VER)
+    except Exception as e:  # noqa: BLE001
+        print("[!] 知识库渲染失败:", e)
 
     return 0
 

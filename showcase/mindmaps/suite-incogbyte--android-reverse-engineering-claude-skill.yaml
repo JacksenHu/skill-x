@@ -1,0 +1,18 @@
+root: incogbyte/android-reverse-engineering-claude-skill
+children:
+  - label: 领域覆盖
+    children:
+      - label: 安全防御与对抗规避 (1)
+  - label: 代表技能
+    children:
+      - label: Android 逆向工程
+  - label: 接入与合规
+    children:
+      - label: 精选 1 / 共 1 个技能
+      - label: 许可证 Unlicense
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

@@ -25,6 +25,7 @@ import sys
 import tarfile
 import threading
 import time
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -33,17 +34,56 @@ from urllib.parse import urlparse
 BASE = Path(__file__).resolve().parent
 DB = BASE / "stats.db"
 CACHE = BASE / "cache"
-REGISTRY = json.loads((BASE / "registry.json").read_text(encoding="utf-8"))
+REGISTRY_PATH = BASE / "registry.json"
 MCP_REGISTRY_PATH = BASE.parent / "mcp-registry.json"
-MCP_REGISTRY = json.loads(MCP_REGISTRY_PATH.read_text(encoding="utf-8")) if MCP_REGISTRY_PATH.is_file() else {"servers": []}
 PACKS_REGISTRY_PATH = Path(os.environ.get("PACKS_REGISTRY", BASE.parent / "packs.json"))
-PACKS_REGISTRY = json.loads(PACKS_REGISTRY_PATH.read_text(encoding="utf-8")) if PACKS_REGISTRY_PATH.is_file() else {"packs": []}
 SITE_DATA = Path(os.environ.get("SITE_DATA", "/www/wwwroot/skillx.yueliai.top/site-data.json"))
 RATE_LIMIT = 60  # 次/分钟/IP
-UA = {"User-Agent": "skill-x-api/1.0"}
+UA = {"User-Agent": "skill-x-api/1.1"}
 _rate = {}
+_rate_lock = threading.Lock()
+_json_cache = {}
+_json_lock = threading.Lock()
 
-VERSION = "2026-10-03.2"
+VERSION = "2026-11-15.1"
+
+
+def _load_json_mtime(path: Path, default):
+    if not path.is_file():
+        return default
+    try:
+        st = path.stat().st_mtime_ns
+    except OSError:
+        return default
+    key = str(path)
+    with _json_lock:
+        hit = _json_cache.get(key)
+        if hit and hit[0] == st:
+            return hit[1]
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+    with _json_lock:
+        _json_cache[key] = (st, doc)
+    return doc
+
+
+def get_registry():
+    return _load_json_mtime(REGISTRY_PATH, {"suites": []})
+
+
+def get_mcp_registry():
+    return _load_json_mtime(MCP_REGISTRY_PATH, {"servers": []})
+
+
+def get_packs_registry():
+    return _load_json_mtime(PACKS_REGISTRY_PATH, {"packs": []})
+
+
+REGISTRY = get_registry()
+MCP_REGISTRY = get_mcp_registry()
+PACKS_REGISTRY = get_packs_registry()
 VALID_KEY = re.compile(r"^[\w./-]{1,120}$")
 
 CAT_KW = {
@@ -52,7 +92,13 @@ CAT_KW = {
     "malware": ["样本", "恶意", "病毒", "木马", "后门", "勒索", "c2", "ioc", "yara", "加壳", "免杀", "远控"],
     "forensics": ["内存", "转储", "dump", "进程", "指针", "偏移", "aob", "特征码", "基址", "崩溃"],
     "engineering-hygiene": ["测试", "回归", "验证", "质量", "审查", "纪律", "假红", "污染"],
-    "network-engineering-defense": ["加壳", "脱壳", "混淆", "加解密", "防调试", "反调试", "加固", "防逆向", "反破解", "壳"],
+    "network-engineering-defense": ["加壳", "脱壳", "混淆", "加解密", "防调试", "反调试", "加固", "防逆向", "反破解", "壳", "蓝队", "检测", "waf", "防护"],
+    "defense": ["蓝队", "蜜罐", "防守", "soc", "siem", "edr", "wazuh", "应急", "狩猎", "waf", "ids", "ips", "suricata", "zeek"],
+    "recon": ["侦察", "测绘", "子域名", "端口", "资产", "osint", "指纹"],
+    "vuln": ["漏洞扫描", "poc", "cve", "nuclei", "xray", "nday"],
+    "tunnel": ["代理", "隧道", "内网", "穿透", "转发", "socks"],
+    "intel": ["情报", "cti", "ioc", "misp", "opencti", "威胁情报"],
+    "memory-process": ["dma", "双机", "物理内存", "pcileech", "hypervisor", "注入"],
     "dev-workflow": ["开发", "流程", "工程", "ci", "部署", "调试"],
 }
 
@@ -90,12 +136,9 @@ def tokenize(s: str):
 
 
 def _load_site_data():
-    if not SITE_DATA.is_file():
-        return None
-    try:
-        return json.loads(SITE_DATA.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        return None
+    fallback = BASE.parent / "showcase" / "dist" / "site-data.json"
+    target = SITE_DATA if SITE_DATA.is_file() else fallback
+    return _load_json_mtime(target, None)
 
 
 def _pack_category(p):
@@ -157,9 +200,9 @@ def category_detail(cid, limit=100):
 
 
 def recommend(query: str, top: int = 6):
-    if not SITE_DATA.is_file():
+    data = _load_site_data()
+    if data is None:
         return None
-    data = json.loads(SITE_DATA.read_text(encoding="utf-8"))
     toks = tokenize(query)
     low = (query or "").lower()
     cat_boost = {}
@@ -204,9 +247,73 @@ def recommend(query: str, top: int = 6):
             why.add(c)
         if score > 0:
             scored.append({"pack": pk, "score": score + 2, "why": sorted(why)[:6]})  # 编排层优先 +2
+    for mc in data.get("mcps", []):
+        score, why = 0, set()
+        nm = f"{mc.get('name','')} {mc.get('title','')}".lower()
+        desc = f"{mc.get('description','')} {mc.get('description-zh','')}".lower()
+        for t in toks:
+            if t in nm:
+                score += 10
+                why.add(t)
+            elif t in desc:
+                score += 3
+                why.add(t)
+        c = mc.get("category", "")
+        if cat_boost.get(c):
+            score += cat_boost[c]
+            why.add(c)
+        if score > 0:
+            scored.append({"mcp": mc, "score": score, "why": sorted(why)[:6]})
+    for tl in data.get("tools", []):
+        score, why = 0, set()
+        nm = f"{tl.get('name','')} {tl.get('nameZh','')} {tl.get('slug','')}".lower()
+        desc = f"{tl.get('summary','')}".lower()
+        for t in toks:
+            if t in nm:
+                score += 9
+                why.add(t)
+            elif t in desc:
+                score += 3
+                why.add(t)
+        c = tl.get("category", "")
+        if cat_boost.get(c):
+            score += cat_boost[c]
+            why.add(c)
+        if score > 0:
+            scored.append({"tool": tl, "score": score, "why": sorted(why)[:6]})
     scored.sort(key=lambda x: -x["score"])
     out = []
     for item in scored[:top]:
+        if "mcp" in item:
+            mc = item["mcp"]
+            out.append({
+                "name": mc.get("name"),
+                "name-zh": mc.get("title") or mc.get("name"),
+                "kind": mc.get("entryType", "mcp"),
+                "description": mc.get("description", ""),
+                "description-zh": mc.get("description-zh", ""),
+                "category": mc.get("category", ""),
+                "suite": None,
+                "page": mc.get("page", ""),
+                "install": mc.get("installHint") or (mc.get("install") or {}).get("command") or f"GET /v0/servers/{mc.get('name')}/install",
+                "score": item["score"], "matched": item["why"],
+            })
+            continue
+        if "tool" in item:
+            tl = item["tool"]
+            out.append({
+                "name": tl.get("name"),
+                "name-zh": tl.get("nameZh") or tl.get("name"),
+                "kind": "tool",
+                "description": tl.get("summary", ""),
+                "description-zh": tl.get("summary", ""),
+                "category": tl.get("category", ""),
+                "suite": None,
+                "page": tl.get("page", ""),
+                "install": tl.get("deployCommand", ""),
+                "score": item["score"], "matched": item["why"],
+            })
+            continue
         if "pack" in item:
             pk = item["pack"]
             pers = pk.get("persona") or {}
@@ -235,7 +342,9 @@ def recommend(query: str, top: int = 6):
 
 
 def db():
-    conn = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB, timeout=5.0)
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA synchronous=NORMAL")
     conn.execute("CREATE TABLE IF NOT EXISTS counts(skill TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, updated TEXT)")
     return conn
 
@@ -250,6 +359,13 @@ def bump(skill: str):
     conn.close()
 
 
+def count_of(skill: str) -> int:
+    conn = db()
+    row = conn.execute("SELECT n FROM counts WHERE skill = ?", (skill,)).fetchone()
+    conn.close()
+    return int(row[0]) if row else 0
+
+
 def all_counts():
     conn = db()
     rows = conn.execute("SELECT skill, n FROM counts").fetchall()
@@ -260,7 +376,7 @@ def all_counts():
 def mcp_passed():
     """只放出人工审查通过的条目(MCP/plugin),形状对齐官方 Registry 响应。"""
     out = []
-    for s in MCP_REGISTRY.get("servers", []):
+    for s in get_mcp_registry().get("servers", []):
         cur = (s.get("_meta") or {}).get("top.skillx/curated") or {}
         if (cur.get("reviewed") or {}).get("execReview") != "passed":
             continue
@@ -281,7 +397,7 @@ def mcp_passed():
 
 def mcp_find(name: str):
     """按 name 找已过审条目(原始 server.json + curated)。"""
-    for s in MCP_REGISTRY.get("servers", []):
+    for s in get_mcp_registry().get("servers", []):
         if s.get("name") != name:
             continue
         cur = (s.get("_meta") or {}).get("top.skillx/curated") or {}
@@ -338,8 +454,12 @@ def mcp_install_descriptor(name: str):
         else:
             args = [ident]
         for a in p.get("packageArguments") or []:
-            if a.get("type") == "positional":
-                args.append(a.get("value", ""))
+            if a.get("type") == "positional" and a.get("value"):
+                args.append(str(a["value"]))
+            elif a.get("type") == "named" and a.get("name"):
+                args.append(str(a["name"]))
+                if a.get("value") is not None and str(a.get("value")) != "":
+                    args.append(str(a["value"]))
         env = {}
         for ev in p.get("environmentVariables") or []:
             env[ev.get("name", "")] = ""
@@ -352,9 +472,9 @@ def mcp_install_descriptor(name: str):
             "codex": {"mcp_servers": {short: {"command": runner, "args": args, "env": env}}},
             "vscode": {"servers": {short: {"type": "stdio", "command": runner, "args": args, "env": env}}},
         }
-    gm = gitmcp_url(s.get("websiteUrl") or "")
-    copy_config = ({"mcpServers": {short: {"type": "http", "url": gm}}} if gm
-                   else (client_snippets.get("claude") or {}))
+    gm = gitmcp_url(s.get("websiteUrl") or (s.get("repository") or {}).get("url") or "")
+    copy_config = (client_snippets.get("claude")
+                   or ({"mcpServers": {short: {"type": "http", "url": gm}}} if gm else {}))
     return {
         "name": name, "title": title, "version": s.get("version", ""), "kind": kind,
         "entryType": cur.get("entryType", "mcp"),
@@ -372,13 +492,13 @@ def mcp_install_descriptor(name: str):
 
 def pack_passed():
     """只放出人工审查通过的专家团。"""
-    return [p for p in PACKS_REGISTRY.get("packs", [])
+    return [p for p in get_packs_registry().get("packs", [])
             if (p.get("reviewed") or {}).get("execReview") == "passed"]
 
 
 def pack_find(slug: str):
     """按 slug 找已过审专家团。"""
-    for p in PACKS_REGISTRY.get("packs", []):
+    for p in get_packs_registry().get("packs", []):
         if p.get("slug") == slug and (p.get("reviewed") or {}).get("execReview") == "passed":
             return p
     return None
@@ -495,17 +615,22 @@ def pack_install_md(p) -> str:
 
 def rate_ok(ip: str) -> bool:
     now = time.time()
-    hits = [t for t in _rate.get(ip, []) if now - t < 60]
-    if len(hits) >= RATE_LIMIT:
+    with _rate_lock:
+        if len(_rate) > 4096:
+            stale = [k for k, v in _rate.items() if not v or now - v[-1] >= 60]
+            for k in stale:
+                _rate.pop(k, None)
+        hits = [t for t in _rate.get(ip, []) if now - t < 60]
+        if len(hits) >= RATE_LIMIT:
+            _rate[ip] = hits
+            return False
+        hits.append(now)
         _rate[ip] = hits
-        return False
-    hits.append(now)
-    _rate[ip] = hits
-    return True
+        return True
 
 
 def find_suite(ns: str):
-    for suite in REGISTRY.get("suites", []):
+    for suite in get_registry().get("suites", []):
         if suite.get("namespace") == ns:
             return suite
     return None
@@ -543,11 +668,24 @@ def _pick_skill_prefix(members, suite, skill: str):
     return None
 
 
+def _tarball_url(suite) -> str:
+    branch = suite.get("branch", "main")
+    upstream = (suite.get("upstream") or "").rstrip("/")
+    if "gitlab.com/" in upstream:
+        path = upstream.split("gitlab.com/", 1)[1].removesuffix(".git")
+        repo = path.rsplit("/", 1)[-1]
+        return f"https://gitlab.com/{path}/-/archive/{branch}/{repo}-{branch}.tar.gz"
+    if "codeberg.org/" in upstream:
+        path = upstream.split("codeberg.org/", 1)[1].removesuffix(".git")
+        return f"https://codeberg.org/{path}/archive/{branch}.tar.gz"
+    ns = suite["namespace"].split(":", 1)[-1]
+    owner, repo = ns.split("/", 1)
+    return f"https://codeload.github.com/{owner}/{repo}/tar.gz/refs/heads/{branch}"
+
+
 def fetch_repack(suite, skill: str) -> bytes:
     """Fetch the upstream tarball, extract this skill, repack with <skill>/ as root."""
-    owner, repo = suite["namespace"].split("/", 1)
-    branch = suite.get("branch", "main")
-    url = f"https://codeload.github.com/{owner}/{repo}/tar.gz/refs/heads/{branch}"
+    url = _tarball_url(suite)
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
         data = r.read()
@@ -561,11 +699,13 @@ def fetch_repack(suite, skill: str) -> bytes:
         for m in tf_in.getmembers():
             if not m.name.startswith(prefix):
                 continue
-            rel = m.name[len(prefix):]
-            if not rel:
+            rel = m.name[len(prefix):].lstrip("/")
+            if not rel or ".." in rel.split("/"):
+                continue
+            if not (m.isdir() or m.isreg()):
                 continue
             m2 = tarfile.TarInfo(f"{skill}/{rel}")
-            m2.type, m2.mode, m2.mtime = m.type, m.mode, m.mtime
+            m2.type, m2.mode, m2.mtime = m.type, m.mode & 0o755, m.mtime
             if m.isdir():
                 tf_out.addfile(m2)
             elif m.isreg():
@@ -752,13 +892,16 @@ class Handler(BaseHTTPRequestHandler):
                     for k, v in secrets.items():
                         node["headers"][k] = v
             bump(f"mcp-connect:{name}")
-            return self._json({"ok": True, "name": name, "client": client, "configSnippet": snippet, "n": all_counts().get(f"mcp-connect:{name}", 0)})
+            return self._json({"ok": True, "name": name, "client": client, "configSnippet": snippet, "n": count_of(f"mcp-connect:{name}")})
         if path == "/api/mcp/install":
             name = str(body.get("name", "")).strip()
             if not name or not VALID_KEY.match(name):
                 return self._json({"error": "bad name"}, 400)
+            s, _ = mcp_find(name)
+            if not s:
+                return self._json({"error": "server not found or not reviewed"}, 404)
             bump(f"mcp:{name}")
-            return self._json({"ok": True, "name": name, "n": all_counts().get(f"mcp:{name}", 0)})
+            return self._json({"ok": True, "name": name, "n": count_of(f"mcp:{name}")})
         if path == "/api/plugin/install":
             name = str(body.get("name", "")).strip()
             if not name or not VALID_KEY.match(name):
@@ -767,7 +910,7 @@ class Handler(BaseHTTPRequestHandler):
             if not s or cur.get("entryType", "mcp") != "plugin":
                 return self._json({"error": "plugin not found or not reviewed"}, 404)
             bump(f"plugin:{name}")
-            return self._json({"ok": True, "name": name, "n": all_counts().get(f"plugin:{name}", 0)})
+            return self._json({"ok": True, "name": name, "n": count_of(f"plugin:{name}")})
         if path == "/api/pack/install":
             slug = str(body.get("slug", "")).strip()
             if not slug or not re.fullmatch(r"[a-z0-9-]{3,41}", slug):
@@ -775,7 +918,7 @@ class Handler(BaseHTTPRequestHandler):
             if not pack_find(slug):
                 return self._json({"error": "pack not found or not reviewed"}, 404)
             bump(f"pack:{slug}")
-            return self._json({"ok": True, "slug": slug, "n": all_counts().get(f"pack:{slug}", 0)})
+            return self._json({"ok": True, "slug": slug, "n": count_of(f"pack:{slug}")})
         if path == "/api/recommend":
             q = str(body.get("query") or body.get("q") or "").strip()
             if not q:
@@ -789,14 +932,15 @@ class Handler(BaseHTTPRequestHandler):
         if not skill or not VALID_KEY.match(skill):
             return self._json({"error": "bad skill"}, 400)
         bump(skill)
-        self._json({"ok": True, "skill": skill, "action": action, "n": all_counts().get(skill, 0)})
+        self._json({"ok": True, "skill": skill, "action": action, "n": count_of(skill)})
 
     def _dl(self, ns: str, skill: str):
         suite = find_suite(ns)
         if not suite or skill not in (suite.get("skills") or []):
             return self._json({"error": "not in whitelist"}, 403)
         CACHE.mkdir(exist_ok=True)
-        cache_file = CACHE / f"{ns.replace('/', '--')}--{skill}.tar.gz"
+        br = re.sub(r"[^\w.-]+", "-", suite.get("branch", "main"))
+        cache_file = CACHE / f"{ns.replace('/', '--').replace(':', '--')}--{br}--{skill}.tar.gz"
         bump(f"{ns}/{skill}")
         if cache_file.is_file():
             data = cache_file.read_bytes()
@@ -805,7 +949,9 @@ class Handler(BaseHTTPRequestHandler):
                 data = fetch_repack(suite, skill)
             except Exception as e:  # noqa: BLE001
                 return self._json({"error": f"upstream fetch failed: {e}"}, 502)
-            cache_file.write_bytes(data)
+            tmp_file = cache_file.with_suffix(f".{threading.get_ident()}.tmp")
+            tmp_file.write_bytes(data)
+            os.replace(tmp_file, cache_file)
         self.send_response(200)
         self.send_header("Content-Type", "application/gzip")
         self.send_header("Content-Disposition", f'attachment; filename="{skill}.tar.gz"')

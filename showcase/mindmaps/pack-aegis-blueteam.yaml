@@ -1,0 +1,12 @@
+root: 苍盾 · 蓝队狩猎与应急
+children:
+  - label: 编排能力
+    children:
+      - label: Wazuh SIEM 告警分诊
+      - label: Wireshark PCAP 流量取证
+      - label: 内存取证与恶意样本拆解
+  - label: 闭环产出
+    children:
+      - label: Sigma/YARA 规则固化
+      - label: 误报基线回归验证
+      - label: CSIRT 证据链交付

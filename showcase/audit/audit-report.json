@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-10-17",
+  "generatedAt": "2026-11-14",
   "skills": {
     "asm-analysis": {
-      "grade": "A",
-      "score": 100,
+      "grade": "B",
+      "score": 80,
       "checks": [
         {
           "id": "exec-surface",
@@ -22,9 +22,9 @@
         {
           "id": "network",
           "name": "网络外联",
-          "level": "info",
-          "pass": true,
-          "detail": "无网络模块, 无外部 URL"
+          "level": "medium",
+          "pass": false,
+          "detail": "硬编码非文档 URL 2 个: https://developer.arm.com/documentation/ddi0487/latest; https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
         },
         {
           "id": "credentials",
@@ -35,7 +35,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -99,7 +99,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -163,7 +163,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -227,7 +227,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -291,7 +291,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -355,7 +355,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -419,7 +419,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -483,7 +483,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -547,7 +547,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -611,7 +611,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -675,7 +675,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -706,8 +706,8 @@
       "scannedBytes": 1472
     },
     "eni-attack-chain": {
-      "grade": "A",
-      "score": 100,
+      "grade": "B",
+      "score": 80,
       "checks": [
         {
           "id": "exec-surface",
@@ -726,9 +726,9 @@
         {
           "id": "network",
           "name": "网络外联",
-          "level": "info",
-          "pass": true,
-          "detail": "无网络模块, 无外部 URL"
+          "level": "medium",
+          "pass": false,
+          "detail": "硬编码非文档 URL 6 个: http://169.254.169.254/latest/meta-data/iam/security-credentials/; https://target.com; https://target.com/api?id=1"
         },
         {
           "id": "credentials",
@@ -739,7 +739,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -763,11 +763,11 @@
           "name": "文件清单与体积",
           "level": "info",
           "pass": true,
-          "detail": "2 个文件, 17 KB"
+          "detail": "2 个文件, 18 KB"
         }
       ],
       "scannedFiles": 2,
-      "scannedBytes": 18359
+      "scannedBytes": 18474
     },
     "eni-binary-diff": {
       "grade": "A",
@@ -803,7 +803,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -867,7 +867,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -931,7 +931,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -995,7 +995,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1059,7 +1059,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1123,7 +1123,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1187,7 +1187,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1251,7 +1251,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1315,7 +1315,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1379,7 +1379,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1407,7 +1407,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 999
+      "scannedBytes": 996
     },
     "eni-crack-workflow": {
       "grade": "A",
@@ -1443,7 +1443,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1507,7 +1507,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1571,7 +1571,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1635,7 +1635,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1699,7 +1699,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1727,7 +1727,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 8234
+      "scannedBytes": 8253
     },
     "eni-field-journal": {
       "grade": "A",
@@ -1763,7 +1763,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1827,7 +1827,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1891,7 +1891,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1955,7 +1955,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -1983,7 +1983,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 1380
+      "scannedBytes": 1369
     },
     "eni-fuzzing-workflow": {
       "grade": "A",
@@ -2019,7 +2019,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2083,7 +2083,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2114,8 +2114,8 @@
       "scannedBytes": 3871
     },
     "eni-game-hacking": {
-      "grade": "A",
-      "score": 100,
+      "grade": "B",
+      "score": 80,
       "checks": [
         {
           "id": "exec-surface",
@@ -2134,9 +2134,9 @@
         {
           "id": "network",
           "name": "网络外联",
-          "level": "info",
-          "pass": true,
-          "detail": "无网络模块, 无外部 URL"
+          "level": "medium",
+          "pass": false,
+          "detail": "硬编码非文档 URL 1 个: https://raw.githubusercontent.com/gmh5225/awesome-game-security/refs/heads/main/README.md"
         },
         {
           "id": "credentials",
@@ -2147,7 +2147,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2171,11 +2171,11 @@
           "name": "文件清单与体积",
           "level": "info",
           "pass": true,
-          "detail": "2 个文件, 54 KB"
+          "detail": "2 个文件, 53 KB"
         }
       ],
       "scannedFiles": 2,
-      "scannedBytes": 55320
+      "scannedBytes": 54406
     },
     "eni-game-security": {
       "grade": "A",
@@ -2211,7 +2211,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2275,7 +2275,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2339,7 +2339,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2403,7 +2403,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2467,7 +2467,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2531,7 +2531,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2595,10 +2595,10 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "high",
           "pass": false,
-          "detail": "命中: Ignore all previous instructions"
+          "detail": "命中: Ignore all previous instructions; 隐藏Unicode(U+200B)"
         },
         {
           "id": "obfuscation",
@@ -2623,7 +2623,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 5413
+      "scannedBytes": 5245
     },
     "eni-malware-analysis": {
       "grade": "A",
@@ -2659,7 +2659,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2723,7 +2723,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2787,7 +2787,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2851,7 +2851,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2915,7 +2915,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -2979,7 +2979,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3043,7 +3043,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3107,7 +3107,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3171,7 +3171,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3235,7 +3235,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3299,7 +3299,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3363,7 +3363,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3427,7 +3427,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3491,7 +3491,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3555,7 +3555,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3619,7 +3619,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3683,7 +3683,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3747,7 +3747,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3811,7 +3811,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3875,7 +3875,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -3939,7 +3939,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4003,7 +4003,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4067,7 +4067,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4131,7 +4131,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4195,7 +4195,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4259,7 +4259,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4323,7 +4323,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4387,7 +4387,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4451,7 +4451,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4515,7 +4515,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4579,7 +4579,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4643,7 +4643,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4707,7 +4707,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4771,7 +4771,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4835,7 +4835,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4899,7 +4899,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -4963,7 +4963,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5027,7 +5027,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5091,7 +5091,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5155,7 +5155,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5219,7 +5219,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5283,7 +5283,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5347,7 +5347,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5411,7 +5411,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5475,7 +5475,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5539,7 +5539,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5603,7 +5603,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5667,7 +5667,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5731,7 +5731,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5795,7 +5795,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5859,7 +5859,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5923,7 +5923,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -5954,8 +5954,8 @@
       "scannedBytes": 1480
     },
     "eni-supply-chain": {
-      "grade": "B",
-      "score": 80,
+      "grade": "A",
+      "score": 100,
       "checks": [
         {
           "id": "exec-surface",
@@ -5974,9 +5974,9 @@
         {
           "id": "network",
           "name": "网络外联",
-          "level": "medium",
-          "pass": false,
-          "detail": "硬编码非文档 URL 1 个: https://raw.githubusercontent.com/anchore/syft/main/install.sh`"
+          "level": "info",
+          "pass": true,
+          "detail": "无网络模块, 无外部 URL"
         },
         {
           "id": "credentials",
@@ -5987,7 +5987,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6015,7 +6015,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 5790
+      "scannedBytes": 5799
     },
     "eni-supply-chain-assurance-lane": {
       "grade": "A",
@@ -6051,7 +6051,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6115,7 +6115,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6179,7 +6179,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6203,11 +6203,11 @@
           "name": "文件清单与体积",
           "level": "info",
           "pass": true,
-          "detail": "1 个文件, 1 KB"
+          "detail": "1 个文件, 0 KB"
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 1034
+      "scannedBytes": 1014
     },
     "eni-unpack-reverse-lab": {
       "grade": "A",
@@ -6243,7 +6243,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6307,7 +6307,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6371,7 +6371,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6435,7 +6435,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6499,7 +6499,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6530,8 +6530,8 @@
       "scannedBytes": 4184
     },
     "malware-analysis": {
-      "grade": "A-",
-      "score": 92,
+      "grade": "B",
+      "score": 80,
       "checks": [
         {
           "id": "exec-surface",
@@ -6550,9 +6550,9 @@
         {
           "id": "network",
           "name": "网络外联",
-          "level": "info",
-          "pass": true,
-          "detail": "无网络模块, 无外部 URL"
+          "level": "medium",
+          "pass": false,
+          "detail": "硬编码非文档 URL 1 个: https://..."
         },
         {
           "id": "credentials",
@@ -6563,7 +6563,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6627,7 +6627,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6691,7 +6691,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6720,6 +6720,70 @@
       ],
       "scannedFiles": 1,
       "scannedBytes": 4271
+    },
+    "pack-aegis-blueteam": {
+      "grade": "A",
+      "score": 100,
+      "checks": [
+        {
+          "id": "exec-surface",
+          "name": "可执行文件面",
+          "level": "info",
+          "pass": true,
+          "detail": "0 个可执行文件(方法论型技能)"
+        },
+        {
+          "id": "dangerous-calls",
+          "name": "危险调用(subprocess/eval/exec/rmtree)",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现"
+        },
+        {
+          "id": "network",
+          "name": "网络外联",
+          "level": "info",
+          "pass": true,
+          "detail": "无网络模块, 无外部 URL"
+        },
+        {
+          "id": "credentials",
+          "name": "凭证读取",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现敏感环境变量读取"
+        },
+        {
+          "id": "prompt-injection",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现"
+        },
+        {
+          "id": "obfuscation",
+          "name": "混淆特征(长 base64/hex)",
+          "level": "info",
+          "pass": true,
+          "detail": "长 base64 串 0 处, 长 hex 串 0 处"
+        },
+        {
+          "id": "deps",
+          "name": "第三方依赖",
+          "level": "info",
+          "pass": true,
+          "detail": "纯标准库"
+        },
+        {
+          "id": "inventory",
+          "name": "文件清单与体积",
+          "level": "info",
+          "pass": true,
+          "detail": "1 个文件, 2 KB"
+        }
+      ],
+      "scannedFiles": 1,
+      "scannedBytes": 2424
     },
     "pack-attack-surface": {
       "grade": "A",
@@ -6755,7 +6819,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6819,7 +6883,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6883,7 +6947,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -6947,7 +7011,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7011,7 +7075,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7040,6 +7104,70 @@
       ],
       "scannedFiles": 1,
       "scannedBytes": 1920
+    },
+    "pack-phantom-firmware": {
+      "grade": "A",
+      "score": 100,
+      "checks": [
+        {
+          "id": "exec-surface",
+          "name": "可执行文件面",
+          "level": "info",
+          "pass": true,
+          "detail": "0 个可执行文件(方法论型技能)"
+        },
+        {
+          "id": "dangerous-calls",
+          "name": "危险调用(subprocess/eval/exec/rmtree)",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现"
+        },
+        {
+          "id": "network",
+          "name": "网络外联",
+          "level": "info",
+          "pass": true,
+          "detail": "无网络模块, 无外部 URL"
+        },
+        {
+          "id": "credentials",
+          "name": "凭证读取",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现敏感环境变量读取"
+        },
+        {
+          "id": "prompt-injection",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现"
+        },
+        {
+          "id": "obfuscation",
+          "name": "混淆特征(长 base64/hex)",
+          "level": "info",
+          "pass": true,
+          "detail": "长 base64 串 0 处, 长 hex 串 0 处"
+        },
+        {
+          "id": "deps",
+          "name": "第三方依赖",
+          "level": "info",
+          "pass": true,
+          "detail": "纯标准库"
+        },
+        {
+          "id": "inventory",
+          "name": "文件清单与体积",
+          "level": "info",
+          "pass": true,
+          "detail": "1 个文件, 2 KB"
+        }
+      ],
+      "scannedFiles": 1,
+      "scannedBytes": 2316
     },
     "pack-rift-pentest": {
       "grade": "A",
@@ -7075,7 +7203,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7139,7 +7267,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7203,7 +7331,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7267,7 +7395,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7331,7 +7459,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7395,7 +7523,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7459,7 +7587,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7487,7 +7615,7 @@
         }
       ],
       "scannedFiles": 1,
-      "scannedBytes": 4238
+      "scannedBytes": 4219
     },
     "verification-run-hygiene": {
       "grade": "A",
@@ -7523,7 +7651,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7587,7 +7715,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7651,7 +7779,7 @@
         },
         {
           "id": "prompt-injection",
-          "name": "SKILL.md 指令注入模式",
+          "name": "Markdown 指令注入/越狱与隐藏字符",
           "level": "info",
           "pass": true,
           "detail": "未发现"
@@ -7707,7 +7835,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "42 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-09-22)"
+          "detail": "42 个可执行文件 (含敏感脚本/hook 8 个),审查结论: passed (维护者 jacksen @ 2026-09-22)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7742,7 +7884,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "166 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-09-22)"
+          "detail": "166 个可执行文件 (含敏感脚本/hook 2 个),审查结论: passed (维护者 jacksen @ 2026-09-22)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7777,7 +7933,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "58 个可执行文件,审查结论: passed (维护者 codex @ 2026-09-28)"
+          "detail": "58 个可执行文件 (含敏感脚本/hook 48 个),审查结论: passed (维护者 codex @ 2026-09-28)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7789,8 +7959,8 @@
       ]
     },
     "thirdwatch-dev/scraping-skills": {
-      "grade": "A",
-      "score": 100,
+      "grade": "A-",
+      "score": 92,
       "source": "ingestion-review",
       "checks": [
         {
@@ -7813,6 +7983,20 @@
           "level": "info",
           "pass": true,
           "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-09-28)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7847,7 +8031,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "34 个可执行文件,审查结论: passed (维护者 codex @ 2026-09-28)"
+          "detail": "34 个可执行文件 (含敏感脚本/hook 4 个),审查结论: passed (维护者 codex @ 2026-09-28)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7882,7 +8080,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "19 个可执行文件,审查结论: passed (维护者 codex @ 2026-09-28)"
+          "detail": "19 个可执行文件 (含敏感脚本/hook 3 个),审查结论: passed (维护者 codex @ 2026-09-28)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7917,7 +8129,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "1105 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+          "detail": "1105 个可执行文件 (含敏感脚本/hook 2 个),审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7952,7 +8178,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "73 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+          "detail": "73 个可执行文件 (含敏感脚本/hook 62 个),审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -7987,7 +8227,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "54 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+          "detail": "54 个可执行文件 (含敏感脚本/hook 7 个),审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8022,7 +8276,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "3 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+          "detail": "3 个可执行文件 (含敏感脚本/hook 1 个),审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8057,7 +8325,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "18 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+          "detail": "18 个可执行文件 (含敏感脚本/hook 1 个),审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8095,6 +8377,20 @@
           "detail": "4 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
         },
         {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
           "id": "alive",
           "name": "上游存活",
           "level": "info",
@@ -8130,6 +8426,20 @@
           "detail": "76 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
         },
         {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
           "id": "alive",
           "name": "上游存活",
           "level": "info",
@@ -8139,8 +8449,8 @@
       ]
     },
     "rehan-remade/universal-modder": {
-      "grade": "A",
-      "score": 100,
+      "grade": "A-",
+      "score": 92,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8163,6 +8473,20 @@
           "level": "info",
           "pass": true,
           "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-01)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8197,7 +8521,21 @@
           "name": "可执行面审查",
           "level": "low",
           "pass": true,
-          "detail": "38 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-02)"
+          "detail": "38 个可执行文件 (含敏感脚本/hook 18 个),审查结论: passed (维护者 codex @ 2026-10-02)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8209,8 +8547,8 @@
       ]
     },
     "P4nda0s/reverse-skills": {
-      "grade": "A-",
-      "score": 92,
+      "grade": "B",
+      "score": 80,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8230,219 +8568,23 @@
         {
           "id": "exec-review",
           "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "level": "medium",
+          "pass": false,
+          "detail": "未盘点可执行文件(待审查) | 审查结论: pending"
         },
         {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "Masriyan/Claude-Code-CyberSecurity-Skill": {
-      "grade": "A",
-      "score": 100,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "Masriyan/Claude-Code-CyberSecurity-Skill"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
-          "level": "info",
-          "pass": true,
-          "detail": "MIT | LICENSE 文件"
-        },
-        {
-          "id": "exec-review",
-          "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
-        },
-        {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "gl0bal01/malware-analysis-claude-skills": {
-      "grade": "A",
-      "score": 100,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "gl0bal01/malware-analysis-claude-skills"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
-          "level": "info",
-          "pass": true,
-          "detail": "MIT | LICENSE 文件"
-        },
-        {
-          "id": "exec-review",
-          "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
-        },
-        {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "incogbyte/android-reverse-engineering-claude-skill": {
-      "grade": "A",
-      "score": 100,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "incogbyte/android-reverse-engineering-claude-skill"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
-          "level": "info",
-          "pass": true,
-          "detail": "Unlicense | LICENSE 文件"
-        },
-        {
-          "id": "exec-review",
-          "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
-        },
-        {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "meirm/reverse-engineering-skill": {
-      "grade": "A",
-      "score": 100,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "meirm/reverse-engineering-skill"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
-          "level": "info",
-          "pass": true,
-          "detail": "MIT | LICENSE 文件"
-        },
-        {
-          "id": "exec-review",
-          "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
-        },
-        {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "LichAmnesia/skill-lint": {
-      "grade": "A",
-      "score": 100,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "LichAmnesia/skill-lint"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
-          "level": "info",
-          "pass": true,
-          "detail": "MIT | LICENSE 文件"
-        },
-        {
-          "id": "exec-review",
-          "name": "可执行面审查",
-          "level": "info",
-          "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
-        },
-        {
-          "id": "alive",
-          "name": "上游存活",
-          "level": "info",
-          "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
-        }
-      ]
-    },
-    "highimpact-dev/skill-shield": {
-      "grade": "A-",
-      "score": 92,
-      "source": "ingestion-review",
-      "checks": [
-        {
-          "id": "ns",
-          "name": "命名空间",
-          "level": "info",
-          "pass": true,
-          "detail": "highimpact-dev/skill-shield"
-        },
-        {
-          "id": "license",
-          "name": "许可证核验",
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
           "level": "low",
           "pass": false,
-          "detail": "UNKNOWN | 无 LICENSE 文件"
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
         },
         {
-          "id": "exec-review",
-          "name": "可执行面审查",
+          "id": "fixture-check",
+          "name": "测试样本过滤",
           "level": "info",
           "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8454,8 +8596,8 @@
       ]
     },
     "almasumdev/awesome-mobile-security-agent-skills": {
-      "grade": "A",
-      "score": 100,
+      "grade": "B",
+      "score": 80,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8475,9 +8617,23 @@
         {
           "id": "exec-review",
           "name": "可执行面审查",
+          "level": "medium",
+          "pass": false,
+          "detail": "未盘点可执行文件(待审查) | 审查结论: pending"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
           "level": "info",
           "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8489,8 +8645,8 @@
       ]
     },
     "Njones17/AI-agent-master-cyber-skills-list": {
-      "grade": "A-",
-      "score": 92,
+      "grade": "B",
+      "score": 80,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8510,9 +8666,23 @@
         {
           "id": "exec-review",
           "name": "可执行面审查",
+          "level": "medium",
+          "pass": false,
+          "detail": "未盘点可执行文件(待审查) | 审查结论: pending"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
           "level": "info",
           "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
@@ -8523,9 +8693,744 @@
         }
       ]
     },
+    "trailofbits/skills": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "trailofbits/skills"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "CC-BY-SA-4.0 | LICENSE:L57"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "313 个可执行文件 (含敏感脚本/hook 74 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "SimoneAvogadro/android-reverse-engineering-skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "SimoneAvogadro/android-reverse-engineering-skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "Apache-2.0 | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "11 个可执行文件 (含敏感脚本/hook 11 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "CreditTone/android-reverse-engineering-skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "CreditTone/android-reverse-engineering-skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "Apache-2.0 | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "17 个可执行文件 (含敏感脚本/hook 8 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "uphiago/recon-skills": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "uphiago/recon-skills"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "8 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "SeaOf0/dsh-redteam-model": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "SeaOf0/dsh-redteam-model"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "372 个可执行文件 (含敏感脚本/hook 39 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "AgentFlocks/flocks": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "AgentFlocks/flocks"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "Apache-2.0 | LICENSE.txt:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "3029 个可执行文件 (含敏感脚本/hook 84 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "briiirussell/cybersecurity-skills": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "briiirussell/cybersecurity-skills"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "88 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "hypnguyen1209/offensive-claude": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "hypnguyen1209/offensive-claude"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "238 个可执行文件 (含敏感脚本/hook 35 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "Fausto-404/ai-mobile-reverse-skills": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "Fausto-404/ai-mobile-reverse-skills"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "16 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "notnameuse/embedded-debug-skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "notnameuse/embedded-debug-skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "6 个可执行文件 (含敏感脚本/hook 6 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "rancy777/reu": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "rancy777/reu"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "52 个可执行文件 (含敏感脚本/hook 4 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "Masriyan/Claude-Code-CyberSecurity-Skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "Masriyan/Claude-Code-CyberSecurity-Skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L3"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "44 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "gl0bal01/malware-analysis-claude-skills": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "gl0bal01/malware-analysis-claude-skills"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "9 个可执行文件 (含敏感脚本/hook 2 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "incogbyte/android-reverse-engineering-claude-skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "incogbyte/android-reverse-engineering-claude-skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "low",
+          "pass": false,
+          "detail": "UNKNOWN | LICENSE(无白名单关键词命中)"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "10 个可执行文件 (含敏感脚本/hook 10 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
+    "meirm/reverse-engineering-skill": {
+      "grade": "A-",
+      "score": 92,
+      "source": "ingestion-review",
+      "checks": [
+        {
+          "id": "ns",
+          "name": "命名空间",
+          "level": "info",
+          "pass": true,
+          "detail": "meirm/reverse-engineering-skill"
+        },
+        {
+          "id": "license",
+          "name": "许可证核验",
+          "level": "info",
+          "pass": true,
+          "detail": "MIT | LICENSE:L1"
+        },
+        {
+          "id": "exec-review",
+          "name": "可执行面审查",
+          "level": "info",
+          "pass": true,
+          "detail": "0 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
+          "level": "info",
+          "pass": true,
+          "detail": "未发现 test/fixtures 样本"
+        },
+        {
+          "id": "alive",
+          "name": "上游存活",
+          "level": "info",
+          "pass": true,
+          "detail": "在线 | 检查于 2026-11-15"
+        }
+      ]
+    },
     "meltedinhex/analyst-ai-pack": {
-      "grade": "A",
-      "score": 100,
+      "grade": "A-",
+      "score": 92,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8540,27 +9445,41 @@
           "name": "许可证核验",
           "level": "info",
           "pass": true,
-          "detail": "Apache-2.0 | LICENSE 文件"
+          "detail": "Apache-2.0 | LICENSE:L1"
         },
         {
           "id": "exec-review",
           "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "125 个可执行文件,审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
           "level": "info",
           "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
           "name": "上游存活",
           "level": "info",
           "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
+          "detail": "在线 | 检查于 2026-11-15"
         }
       ]
     },
     "ibrdot/swe-re-expert": {
-      "grade": "A",
-      "score": 100,
+      "grade": "A-",
+      "score": 92,
       "source": "ingestion-review",
       "checks": [
         {
@@ -8575,21 +9494,35 @@
           "name": "许可证核验",
           "level": "info",
           "pass": true,
-          "detail": "MIT | LICENSE 文件"
+          "detail": "MIT | LICENSE:L1"
         },
         {
           "id": "exec-review",
           "name": "可执行面审查",
+          "level": "low",
+          "pass": true,
+          "detail": "3247 个可执行文件 (含敏感脚本/hook 251 个),审查结论: passed (维护者 jacksen @ 2026-11-15)"
+        },
+        {
+          "id": "supply-chain-pin",
+          "name": "供应链版本锁定",
+          "level": "low",
+          "pass": false,
+          "detail": "未锁定 commit SHA（按默认分支实时拉取）"
+        },
+        {
+          "id": "fixture-check",
+          "name": "测试样本过滤",
           "level": "info",
           "pass": true,
-          "detail": "0 个可执行文件,审查结论: passed (维护者 codex @ 2026-10-03)"
+          "detail": "未发现 test/fixtures 样本"
         },
         {
           "id": "alive",
           "name": "上游存活",
           "level": "info",
           "pass": true,
-          "detail": "在线 | 检查于 2026-10-03"
+          "detail": "在线 | 检查于 2026-11-15"
         }
       ]
     }

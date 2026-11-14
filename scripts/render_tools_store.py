@@ -16,14 +16,20 @@ TS = ROOT / "tools-store"
 DETAIL_DIR = DIST / "tools"
 
 sys.path.insert(0, str(SHOWCASE))
-from svg_map import mmap_html  # noqa: E402
-from svg_map import mindmap_tree, render_svg  # noqa: E402
+from svg_map import mindmap_tree, mmap_html, render_svg  # noqa: E402
 
 CAT_COLORS = {
-    "recon": "data", "vuln": "pentest", "lab": "dev-workflow",
-    "tunnel": "malware", "defense": "forensics", "intel": "reverse-engineering",
+    "recon": "data",
+    "vuln": "pentest",
+    "pentest": "pentest",
+    "lab": "dev-workflow",
+    "tunnel": "malware",
+    "defense": "forensics",
+    "forensics": "forensics",
+    "intel": "reverse-engineering",
+    "reverse-engineering": "reverse-engineering",
     "network-engineering-defense": "network-engineering-defense",
-    "memory-process": "malware",
+    "memory-process": "memory-process",
 }
 
 
@@ -57,20 +63,21 @@ def nav(active):
         ("/mcp.html", "MCP", "MCP", "mcp"),
         ("/plugins.html", "插件", "Plugins", "plugins"),
         ("/tools.html", "工具商店", "Tool Store", "tools"),
+        ("/kb.html", "知识库", "Knowledge Base", "kb"),
         ("/api.html", "API", "API", "api"),
         ("/about.html", "关于", "About", "about"),
     ]
-    links = ['<a class="brand" href="/">Skill X</a>']
+    links = ['<a class="brand" href="/">Skill <b>X</b></a>']
     for href, zh, en, key in items:
         cls = 'class="nav active"' if key == active else 'class="nav"'
         links.append(f'<a href="{href}" {cls} data-zh="{zh}" data-en="{en}">{zh}</a>')
     links.append('<button class="lang-btn">EN</button>')
-    return f'<div class="topnav">{"\n  ".join(links)}</div>'
+    return f'<nav class="topnav" aria-label="主导航">{"\n  ".join(links)}</nav>'
 
 
 def footer():
-    return ('<footer><a href="/">Skill X</a> · 安全研究 / 逆向工程技能与工具库 · '
-            '<a href="/about.html">关于</a></footer>')
+    return ('<footer><a class="back" href="/">← <span data-zh="返回首页" data-en="Home">返回首页</span></a> · '
+            'Skill X · <a href="/about.html" data-zh="关于" data-en="About">关于</a></footer>')
 
 
 def head(title, asset_ver=""):
@@ -83,9 +90,10 @@ def head(title, asset_ver=""):
 <div class="scroll-progress" aria-hidden="true"></div>'''
 
 
-def upstream_badge(up):
-    """条目徽标：授权收录标注 + 部署入口实测结果（由 scripts/upstream_audit.py 驱动）。"""
+def upstream_badge(up, platform=""):
     parts = ['<span class="tag ok" title="该条目已获授权收录与分发">已授权收录</span>']
+    if platform and platform != "github":
+        parts.append(f'<span class="tag dim">{esc(platform.upper())}</span>')
     if up:
         if up.get("deployBroken"):
             parts.append('<span class="tag danger" title="实测：部署入口已消失，无法按命令安装">部署不可用</span>')
@@ -94,6 +102,19 @@ def upstream_badge(up):
         if up.get("lastCheck"):
             parts.append('<span class="tag dim">核验 ' + esc(str(up["lastCheck"])) + '</span>')
     return '<div class="meta">' + ''.join(parts) + '</div>'
+
+
+def _detect_platform(docs_url: str) -> str:
+    u = (docs_url or "").lower()
+    if "gitlab.com" in u:
+        return "gitlab"
+    if "codeberg.org" in u:
+        return "codeberg"
+    if "gitee.com" in u:
+        return "gitee"
+    if "github.com" in u:
+        return "github"
+    return ""
 
 
 def meta_html(t, cat_meta):
@@ -112,40 +133,8 @@ def meta_html(t, cat_meta):
     return f'<div class="meta">{"".join(parts)}</div>'
 
 
-def tool_mindmap(t, cat_meta):
-    """五分支结构导图:概览 / 部署 / 能力 / 依赖与授权 / 适用场景。
-
-    收录新工具后必须保证此函数能产出非空分支,否则详情页导图会退化。
-    """
-    cat = t.get("category_id", "")
-    cm = cat_meta.get(cat, {})
-    deploy = t.get("deploy") or {}
-    method = deploy.get("method") or "—"
-    form = t.get("form") or "—"
-    ports = [str(x) for x in (t.get("ports") or [])]
-    up = t.get("upstream") or {}
-    labels = [str(x) for x in (t.get("labels") or []) if x]
-
-    cmd = (deploy.get("command") or "").strip()
-    if len(cmd) > 52:
-        cmd = cmd[:51] + "…"
-
-    branches = [
-        ("概览", [cm.get("name", cat) or "未分类", f"形态 {form}", f"部署 {method}"]),
-        ("部署", [f"方式 {method}", cmd or "—", (f"端口 {','.join(ports)}" if ports else "无固定端口")]),
-        ("能力", (labels[:5] or ["通用安全工具"])),
-        ("依赖与授权", [f"许可证 {up.get('license') or '—'}",
-                         f"热度 {up.get('stars') or '—'} ★",
-                         "已授权收录与分发"]),
-        ("适用场景", [f"{form} 形态",
-                       ("本地部署" if method in ("source", "binary", "cli", "script", "iac") else "服务化部署"),
-                       "授权安全测试"]),
-    ]
-    return mmap_html(t.get("name_zh") or t.get("name", ""), branches, "结构导图")
-
-
 def _tool_branches(t, cat_meta):
-    """构造五分支(供内联导图与独立 SVG 导出共用)。"""
+    """构造五分支结构导图:概览 / 部署 / 能力 / 依赖与授权 / 适用场景。"""
     cat = t.get("category_id", "")
     cm = cat_meta.get(cat, {})
     deploy = t.get("deploy") or {}
@@ -170,8 +159,11 @@ def _tool_branches(t, cat_meta):
     ]
 
 
+def tool_mindmap(t, cat_meta):
+    return mmap_html(t.get("name_zh") or t.get("name", ""), _tool_branches(t, cat_meta), "结构导图")
+
+
 def tool_mindmap_svg(t, cat_meta):
-    """导出独立 SVG(供 /mindmaps/tool-<slug>.svg 静态接口)。"""
     name = t.get("name_zh") or t.get("name", "")
     return render_svg(mindmap_tree(name, _tool_branches(t, cat_meta)), "结构导图")
 
@@ -193,7 +185,6 @@ def tool_intro(t, cat_meta):
 
 
 def deploy_unavailable(up, note):
-    """部署入口不可用时的显式说明。"""
     if (up or {}).get("deployBroken"):
         return ('<p class="hint-warn">⚠️ 部署入口已不可用：'
                 + esc(scrub_note(note) or '部署产物已不可用')
@@ -216,19 +207,24 @@ def card(t, cat_meta):
     name = t.get("name", "")
     name_zh = t.get("name_zh", "") or name
     up = t.get("upstream") or {}
+    docs_url = t.get("docs_url", "")
+    platform = _detect_platform(docs_url)
     detail = t.get("detail_url", f"/tools/{t.get('slug', '')}.html")
     command = (t.get("deploy") or {}).get("command", "")
     summary = t.get("summary", "") or t.get("description", "") or ""
     deploy = (t.get("deploy") or {}).get("method", "")
     form = t.get("form", "")
-    search = f"{name} {name_zh} {cat} {deploy} {form} {summary}".lower()
+    labels = " ".join(str(x) for x in (t.get("labels") or []))
+    search = f"{name} {name_zh} {cat} {deploy} {form} {platform} {labels} {summary}".lower()
     color = CAT_COLORS.get(cat, "dev-workflow")
     actions = []
     if command:
         actions.append(f'<button class="chip on copy-btn" data-copy="{esc(command)}" data-skill="tool:{esc(name)}" data-zh="复制部署命令" data-en="Copy deploy command">复制部署命令</button>')
+    if docs_url:
+        actions.append(f'<a class="chip" href="{esc(docs_url)}" target="_blank" rel="noopener noreferrer" data-zh="查看源码" data-en="Source">查看源码</a>')
     actions_html = f'<div class="actions">{"".join(actions)}</div>' if actions else ""
     summary_html = f'<p class="hint-dim">{esc(summary)}</p>' if summary else ""
-    up_html = upstream_badge(up)
+    up_html = upstream_badge(up, platform)
     return f'''<div class="card cat-{color}" data-search="{esc(search)}" data-category="{esc(cat)}">
   <h3><a href="{esc(detail)}">{esc(name_zh)}</a></h3>
   <div class="en-name">{esc(name)}</div>
@@ -246,18 +242,32 @@ def detail_page(t, cat_meta, cats, asset_ver=""):
     form = t.get("form", "")
     credentials = t.get("credentials") or []
     note = t.get("note", "")
-    description = t.get("description", "") or t.get("summary", "") or ""
+    docs_url = t.get("docs_url", "")
+    gm = (t.get("gitmcp") or {})
+    gm_url = gm.get("url", "") if gm.get("enabled") else ""
     up = t.get("upstream") or {}
+    platform = _detect_platform(docs_url)
 
-    chips = ['<a class="chip on" href="/tools.html" data-zh="返回工具商店" data-en="Back to Tool Store">← 返回工具商店</a>']
+    chips = ['<a class="chip on" href="/tools.html" data-zh="← 返回工具商店" data-en="← Back to Tool Store">← 返回工具商店</a>']
+    if docs_url:
+        chips.append(f'<a class="chip" href="{esc(docs_url)}" target="_blank" rel="noopener noreferrer" data-zh="查看开源仓库" data-en="Source Repository">查看开源仓库</a>')
+    if gm_url:
+        chips.append(f'<a class="chip" href="{esc(gm_url)}" target="_blank" rel="noopener noreferrer">GitMCP Context</a>')
 
-    rows = []
-    rows.append('<tr><th>授权</th><td>已授权收录与分发</td></tr>')
+    rows = ['<tr><th>授权</th><td>已授权收录与分发</td></tr>']
+    if docs_url:
+        rows.append(f'<tr><th>开源仓库</th><td><a href="{esc(docs_url)}" target="_blank" rel="noopener noreferrer">{esc(docs_url)}</a></td></tr>')
+    if gm_url:
+        rows.append(f'<tr><th>GitMCP 地址</th><td><code class="inl">{esc(gm_url)}</code></td></tr>')
     if default_port:
         rows.append(f'<tr><th>默认端口</th><td><code class="inl">{esc(str(default_port))}</code></td></tr>')
     if form:
         rows.append(f'<tr><th>形态</th><td>{esc(form)}</td></tr>')
     if up:
+        if up.get("license"):
+            rows.append(f'<tr><th>开源许可证</th><td>{esc(str(up.get("license")))}</td></tr>')
+        if up.get("stars") is not None:
+            rows.append(f'<tr><th>社区热度</th><td>{esc(str(up.get("stars")))} ★</td></tr>')
         if up.get("deployVerified"):
             rows.append('<tr><th>部署核验</th><td>已实测</td></tr>')
         elif up.get("deployBroken"):
@@ -273,14 +283,27 @@ def detail_page(t, cat_meta, cats, asset_ver=""):
     table = f'<table class="api">{"".join(rows)}</table>' if rows else ""
 
     cmd = deploy_block(t)
+    cat_id = t.get("category_id", "")
+    deploy_method = (t.get("deploy") or {}).get("method", "")
+    risk_banner = ""
+    if cat_id == "memory-process" or deploy_method in ("binary", "script"):
+        risk_banner = (
+            '<p class="hint-warn" data-zh="⚠️ 供应链安全提示：本条目涉及二进制 Release、Shell 脚本或内核/内存底层工具，'
+            '第三方预编译产物存在被投毒风险。执行前请在隔离虚拟机中核验源码与 Release 校验和。"'
+            ' data-en="⚠️ Supply-chain notice: this entry involves prebuilt binaries, shell scripts, or kernel/memory tooling. '
+            'Verify source code and release checksums inside an isolated VM before execution.">'
+            '⚠️ 供应链安全提示：本条目涉及二进制 Release、Shell 脚本或内核/内存底层工具，第三方预编译产物存在被投毒风险。'
+            '执行前请在隔离虚拟机中核验源码与 Release 校验和。</p>'
+        )
     return f'''{head(name_zh + " · 安全工具商店", asset_ver)}
 {nav("tools")}
 <div class="wrap">
  <h2>{esc(name_zh)} <span class="en-name">{esc(name)}</span></h2>
  {meta_html(t, cat_meta)}
- {upstream_badge(up)}
+ {upstream_badge(up, platform)}
  <p class="desc">{esc(tool_intro(t, cat_meta))}</p>
 <div class="chips">{"".join(chips)}</div>
+{risk_banner}
 <h3 data-zh="一键部署" data-en="Deploy">一键部署</h3>
 {cmd or deploy_unavailable(up, note)}
 {table}
@@ -299,51 +322,42 @@ def list_page(cats, cat_meta, tools, asset_ver=""):
     return f'''{head("安全工具商店", asset_ver)}
 {nav("tools")}
 <div class="wrap">
-<h2 data-zh="安全工具商店" data-en="Security Tool Store">安全工具商店 <span class="n">{len(tools)} 个 · {len(cats)} 类</span></h2>
-<p class="hint-dim" data-zh="面向已获授权的安全测试工具软件:一键部署 Docker 服务、二进制工具与靶场/蜜罐/情报平台。条目均已获授权收录;部署命令在本机执行,本体不经过本站。" data-en="Security tools for authorized testing: one-command deploy for Docker services, binaries, labs, honeypots and intel platforms. All entries are authorized for listing; deploy commands run locally, nothing is proxied through this site.">面向已获授权的安全测试工具软件:一键部署 Docker 服务、二进制工具与靶场/蜜罐/情报平台。条目均已获授权收录;部署命令在本机执行,本体不经过本站。</p>
-<div class="search"><input id="q" type="search" data-zh="按名称或关键词筛选工具…" data-en="Filter tools by name or keyword…" data-attr="placeholder" placeholder="按名称或关键词筛选工具…"></div>
+<h2><span data-zh="安全工具商店" data-en="Security Tool Store">安全工具商店</span> <span class="n">{len(tools)} 个 · {len(cats)} 类</span></h2>
+<p class="hint-dim" data-zh="面向已获授权的安全测试工具软件:一键部署红队攻防、蓝队狩猎取证、逆向破解工程、漏洞扫描、内网隧道与靶场/蜜罐/情报平台。涵盖 GitHub / GitLab / Codeberg / Gitee 多开源平台项目;部署命令在本机执行,本体不经过本站。" data-en="Security tools across Red Team, Blue Team DFIR, Reverse & Cracking Engineering, Vuln Scanning, Tunneling, Honeypots and CTI from GitHub, GitLab, Codeberg and Gitee. Deploy commands run locally; nothing is proxied through this site.">面向已获授权的安全测试工具软件:一键部署红队攻防、蓝队狩猎取证、逆向破解工程、漏洞扫描、内网隧道与靶场/蜜罐/情报平台。涵盖 GitHub / GitLab / Codeberg / Gitee 多开源平台项目;部署命令在本机执行,本体不经过本站。</p>
+<div class="search"><input id="q" type="search" data-zh="按名称、分类、平台或关键词筛选工具…" data-en="Filter tools by name, category, platform or keyword…" data-attr="placeholder" placeholder="按名称、分类、平台或关键词筛选工具…"></div>
 <div class="chips">{''.join(chips)}</div>
 <div class="grid">{cards}</div>
+<div id="empty" class="empty hidden" data-zh="没有匹配的工具" data-en="No matching tools">没有匹配的工具</div>
 </div>
 {footer()}
 <script src="/assets/app.js?v={asset_ver}"></script>
 </body></html>'''
 
 
-def inject_nav():
-    link = '<a href="/tools.html" class="nav" data-zh="工具商店" data-en="Tool Store">工具商店</a>'
-    for p in DIST.glob("*.html"):
-        html = p.read_text(encoding="utf-8", errors="replace")
-        if '/tools.html' in html or p.name == "tools.html":
-            continue
-        if 'data-zh="工具商店"' in html:
-            continue
-        anchor = '<a href="/plugins.html" class="nav"'
-        idx = html.find(anchor)
-        if idx < 0:
-            continue
-        end = html.find("</a>", idx)
-        if end < 0:
-            continue
-        html = html[:end + 4] + "\n  " + link + html[end + 4:]
-        p.write_text(html, encoding="utf-8")
-
-
 def main(asset_ver=""):
     cats, cat_meta, tools = load()
     DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    mmap_dir = DIST / "mindmaps"
+    mmap_dir.mkdir(parents=True, exist_ok=True)
+    valid_slugs = set()
     n = 0
     for t in tools:
         slug = t.get("slug")
         if not slug:
             continue
+        valid_slugs.add(slug)
         (DETAIL_DIR / f"{slug}.html").write_text(detail_page(t, cat_meta, cats, asset_ver), encoding="utf-8")
-        (DIST / "mindmaps").mkdir(parents=True, exist_ok=True)
-        (DIST / "mindmaps" / f"tool-{slug}.svg").write_text(tool_mindmap_svg(t, cat_meta), encoding="utf-8")
+        (mmap_dir / f"tool-{slug}.svg").write_text(tool_mindmap_svg(t, cat_meta), encoding="utf-8")
         n += 1
+    # Clean stale tool detail pages & tool mindmaps
+    for f in DETAIL_DIR.glob("*.html"):
+        if f.stem not in valid_slugs:
+            f.unlink()
+    for f in mmap_dir.glob("tool-*.svg"):
+        if f.stem.removeprefix("tool-") not in valid_slugs:
+            f.unlink()
     (DIST / "tools.html").write_text(list_page(cats, cat_meta, tools, asset_ver), encoding="utf-8")
-    inject_nav()
-    print(f"[+] tools.html 生成:{len(tools)} 工具 / {len(cats)} 类;详情页 {n} 个;导航已注入")
+    print(f"[+] tools.html 生成:{len(tools)} 工具 / {len(cats)} 类;详情页 {n} 个")
     return 0
 
 

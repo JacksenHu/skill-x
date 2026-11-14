@@ -1,80 +1,68 @@
 # Skill X
 
-面向所有 AI Agent 的安全研究与逆向工程技能库(红队/白帽方向),遵循 [Agent Skills 开放规范](https://agentskills.io)。
+面向所有 AI Agent 的红队攻防、蓝队狩猎取证与逆向破解工程一体化技能、MCP 与安全工具库，遵循 [Agent Skills 开放规范](https://agentskills.io) 与官方 MCP Registry `server.json` 标准。
 
-- **公开分发**:仓库公开,任何人可直接通过 `npx skills add` 安装,无需凭据
-- **全 Agent 兼容**:skill 只使用规范基础字段,可被 Claude Code、Codex、Cursor、Copilot 等 80+ agent 加载
-- **橱窗站**:技能介绍与外部套件收录,多页+搜索 → **https://3f3301ac5aa14f998efefa8913125d01.sg.agentos-app.run**(长期固定链接;内容更新后重新发布即刷新,链接不变)
-- **社区收录**:已收录 2 个外部套件共 34 个 skill(见 `external.json`,收录管线见 [接入 SOP](docs/onboarding-pipeline.md))
-- **第三方应用接入**:MCP 服务与 Agent 插件统一条目注册表(`mcp-registry.json`,官方 server.json 标准 + `entryType` 区分);插件指路牌只指向官方一手市场(见 [插件收录 SOP](docs/plugin-onboarding-pipeline.md))
-- **专家团**:带人设的编排层(本站 + 收录双轨),成员可跨 本站/收录/MCP;安装走《安装契约文档》与 `/v0/packs` API,Agent 读文档即会装(见 [专家团收录 SOP](docs/pack-onboarding-pipeline.md))
+- **公开免凭据分发**：任何 Agent 可直接通过 `npx skills add JacksenHu/skill-x` 安装本站技能与专家团
+- **全 Agent 兼容**：严格使用 Agent Skills 基础规范字段，兼容 Claude Code、Codex、Cursor、Copilot、Gemini CLI 等 80+ 客户端
+- **多开源平台全量覆盖**：跨 **GitHub、GitLab、Codeberg、Gitee、npm、PyPI、官方 MCP Registry、VS Code / JADX 插件市场** 持续收录与四坑审查：
+  - **本站核心技能**：110 个（覆盖二进制/APK/固件/JS 逆向、红队渗透与 AD/云攻防、恶意样本与内存取证、工程验证纪律）
+  - **社区精选套件**：31 个过审开源套件（精选 1,850+ 个安全与逆向技能，100% 中文双语与多分支结构导图）
+  - **MCP 服务与插件**：125 个过审条目（108 个 MCP Server + 17 个 IDE/逆向插件，含完整工具列表与接入配置描述符）
+  - **安全工具商店**：322 个开源工具，覆盖 11 大领域（逆向与破解工程 / 红队攻防与后渗透 / 蓝队取证与狩猎 / 网络与工程防御 / 侦察测绘 / 漏洞扫描 / 蜜罐与防守 / 威胁情报 / 内网与隧道 / 靶场实验 / 双机内存与映像隐藏）
+  - **专家团（Expert Packs）**：12 个带人设的多技能 + MCP 编排团队（红队裂空、逆向深潜、脱壳密枢、蓝队苍盾、移动固件幽影、样本溯源等）
 
-## 安装
+## 快速安装
 
 ```bash
-# 列出库内全部 skill
+# 列出本站全部核心技能与专家团
 npx skills add JacksenHu/skill-x --list
 
-# 安装指定 skill(自动检测本机 agent:claude-code / cursor / codex ...)
-npx skills add JacksenHu/skill-x --skill verification-run-hygiene
+# 安装指定逆向 / 红队 / 蓝队核心技能
+npx skills add JacksenHu/skill-x --skill binary-reverse-engineering
+npx skills add JacksenHu/skill-x --skill pentest-methodology
+npx skills add JacksenHu/skill-x --skill memory-forensics
 
-# 安装到指定 agent
-npx skills add JacksenHu/skill-x --skill verification-run-hygiene -a claude-code
+# 安装带人设编排的专家团（自动引导安装成员技能与 MCP）
+npx skills add JacksenHu/skill-x --skill pack-abyss-deep-reverse
+npx skills add JacksenHu/skill-x --skill pack-aegis-blueteam
+npx skills add JacksenHu/skill-x --skill pack-phantom-firmware
 ```
-
-仓库公开,安装不需要任何凭据。详见 [安装说明](docs/access-management.md)。
 
 ## 目录结构
 
+```text
+skills/<skill-name>/     # 本站 110 个核心技能 + 12 个专家团 meta-skill(含可选纯标准库 scripts/)
+tools-store/             # 安全工具商店数据源(322 工具 / 11 分类) + Docker Compose 模板 + 4 个自研 stdio MCP
+showcase/                # 零依赖静态站构建器(build_index.py / svg_map.py / apidocs.py / i18n-*.json / mindmaps/)
+api/                     # 零依赖后端(server.py: 统计、多实体智能推荐、/dl 多平台代理重打包、/v0 MCP & Packs 注册表)
+scripts/                 # 校验(validate)、AST 安全审计(audit_skill)、多平台收录(ingest / mcp_ingest / pack_ingest)、探活(link_check)
+deploy/                  # Nginx 严格 CSP 配置、SSH 原子发布脚本与宝塔 API 同步工具
+external.json            # 社区技能套件注册表
+mcp-registry.json        # MCP Server 与 Agent 插件统一注册表(官方 server.json 标准)
+packs.json               # 12 个专家团注册表与成员解析状态
 ```
-skills/<skill-name>/     # 本站技能库(每个含 SKILL.md,可选 scripts/ references/ assets/)
-docs/                    # 编写规范、接入 SOP(skill/MCP/插件)、授权管理
-scripts/                 # 仓库工具(validate / ingest / mcp_ingest / link_check)
-showcase/                # 橱窗站构建器与产物(build_index.py -> dist/)
-external.json            # 社区收录套件登记(命名空间/许可证/审查/探活状态)
-mcp-registry.json        # 统一条目注册表:MCP server + Agent 插件(entryType 区分)
-packs.json               # 专家团注册表(人设/成员 ref/编排剧本 content,pack_ingest 维护)
-.claude-plugin/          # Claude Code 插件市场清单
-.codex-plugin/           # Codex 插件清单
-.github/workflows/       # CI:校验、发布、每日死链探活
+
+## 代表专家团（Expert Packs）
+
+| 专家团 | 方向与人设 | 核心编排能力 | 安装命令 |
+|---|---|---|---|
+| **深潜 Abyss** | 二进制解剖师 | 分诊脱壳 → 静态拆解 → 协议与算法重建 → 可复现验证 | `npx skills add JacksenHu/skill-x --skill pack-abyss-deep-reverse` |
+| **幽影 Phantom** | 移动与固件逆向主理人 | APK/固件解包 → JADX+原生 SO 反编译 → Frida/GDB 动态联调 | `npx skills add JacksenHu/skill-x --skill pack-phantom-firmware` |
+| **密枢 Cipher** | 脱壳与混淆对抗专家 | IDA/Ghidra/Radare2 联合静态分析 + x64dbg 动态寻址 OEP | `npx skills add JacksenHu/skill-x --skill pack-cipher-unpack` |
+| **裂空 Rift** | 证据驱动渗透主理人 | Web/API/OAuth/云原生/AD 矩阵化验证与安全加固闭环 | `npx skills add JacksenHu/skill-x --skill pack-rift-pentest` |
+| **苍盾 Aegis** | 蓝队狩猎与应急主理人 | Wazuh SIEM 告警分诊 → 内存与 PCAP 流量取证 → Sigma 规则验证 | `npx skills add JacksenHu/skill-x --skill pack-aegis-blueteam` |
+| **溯源 Trace** | 恶意样本溯源分析师 | 样本脱壳与配置提取 → 进程内存取证 → C2 解码与 YARA/IOC 产出 | `npx skills add JacksenHu/skill-x --skill pack-trace-malware` |
+
+## 质量与安全门禁
+
+```bash
+python scripts/validate.py               # 校验全部 SKILL.md 规范与三大注册表契约
+python scripts/audit_skill.py --check    # AST 级 8 项静态安全审计与漂移检测
+python scripts/pack_ingest.py --check    # 校验全部专家团成员可解析性与剧本同步
+python scripts/sync_api_registry.py --check # 校验 /dl 代理下载白名单同步
+python showcase/build_index.py           # 增量构建全站 2500+ 页 + 泄露断言 + CSP 零内联校验
 ```
-
-## 收录中的技能
-
-| 技能 | 简介 |
-|---|---|
-| [verification-run-hygiene](skills/verification-run-hygiene/SKILL.md) | 跑验证/回归时保住结果可信度的操作纪律:真回归与假红的判别、18 条硬纪律 |
-| [malware-analysis](skills/malware-analysis/SKILL.md) | 恶意样本分析:脱壳、配置提取、C2 协议解码、IOC/YARA/Sigma 产出 |
-| [memory-forensics](skills/memory-forensics/SKILL.md) | 跨平台内存取证:指针链、签名扫描、结构重建、安全补丁与回滚 |
-| [binary-reverse-engineering](skills/binary-reverse-engineering/SKILL.md) | 深度逆向:PE/ELF/Mach-O/固件/.NET/IL2CPP、脱壳、协议重建 |
-| [pentest-methodology](skills/pentest-methodology/SKILL.md) | 证据驱动渗透:Web/API/OAuth/云原生/AD、请求矩阵、越权契约、复测标准 |
-
-## 社区收录套件
-
-| 套件 | skill 数 | 许可证 | 安装 |
-|---|---|---|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 25 | MIT | `npx skills add addyosmani/agent-skills --skill <name>` |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 9 | 未确认(仅链接收录) | `npx skills add vercel-labs/agent-skills --skill <name>` |
-
-收录均通过四坑检查(命名空间/许可证/供应链/死链),明细见 `external.json`。
-
-## 专家团(Expert Packs)
-
-| 专家团 | 人设 | 成员 | 安装 |
-|---|---|---|---|
-| [深潜 Abyss](skills/pack-abyss-deep-reverse/SKILL.md) | 二进制解剖师 | binary-reverse-engineering + verification-run-hygiene | `npx skills add JacksenHu/skill-x --skill pack-abyss-deep-reverse` |
-| [裂空 Rift](skills/pack-rift-pentest/SKILL.md) | 证据驱动渗透主理人 | pentest-methodology + verification-run-hygiene + security-and-hardening | `npx skills add JacksenHu/skill-x --skill pack-rift-pentest` |
-| [溯源 Trace](skills/pack-trace-malware/SKILL.md) | 样本溯源分析师 | malware-analysis + memory-forensics | `npx skills add JacksenHu/skill-x --skill pack-trace-malware` |
-
-第三方应用/Agent 接入:读《安装契约文档》 <https://skillx.yueliai.top/install/pack-install.md>,
-或调 `GET /v0/packs` / `GET /v0/packs/<slug>` 取成员安装描述符。
-
-## 兼容性
-
-- **实测通过**:CodeBuddy(skills CLI 安装/卸载/环境还原全链路,2026-09-22)
-- **官方兼容**:遵循 Agent Skills 开放规范,frontmatter 仅用规范基础字段(name/description/license/compatibility/metadata),未使用 `allowed-tools`/`context: fork`/Hooks 等兼容性受限特性;经 vercel-labs/skills CLI 可安装到其官方目录映射覆盖的 80+ agent(Claude Code、Codex、Cursor、Copilot、Gemini CLI、OpenCode 等)
-- **网络说明**:github.com 主站受限的网络请用 SSH 形式安装,见 [授权与安装管理](docs/access-management.md)
 
 ## 参与贡献
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [《SKILL.md 编写规范》](docs/skill-authoring-guide.md)。
+见 [CONTRIBUTING.md](CONTRIBUTING.md)、[《SKILL.md 编写规范》](docs/skill-authoring-guide.md) 与各品类接入 SOP（[技能套件](docs/onboarding-pipeline.md) / [MCP](docs/mcp-onboarding-pipeline.md) / [插件](docs/plugin-onboarding-pipeline.md) / [专家团](docs/pack-onboarding-pipeline.md)）。

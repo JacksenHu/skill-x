@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  SSH_HOST: 124.156.167.163
+  SSH_HOST: ${{ vars.SSH_HOST || '124.156.167.163' }}
   SSH_USER: root
 
 jobs:
@@ -44,7 +44,11 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          if [ -n "${{ secrets.SSH_KNOWN_HOSTS }}" ]; then
+            printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
           ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$SSH_USER@$SSH_HOST" 'echo ssh-ok'
 
       - name: Upload artifacts

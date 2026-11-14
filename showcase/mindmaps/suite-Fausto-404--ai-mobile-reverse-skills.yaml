@@ -1,0 +1,18 @@
+root: Fausto-404/ai-mobile-reverse-skills
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (1)
+  - label: 代表技能
+    children:
+      - label: 逆向分析：ai-mobile-reverse-skill
+  - label: 接入与合规
+    children:
+      - label: 精选 1 / 共 1 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

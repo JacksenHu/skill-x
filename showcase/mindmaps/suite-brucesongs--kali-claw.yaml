@@ -1,0 +1,24 @@
+root: brucesongs/kali-claw
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (86)
+      - label: 红队渗透与漏洞利用 (41)
+      - label: 蓝队取证与威胁狩猎 (4)
+      - label: 安全防御与对抗规避 (4)
+  - label: 代表技能
+    children:
+      - label: 逆向分析：5g-6g-telecom-attack-ad
+      - label: 逆向分析：5g-telecom-attack
+      - label: 逆向分析：ad-cs-abuse
+      - label: 逆向分析：ad-ldap-attack
+  - label: 接入与合规
+    children:
+      - label: 精选 139 / 共 139 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

@@ -1,0 +1,21 @@
+root: Masriyan/Claude-Code-CyberSecurity-Skill
+children:
+  - label: 领域覆盖
+    children:
+      - label: 安全防御与对抗规避 (22)
+  - label: 代表技能
+    children:
+      - label: Reconnaissance & OSINT Autom
+      - label: Vulnerability Scanning & Ass
+      - label: Exploit Development & Payloa
+      - label: Reverse Engineering & Binary
+  - label: 接入与合规
+    children:
+      - label: 精选 22 / 共 22 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

@@ -1,0 +1,19 @@
+root: notnameuse/embedded-debug-skill
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (2)
+  - label: 代表技能
+    children:
+      - label: 嵌入式固件调试（embedded-debugging）
+      - label: Keil/OpenOCD硬件调试
+  - label: 接入与合规
+    children:
+      - label: 精选 2 / 共 2 个技能
+      - label: 许可证 MIT
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

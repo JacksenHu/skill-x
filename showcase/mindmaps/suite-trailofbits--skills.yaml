@@ -1,0 +1,24 @@
+root: trailofbits/skills
+children:
+  - label: 领域覆盖
+    children:
+      - label: 逆向与反编译 (52)
+      - label: 红队渗透与漏洞利用 (35)
+      - label: 安全审计工程纪律 (2)
+      - label: 恶意样本与载荷分析 (1)
+  - label: 代表技能
+    children:
+      - label: 逆向分析：audit-context-building
+      - label: 漏洞扫描（algorand-vulnerability-
+      - label: 安全工程纪律：audit-prep-assistant
+      - label: 漏洞扫描（cairo-vulnerability-sca
+  - label: 接入与合规
+    children:
+      - label: 精选 90 / 共 97 个技能
+      - label: 许可证 CC-BY-SA-4.0
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

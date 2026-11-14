@@ -161,7 +161,7 @@ cosign verify --key cosign.pub myimage:tag
 | OWASP Dependency-Track | 企业级持续 SCA | `docker pull dependencytrack/apiserver` |
 | OSV-Scanner | 免费 SCA（OSV.dev 生态） | `go install github.com/google/osv-scanner` |
 | Trivy | 镜像 + 依赖 + IaC 扫描 | `apt install trivy` |
-| Syft | SBOM 生成 | `curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh` |
+| Syft | SBOM 生成 | 从 `anchore/syft` GitHub Releases 下载并核验 `checksums.txt` / `cosign` 签名 |
 | cdxgen | CycloneDX SBOM 生成 | `npm install -g @cyclonedx/cdxgen` |
 | Cosign | 容器签名 | `go install github.com/sigstore/cosign/v2/cmd/cosign` |
 | Gitleaks | 密钥/凭证扫描 | `go install github.com/gitleaks/gitleaks/v8` |

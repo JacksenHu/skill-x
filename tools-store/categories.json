@@ -1,54 +1,72 @@
 {
- "platform": "security-tool-store",
- "version": "1.0.0",
- "categories": [
-  {
-   "id": "network-engineering-defense",
-   "name": "网络与工程防御",
-   "name_en": "Network & Engineering Defense",
-   "order": 0
-  },
-  {
-   "id": "recon",
-   "name": "侦察测绘",
-   "name_en": "Recon & Asset Discovery",
-   "order": 1
-  },
-  {
-   "id": "vuln",
-   "name": "漏洞扫描",
-   "name_en": "Vulnerability Scanning",
-   "order": 2
-  },
-  {
-   "id": "lab",
-   "name": "靶场实验",
-   "name_en": "Labs & Ranges",
-   "order": 3
-  },
-  {
-   "id": "tunnel",
-   "name": "内网与隧道",
-   "name_en": "Intranet & Tunneling",
-   "order": 4
-  },
-  {
-   "id": "defense",
-   "name": "蜜罐与防守",
-   "name_en": "Honeypot & Defense",
-   "order": 5
-  },
-  {
-   "id": "intel",
-   "name": "威胁情报",
-   "name_en": "Threat Intelligence",
-   "order": 6
-  },
-  {
-   "id": "memory-process",
-   "name": "双机内存与映像隐藏",
-   "name_en": "DMA Memory & Image Hiding",
-   "order": 7
-  }
- ]
+  "platform": "security-tool-store",
+  "version": "1.1.0",
+  "categories": [
+    {
+      "id": "reverse-engineering",
+      "name": "逆向与破解工程",
+      "name_en": "Reverse & Cracking Engineering",
+      "order": 0
+    },
+    {
+      "id": "pentest",
+      "name": "红队攻防与后渗透",
+      "name_en": "Red Team & Post-Exploitation",
+      "order": 1
+    },
+    {
+      "id": "forensics",
+      "name": "蓝队取证与狩猎",
+      "name_en": "Blue Team DFIR & Threat Hunting",
+      "order": 2
+    },
+    {
+      "id": "network-engineering-defense",
+      "name": "网络与工程防御",
+      "name_en": "Network & Engineering Defense",
+      "order": 3
+    },
+    {
+      "id": "recon",
+      "name": "侦察测绘",
+      "name_en": "Recon & Asset Discovery",
+      "order": 4
+    },
+    {
+      "id": "vuln",
+      "name": "漏洞扫描",
+      "name_en": "Vulnerability Scanning",
+      "order": 5
+    },
+    {
+      "id": "defense",
+      "name": "蜜罐与防守",
+      "name_en": "Honeypot & Defense",
+      "order": 6
+    },
+    {
+      "id": "intel",
+      "name": "威胁情报",
+      "name_en": "Threat Intelligence",
+      "order": 7
+    },
+    {
+      "id": "tunnel",
+      "name": "内网与隧道",
+      "name_en": "Intranet & Tunneling",
+      "order": 8
+    },
+    {
+      "id": "lab",
+      "name": "靶场实验",
+      "name_en": "Labs & Ranges",
+      "order": 9
+    },
+    {
+      "id": "memory-process",
+      "name": "双机内存与映像隐藏",
+      "name_en": "DMA Memory & Image Hiding",
+      "order": 10
+    }
+  ]
 }

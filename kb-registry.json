@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "red-team",
+      "name": "红队攻防",
+      "name_en": "Red Team"
+    },
+    {
+      "id": "blue-team",
+      "name": "蓝队狩猎与应急",
+      "name_en": "Blue Team & DFIR"
+    },
+    {
+      "id": "reverse-engineering",
+      "name": "逆向破解工程",
+      "name_en": "Reverse & Cracking"
+    },
+    {
+      "id": "competition",
+      "name": "红蓝攻防比赛 / CTF",
+      "name_en": "Competitions & CTF"
+    }
+  ],
+  "entries": [
+    {
+      "slug": "redteam-payloads-all-the-things",
+      "title": "PayloadsAllTheThings 全栈渗透载荷库",
+      "title_en": "PayloadsAllTheThings",
+      "category": "red-team",
+      "source_region": "外网",
+      "platform": "GitHub",
+      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "gitmcp_url": "https://gitmcp.io/swisskyrepo/PayloadsAllTheThings",
+      "stars": "64k+",
+      "summary": "全球最全的 Web 渗透、SQLi/XSS/SSRF/SSTI/反序列化、内网横向与权限提升实战载荷与绕过备忘录。",
+      "distilled_points": [
+        "Web 漏洞利用矩阵：覆盖 SQLi、XSS、SSRF、XXE、SSTI、OAuth/JWT、GraphQL 与各类反序列化链的绕过 Payload。",
+        "内网与权限提升：按 Linux/Windows/AD/Docker/K8s 分类整理提权检查单、反弹 Shell 与隧道穿透命令。",
+        "WAF 绕过技巧：包含编码变形、分块传输、HTTP 参数污染（HPP）与解析差异利用。"
+      ],
+      "tags": [
+        "红队",
+        "Web渗透",
+        "Payload",
+        "内网提权"
+      ]
+    },
+    {
+      "slug": "redteam-hacktricks",
+      "title": "HackTricks 全领域红队实战百科",
+      "title_en": "HackTricks Pentesting Wiki",
+      "category": "red-team",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://book.hacktricks.wiki/",
+      "gitmcp_url": "https://gitmcp.io/HackTricks-wiki/hacktricks",
+      "stars": "10k+",
+      "summary": "Carlos Polop 维护的渗透测试与红队百科全书，按端口协议、云原生（AWS/GCP/Azure）与 AD 域攻击路径组织。",
+      "distilled_points": [
+        "按服务端口驱动枚举：从 21/22/80/445/3306/6379 到非常规端口的标准化信息收集与利用路径。",
+        "云原生与容器逃逸：系统覆盖 AWS IAM 提权、GCP/Azure 元数据滥用、K8s RBAC 越权与特权容器逃逸。",
+        "Linux/Windows 提权方法论：内核漏洞、SUID/Capabilities、DLL 劫持、Token 窃取与凭证转储。"
+      ],
+      "tags": [
+        "红队",
+        "HackTricks",
+        "云安全",
+        "协议枚举"
+      ]
+    },
+    {
+      "slug": "redteam-ired-team-notes",
+      "title": "ired.team 红队基础设施与免杀笔记",
+      "title_en": "Red Team Notes (ired.team)",
+      "category": "red-team",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://www.ired.team/",
+      "gitmcp_url": "https://gitmcp.io/mantvydasb/RedTeaming-Tactics-and-Techniques",
+      "stars": "7.5k+",
+      "summary": "硬核红队战术与技术手记，深入 Windows API 注入、PE 反射加载、ETW/AMSI 绕过、Kerberos 委派与 C2 隐蔽。",
+      "distilled_points": [
+        "免杀与加载器原理：APC 注入、Process Hollowing、Early Bird、间接系统调用（Indirect Syscall）与堆栈欺骗。",
+        "Windows 防御规避：AMSI 内存补丁、ETW 事件屏蔽、DLL 脱钩（Unhooking）与签名伪造技术细节。",
+        "AD 域攻防：Golden/Silver Ticket、RBCD 基于资源的约束委派、DCSync 与林间信任滥用。"
+      ],
+      "tags": [
+        "红队",
+        "免杀",
+        "Windows内核",
+        "AD域"
+      ]
+    },
+    {
+      "slug": "redteam-wadcoms-ad",
+      "title": "WADComs 活动目录（AD）攻防命令交互库",
+      "title_en": "WADComs",
+      "category": "red-team",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://wadcoms.github.io/",
+      "gitmcp_url": "https://gitmcp.io/WADComs/WADComs.github.io",
+      "stars": "2.6k+",
+      "summary": "交互式 Windows/AD 渗透命令速查表，按认证方式（密码/Hash/票据）与工具（Impacket/NetExec/Rubeus）精确过滤。",
+      "distilled_points": [
+        "多工具映射：同一攻击动作（如 Kerberoasting、Pass-the-Hash）同时给出 Impacket、NetExec、Rubeus、BloodHound 用法。",
+        "认证上下文筛选：支持按明文密码、NT Hash、AES Key、Kerberos CCache 票据快速匹配可执行命令。"
+      ],
+      "tags": [
+        "红队",
+        "活动目录",
+        "Impacket",
+        "内网横向"
+      ]
+    },
+    {
+      "slug": "redteam-gtfobins-lolbas",
+      "title": "GTFOBins & LOLBAS 离地攻击二进制库",
+      "title_en": "GTFOBins & LOLBAS",
+      "category": "red-team",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://gtfobins.github.io/",
+      "gitmcp_url": "https://gitmcp.io/GTFOBins/GTFOBins.github.io",
+      "stars": "11k+",
+      "summary": "Linux（GTFOBins）与 Windows（LOLBAS）系统自带合法二进制的滥用百科：提权、下载、执行与绕过白名单。",
+      "distilled_points": [
+        "Linux SUID / Sudo 提权：快速检索 tar/find/python/vim/awk 等合法命令的 Shell 逃逸与文件读写姿势。",
+        "Windows LOLBins：利用 certutil、mshta、rundll32、msbuild、bitsadmin 实现无额外工具落地执行。"
+      ],
+      "tags": [
+        "红队",
+        "LOLBAS",
+        "GTFOBins",
+        "权限提升"
+      ]
+    },
+    {
+      "slug": "redteam-wooyun-legacy",
+      "title": "乌云（WooYun）历史漏洞知识库镜像",
+      "title_en": "WooYun Legacy Knowledge Base",
+      "category": "red-team",
+      "source_region": "全网/国内",
+      "platform": "GitHub",
+      "url": "https://github.com/tanweai/wooyun-legacy",
+      "gitmcp_url": "https://gitmcp.io/tanweai/wooyun-legacy",
+      "stars": "3k+",
+      "summary": "国内经典安全漏洞案例与白帽子渗透思路知识库，涵盖大量真实业务逻辑漏洞、SRC 挖掘技巧与企业内网实战经验。",
+      "distilled_points": [
+        "业务逻辑与 SRC 思路：支付篡改、验证码绕过、越权批量枚举与弱口令组合拳实战案例。",
+        "传统企业架构渗透：老旧中间件、OA/CMS 指纹识别、内网边界突破与社工信息收集思路。"
+      ],
+      "tags": [
+        "国内知识库",
+        "乌云",
+        "SRC",
+        "逻辑漏洞"
+      ]
+    },
+    {
+      "slug": "blueteam-mitre-attack",
+      "title": "MITRE ATT&CK 战术与技战术知识库",
+      "title_en": "MITRE ATT&CK Framework",
+      "category": "blue-team",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://attack.mitre.org/",
+      "gitmcp_url": "https://gitmcp.io/mitre/cti",
+      "stars": "4.5k+",
+      "summary": "全球统一的攻击者行为战术（Tactics）与技术（Techniques）知识矩阵，蓝队检测工程、威胁狩猎与紫队演练的通用语言。",
+      "distilled_points": [
+        "14 大战术全生命周期：从侦察、初始访问、持久化、提权、防御规避到横向移动与数据渗出。",
+        "数据源与检测映射（Data Sources）：明确每项攻击技术对应的进程创建、注册表、WMI、网络流与日志观测点。"
+      ],
+      "tags": [
+        "蓝队",
+        "ATT&CK",
+        "威胁狩猎",
+        "检测工程"
+      ]
+    },
+    {
+      "slug": "blueteam-dfir-report",
+      "title": "The DFIR Report 真实入侵取证复盘库",
+      "title_en": "The DFIR Report",
+      "category": "blue-team",
+      "source_region": "外网",
+      "platform": "Web",
+      "url": "https://thedfirreport.com/",
+      "gitmcp_url": "",
+      "stars": "权威",
+      "summary": "一线蓝队实战发布的真实勒索软件与 APT 入侵全链路时间线报告，精确到分钟级命令、IOC、Sigma 与 YARA 规则。",
+      "distilled_points": [
+        "真实攻击时间线：还原从钓鱼邮件/漏洞初始突破到 Cobalt Strike/Sliver 上线、AD 域控接管的完整耗时与命令。",
+        "可落地检测规则：每篇报告均附带经过实战验证的 Sigma、YARA、Suricata 规则与 MITRE ATT&CK 映射。"
+      ],
+      "tags": [
+        "蓝队",
+        "DFIR",
+        "应急响应",
+        "真实案例"
+      ]
+    },
+    {
+      "slug": "blueteam-sigma-detection",
+      "title": "Sigma 通用 SIEM 威胁检测规则标准",
+      "title_en": "SigmaHQ Detection Rules",
+      "category": "blue-team",
+      "source_region": "外网",
+      "platform": "GitHub",
+      "url": "https://github.com/SigmaHQ/sigma",
+      "gitmcp_url": "https://gitmcp.io/SigmaHQ/sigma",
+      "stars": "8.5k+",
+      "summary": "开源 SIEM 日志检测规则事实标准，提供 3000+ 条覆盖 Windows/Linux/Cloud 的可移植检测规则与 pySigma 编译器。",
+      "distilled_points": [
+        "跨平台规则语法：一次编写 YAML 检测逻辑，自动编译为 Splunk、Elastic、Wazuh、Sentinel 查询语句。",
+        "Sysmon 高危行为覆盖：涵盖进程注入、LSASS 转储、计划任务持久化、PowerShell 混淆与异常父子进程关系。"
+      ],
+      "tags": [
+        "蓝队",
+        "Sigma",
+        "SIEM",
+        "Sysmon"
+      ]
+    },
+    {
+      "slug": "blueteam-awesome-incident-response",
+      "title": "Awesome Incident Response 应急响应指南",
+      "title_en": "Awesome Incident Response",
+      "category": "blue-team",
+      "source_region": "外网",
+      "platform": "GitHub",
+      "url": "https://github.com/meirwah/awesome-incident-response",
+      "gitmcp_url": "https://gitmcp.io/meirwah/awesome-incident-response",
+      "stars": "6.5k+",
+      "summary": "系统整理的蓝队应急响应手册、磁盘/内存取证工具、恶意软件沙箱与 CSIRT 标准化处置流程清单。",
+      "distilled_points": [
+        "PDCERF 应急六步法：准备、检测、遏制、根除、恢复与复盘的标准化执行清单。",
+        "易失性证据采集优先级：内存镜像 > 网络连接 > 运行进程 > 磁盘快照，避免破坏攻击者痕迹。"
+      ],
+      "tags": [
+        "蓝队",
+        "应急响应",
+        "取证",
+        "CSIRT"
+      ]
+    },
+    {
+      "slug": "blueteam-emergency-response-notes",
+      "title": "Bypass007 应急响应实战笔记（国内）",
+      "title_en": "Emergency Response Notes",
+      "category": "blue-team",
+      "source_region": "全网/国内",
+      "platform": "GitHub",
+      "url": "https://github.com/Bypass007/Emergency-Response-Notes",
+      "gitmcp_url": "https://gitmcp.io/Bypass007/Emergency-Response-Notes",
+      "stars": "3.8k+",
+      "summary": "国内一线安全工程师整理的 Windows/Linux 入侵排查、Webshell 查杀、挖矿木马清理与日志溯源实战手册。",
+      "distilled_points": [
+        "Windows 入侵排查：检查异常账号/影子用户、启动项/计划任务、服务、Autoruns 与事件日志（4624/4625/4688/7045）。",
+        "Linux 入侵排查：排查 `/etc/passwd`、SSH 公钥、Crontab、隐藏进程（`/proc` 比对）、LD_PRELOAD 劫持与 Rootkit。"
+      ],
+      "tags": [
+        "蓝队",
+        "国内知识库",
+        "入侵排查",
+        "日志溯源"
+      ]
+    },
+    {
+      "slug": "re-crackmes-one",
+      "title": "crackmes.one 全球逆向破解靶题库",
+      "title_en": "crackmes.one",
+      "category": "reverse-engineering",
+      "source_region": "外网",
+      "platform": "Web",
+      "url": "https://crackmes.one/",
+      "gitmcp_url": "",
+      "stars": "权威",
+      "summary": "全球逆向与软件破解工程师最经典的实战练习平台，按平台（Windows/Linux/macOS/Android）、架构与难度分级提供海量 CrackMe 与官方 Writeup。",
+      "distilled_points": [
+        "核心训练路径：从明文字符串比对、简单异或校验，进阶到花指令去混淆、自定义 VM、反调试对抗与 RSA/ECC 注册机编写。",
+        "学习方法：先独立用 IDA/Ghidra/x64dbg 静态+动态分析，再对照社区高赞 Writeup 复盘不同解法（补丁 vs 算法还原）。"
+      ],
+      "tags": [
+        "逆向工程",
+        "CrackMe",
+        "注册机",
+        "反调试"
+      ]
+    },
+    {
+      "slug": "re-reverse-engineering-for-beginners",
+      "title": "Reverse Engineering for Beginners（逆向工程权威教材）",
+      "title_en": "RE4B (Dennis Yurichev)",
+      "category": "reverse-engineering",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://beginners.re/",
+      "gitmcp_url": "https://gitmcp.io/dennis714/RE-for-beginners",
+      "stars": "5k+",
+      "summary": "开源免费的双语逆向工程圣经，深入浅出讲解 x86/x64/ARM/MIPS 汇编、编译器优化模式、指针与结构体还原。",
+      "distilled_points": [
+        "编译器模式识别：掌握 GCC/Clang/MSVC 在 -O0/-O2 优化下循环、switch 跳转表、位运算与内联函数的汇编特征。",
+        "跨架构对照：同一段 C 代码在 x86、ARM64、MIPS 下的指令序列与栈帧布局对比。"
+      ],
+      "tags": [
+        "逆向工程",
+        "汇编",
+        "编译器模式",
+        "教材"
+      ]
+    },
+    {
+      "slug": "re-beginners-binary-exploitation",
+      "title": "pwn.college & Nightmare 二进制漏洞利用课程",
+      "title_en": "pwn.college / Nightmare",
+      "category": "reverse-engineering",
+      "source_region": "外网",
+      "platform": "Web / GitHub",
+      "url": "https://pwn.college/",
+      "gitmcp_url": "https://gitmcp.io/guyinatuxedo/nightmare",
+      "stars": "5.2k+",
+      "summary": "亚利桑那州立大学开源的二进制安全与漏洞利用体系化课程，覆盖汇编、Shellcode、栈/堆溢出、ROP 与内核利用。",
+      "distilled_points": [
+        "渐进式实验体系：从基础内存布局、格式化字符串、ROP/SROP 到 glibc tcache/fastbin 堆利用与内核提权。",
+        "工具链实战：系统训练 pwntools、GDB/pwndbg、Ghidra 与 angr 符号执行求解。"
+      ],
+      "tags": [
+        "逆向工程",
+        "Pwn",
+        "堆利用",
+        "符号执行"
+      ]
+    },
+    {
+      "slug": "re-awesome-reverse-engineering",
+      "title": "Awesome Reverse Engineering 逆向工具与资源大全",
+      "title_en": "Awesome Reverse Engineering",
+      "category": "reverse-engineering",
+      "source_region": "外网",
+      "platform": "GitHub",
+      "url": "https://github.com/alphaSeclab/awesome-reverse-engineering",
+      "gitmcp_url": "https://gitmcp.io/alphaSeclab/awesome-reverse-engineering",
+      "stars": "5.5k+",
+      "summary": "全网最全的二进制逆向、反编译、脱壳、固件提取、Android/iOS 逆向与游戏安全开源工具及论文索引。",
+      "distilled_points": [
+        "全栈工具图谱：静态反编译（IDA/Ghidra/Rizin/Binary Ninja）、动态调试（x64dbg/GDB/LLDB）、插桩（Frida/DynamoRIO）。",
+        "专项领域覆盖：.NET/Java 字节码反编译、OLLVM 去混淆、恶意软件自动脱壳与硬件固件 JTAG/UART 提取。"
+      ],
+      "tags": [
+        "逆向工程",
+        "脱壳",
+        "反编译",
+        "工具图谱"
+      ]
+    },
+    {
+      "slug": "re-kanxue-ctf-wiki",
+      "title": "CTF Wiki & 看雪（Kanxue）逆向破解知识体系",
+      "title_en": "CTF Wiki (Reverse / Pwn / Android)",
+      "category": "reverse-engineering",
+      "source_region": "全网/国内",
+      "platform": "Web / GitHub",
+      "url": "https://ctf-wiki.org/",
+      "gitmcp_url": "https://gitmcp.io/ctf-wiki/ctf-wiki",
+      "stars": "11k+",
+      "summary": "中文安全社区最权威的 CTF 与逆向破解百科，系统蒸馏 Windows/Linux/Android 逆向、脱壳、加解密算法与 Pwn 技术。",
+      "distilled_points": [
+        "常见加密特征识别：TEA/XTEA、RC4、AES S-Box、MD5/SHA 魔数与 Base64 魔改表快速定位。",
+        "移动与加壳专题：ELF 节区/SO 加固、DEX 抽取壳修复、OLLVM 控制流平坦化与虚假控制流还原。"
+      ],
+      "tags": [
+        "逆向工程",
+        "国内知识库",
+        "CTF Wiki",
+        "算法识别"
+      ]
+    },
+    {
+      "slug": "comp-awd-awdp-cheatsheet",
+      "title": "AWD / AWDP 攻防兼备混战比赛实战指南",
+      "title_en": "AWD & AWDP Attack-Defense Guide",
+      "category": "competition",
+      "source_region": "全网/国内",
+      "platform": "知识蒸馏",
+      "url": "https://ctf-wiki.org/",
+      "gitmcp_url": "",
+      "stars": "竞赛核心",
+      "summary": "针对国内护网/高校/企业赛主流 AWD（Attack With Defense）与 AWDP（破阵模式）的自动化攻防脚本、流量监控与不死马清理规范。",
+      "distilled_points": [
+        "开局黄金 10 分钟：备份全站源码与数据库、修改 SSH/后台默认密码、部署流量审计（WAF/PHP/Python Hook）与文件完整性监控。",
+        "自动化攻击与 Submit：编写多线程批量利用脚本定时轮询敌方靶机并自动调用主办方 Flag 提交接口。",
+        "防搅屎与不死马处置：禁用高危函数、使用 `kill -9` + `rm` 组合或条件竞争文件占坑清理内存马/不死马；AWDP 模式下严格遵循 Patch 校验不破坏正常业务功能（防 Check 扣分）。"
+      ],
+      "tags": [
+        "AWD",
+        "AWDP",
+        "攻防比赛",
+        "不死马清理"
+      ]
+    },
+    {
+      "slug": "comp-hw-redblue-drill",
+      "title": "企业级红蓝对抗演练（护网）实战方法论",
+      "title_en": "Enterprise Red-Blue Exercise Playbook",
+      "category": "competition",
+      "source_region": "全网/国内",
+      "platform": "知识蒸馏",
+      "url": "https://attack.mitre.org/",
+      "gitmcp_url": "",
+      "stars": "竞赛核心",
+      "summary": "面向真实企业级红蓝对抗演练的攻防双方评分规则、攻击队打点突破与防守队研判溯源得分要点蒸馏。",
+      "distilled_points": [
+        "攻击队（红队）得分路径：互联网暴露面测绘（供应链/API/VPN/OA）→ 钓鱼/Nday 突破边界 → 权限维持与内网横向 → 拿下核心靶标/域控并留存完整证据链。",
+        "防守队（蓝队）得分路径：高危资产提前收敛 → 边界 WAF/EDR 告警秒级研判封禁 → 溯源反制（蜜罐捕获攻击者指纹/C2 反查）→ 提交高质量溯源报告。",
+        "合规红线：严禁物理破坏、严禁超范围攻击非授权资产、严禁影响核心生产业务连续性。"
+      ],
+      "tags": [
+        "护网演练",
+        "红蓝对抗",
+        "溯源反制",
+        "攻击面收敛"
+      ]
+    },
+    {
+      "slug": "comp-ctftime-writeups",
+      "title": "CTFtime 全球顶级赛事与 Writeup 归档库",
+      "title_en": "CTFtime Global Archive",
+      "category": "competition",
+      "source_region": "外网",
+      "platform": "Web",
+      "url": "https://ctftime.org/",
+      "gitmcp_url": "",
+      "stars": "权威",
+      "summary": "全球 CTF 竞赛日程、战队积分榜与 DEF CON / PlaidCTF / Google CTF 等顶级赛事官方赛题 Writeup 索引中心。",
+      "distilled_points": [
+        "解题复盘法：按 Web、Reverse、Pwn、Crypto、Misc、Forensics 六大方向检索历年高难度原题与多解思路。",
+        "战队协作：学习顶级战队在大型竞赛中的分工机制、自动化脚本模板与赛前工具链准备。"
+      ],
+      "tags": [
+        "CTF",
+        "CTFtime",
+        "Writeup",
+        "国际赛事"
+      ]
+    },
+    {
+      "slug": "comp-koth-htb-prolabs",
+      "title": "Hack The Box / TryHackMe KOTH 与红队靶场指南",
+      "title_en": "HTB & KOTH Competition Guide",
+      "category": "competition",
+      "source_region": "外网",
+      "platform": "Web",
+      "url": "https://www.hackthebox.com/",
+      "gitmcp_url": "",
+      "stars": "权威",
+      "summary": "面向 King of the Hill (KOTH) 抢旗攻防赛与企业级多层内网靶场（Pro Labs）的快速占领、加固与多跳代理实战经验。",
+      "distilled_points": [
+        "KOTH 抢旗策略：快速枚举初始立足点 → 提权并写入己方 King 标记 → 立即修补原漏洞并清理其他选手后门（保持 SSH/服务可用性）。",
+        "多层内网代理：熟练运用 Ligolo-ng、Chisel、SSH 动态转发穿透多层隔离网段。"
+      ],
+      "tags": [
+        "KOTH",
+        "HTB",
+        "靶场",
+        "多层代理"
+      ]
+    }
+  ]
+}

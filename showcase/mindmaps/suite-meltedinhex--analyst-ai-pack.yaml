@@ -1,0 +1,21 @@
+root: meltedinhex/analyst-ai-pack
+children:
+  - label: 领域覆盖
+    children:
+      - label: 安全防御与对抗规避 (40)
+  - label: 代表技能
+    children:
+      - label: 分析 Android DEX 恶意软件
+      - label: 分析 API call traces
+      - label: 分析 authenticode 签名
+      - label: 分析 banking trojan webinjects
+  - label: 接入与合规
+    children:
+      - label: 精选 40 / 共 40 个技能
+      - label: 许可证 Apache-2.0
+      - label: 四坑审查已通过
+  - label: 实战场景
+    children:
+      - label: 授权红蓝攻防演练
+      - label: 逆向分析与安全研究
+      - label: 多 Agent 编排调用

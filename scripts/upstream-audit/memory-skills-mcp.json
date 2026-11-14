@@ -1,0 +1,1352 @@
+{
+ "generatedAt": "2026-10-17",
+ "count": 79,
+ "candidates": [
+  {
+   "kind": "skills",
+   "full_name": "affaan-m/ECC",
+   "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+   "stars": 281926,
+   "license": "MIT",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "ai-agents",
+    "anthropic",
+    "claude",
+    "claude-code",
+    "developer-tools",
+    "llm",
+    "mcp",
+    "productivity"
+   ],
+   "html_url": "https://github.com/affaan-m/ECC"
+  },
+  {
+   "kind": "skills",
+   "full_name": "zhaoxuya520/reverse-skill",
+   "description": "Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain bootstrapping + Self-evolving knowledge base  Supports Claude Code, ",
+   "stars": 42383,
+   "license": "MIT",
+   "pushed_at": "2026-09-22",
+   "topics": [],
+   "html_url": "https://github.com/zhaoxuya520/reverse-skill"
+  },
+  {
+   "kind": "skills",
+   "full_name": "mukul975/Anthropic-Cybersecurity-Skills",
+   "description": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with",
+   "stars": 34593,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-08-31",
+   "topics": [
+    "ai-agents",
+    "claude-code",
+    "cloud-security",
+    "cybersecurity",
+    "devsecops",
+    "ethical-hacking",
+    "incident-response",
+    "infosec",
+    "llm",
+    "malware-analysis"
+   ],
+   "html_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills"
+  },
+  {
+   "kind": "skills",
+   "full_name": "NVIDIA/SkillSpector",
+   "description": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills befo",
+   "stars": 20407,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "agent-security",
+    "agent-skills",
+    "agentic-ai",
+    "ai-security",
+    "claude-code",
+    "mcp",
+    "prompt-injection",
+    "security-scanner",
+    "security-tools",
+    "security-workflow"
+   ],
+   "html_url": "https://github.com/NVIDIA/SkillSpector"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "mrexodia/ida-pro-mcp",
+   "description": "AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP.",
+   "stars": 12976,
+   "license": "MIT",
+   "pushed_at": "2026-09-26",
+   "topics": [
+    "ai",
+    "aiagent",
+    "binary-analysis",
+    "ida-plugin",
+    "ida-pro",
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/mrexodia/ida-pro-mcp"
+  },
+  {
+   "kind": "skills",
+   "full_name": "SimoneAvogadro/android-reverse-engineering-skill",
+   "description": "Claude Code skill to support Android app's reverse engineering",
+   "stars": 8171,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-12",
+   "topics": [],
+   "html_url": "https://github.com/SimoneAvogadro/android-reverse-engineering-skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "rehan-remade/universal-modder",
+   "description": "Point Claude at any game. Skills, tools and the fal MCP that let Claude Code mod almost any PC game you own: recon, reverse engineering, fal-generated art/3D/audio, in-game testing, showcase videos.",
+   "stars": 8142,
+   "license": "MIT",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "age-of-empires",
+    "claude-code",
+    "claude-code-plugin",
+    "fal",
+    "game-assets",
+    "game-modding",
+    "mcp",
+    "modding",
+    "reverse-engineering",
+    "tmodloader"
+   ],
+   "html_url": "https://github.com/rehan-remade/universal-modder"
+  },
+  {
+   "kind": "skills",
+   "full_name": "trailofbits/skills",
+   "description": "Trail of Bits Claude Code skills for security research, vulnerability detection, and audit workflows",
+   "stars": 7609,
+   "license": "CC-BY-SA-4.0",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "agent-skills"
+   ],
+   "html_url": "https://github.com/trailofbits/skills"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "bethington/ghidra-mcp",
+   "description": "Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker ",
+   "stars": 5711,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "ai",
+    "binary-analysis",
+    "ghidra",
+    "ghidra-extension",
+    "java",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "python",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/bethington/ghidra-mcp"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "CreditTone/hooker",
+   "description": "🔥🔥 hooker is a Frida-based reverse engineering toolkit for Android. It offers a user-friendly CLI, universal scripts, auto hook generation, memory roaming to detect activities/services, one-click SOCK",
+   "stars": 5327,
+   "license": "",
+   "pushed_at": "2026-09-11",
+   "topics": [
+    "android",
+    "apk",
+    "boringssl",
+    "frida",
+    "justtrustme",
+    "mcp",
+    "reverse-engineering",
+    "sslunpinning",
+    "xposed"
+   ],
+   "html_url": "https://github.com/CreditTone/hooker"
+  },
+  {
+   "kind": "skills",
+   "full_name": "gadievron/raptor",
+   "description": "Raptor turns Claude Code into a general-purpose AI offensive/defensive security agent. By using Claude.md and creating rules, sub-agents, and skills, and orchestrating security tool usage, we configur",
+   "stars": 3913,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-17",
+   "topics": [],
+   "html_url": "https://github.com/gadievron/raptor"
+  },
+  {
+   "kind": "skills",
+   "full_name": "ljagiello/ctf-skills",
+   "description": "Agent skills for solving CTF challenges - web exploitation, binary pwn, crypto, reverse engineering, forensics, OSINT, and more",
+   "stars": 3467,
+   "license": "MIT",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "agent-skills",
+    "claude-code",
+    "claude-code-skills",
+    "codex",
+    "codex-cli",
+    "ctf",
+    "ctf-challenges",
+    "ctf-tools",
+    "gemini",
+    "gemini-cli"
+   ],
+   "html_url": "https://github.com/ljagiello/ctf-skills"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "metorial/metorial",
+   "description": "Connect any AI model to 1200+ integrations (MCP, CLI, API)",
+   "stars": 3367,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "agent",
+    "agentic-ai",
+    "agentic-workflow",
+    "container",
+    "docker",
+    "mcp",
+    "modelcontextprotocol",
+    "security"
+   ],
+   "html_url": "https://github.com/metorial/metorial"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "snyk/agent-scan",
+   "description": "Security scanner for AI agents, MCP servers and agent skills.",
+   "stars": 3142,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "agent",
+    "ai",
+    "mcp",
+    "modelcontextprotocol",
+    "security"
+   ],
+   "html_url": "https://github.com/snyk/agent-scan"
+  },
+  {
+   "kind": "skills",
+   "full_name": "P4nda0s/reverse-skills",
+   "description": "Reverse engineering skills for Claude Code | 逆向工程 Claude Code Skills 插件",
+   "stars": 2287,
+   "license": "",
+   "pushed_at": "2026-05-06",
+   "topics": [],
+   "html_url": "https://github.com/P4nda0s/reverse-skills"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "CYB3RMX/Qu1cksc0pe",
+   "description": "All-in-One malware analysis tool.",
+   "stars": 2084,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-09-18",
+   "topics": [
+    "all-in-one",
+    "apk",
+    "elf",
+    "exe",
+    "linux",
+    "malware",
+    "malware-analysis",
+    "mcp",
+    "mcp-server",
+    "osx"
+   ],
+   "html_url": "https://github.com/CYB3RMX/Qu1cksc0pe"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "vmoranv/jshookmcp",
+   "description": "A search-first, profile-aware reverse-engineering workspace for AI agents — 735 tools across 36 domains in one MCP server.",
+   "stars": 2054,
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-10-10",
+   "topics": [
+    "ai-agents",
+    "anti-detection",
+    "browser-automation",
+    "chrome-devtools-protocol",
+    "debugging",
+    "deobfuscation",
+    "frida",
+    "javascript",
+    "js-reverse",
+    "llm"
+   ],
+   "html_url": "https://github.com/vmoranv/jshookmcp"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "miscusi-peek/cheatengine-mcp-bridge",
+   "description": "Connect your favorite AI agents directly to Cheat Engine via MCP. Automate reverse engineering, pointer scanning, and memory analysis using natural language.",
+   "stars": 1659,
+   "license": "MIT",
+   "pushed_at": "2026-08-14",
+   "topics": [
+    "ai-agents",
+    "ai-tools",
+    "automation",
+    "cheat-engine",
+    "ctf-tools",
+    "debugger",
+    "debugging",
+    "game-research",
+    "game-security",
+    "lua"
+   ],
+   "html_url": "https://github.com/miscusi-peek/cheatengine-mcp-bridge"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "2akouwu/reverify",
+   "description": "Stop your AI from making things up — it proposes, deterministic tools decide, every claim checked against ground truth with evidence. Grounded facts and context survive resets. Reverse engineering is ",
+   "stars": 1302,
+   "license": "MIT",
+   "pushed_at": "2026-10-01",
+   "topics": [
+    "ai",
+    "ai-agents",
+    "ai-coding",
+    "anti-hallucination",
+    "binary-analysis",
+    "context-engineering",
+    "ctf",
+    "developer-tools",
+    "disassembler",
+    "grounding"
+   ],
+   "html_url": "https://github.com/2akouwu/reverify"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "LING71671/open-reverselab",
+   "description": "Open-source AI reverse-engineering agent platform and MCP server for Ghidra, Frida, x64dbg and Rizin — automated PE/APK/binary analysis, CTF and malware research, with 100+ MCP tools and a 194-article",
+   "stars": 1272,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "ai-agent",
+    "ai-reverse-engineering",
+    "android-reverse-engineering",
+    "binary-analysis",
+    "binary-reverse-engineering",
+    "claude-code",
+    "codex",
+    "ctf",
+    "frida",
+    "ghidra"
+   ],
+   "html_url": "https://github.com/LING71671/open-reverselab"
+  },
+  {
+   "kind": "skills",
+   "full_name": "Pantheon-Security/medusa",
+   "description": "AI-first security scanner. NEW in v2026.7: Claude Code compromise detection — vet .claude/ hooks, permissions & skills before you clone — plus an always-on AI attack-signature scanner and native Rust ",
+   "stars": 1002,
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-08-10",
+   "topics": [
+    "agent-security",
+    "ai-security",
+    "code-analysis",
+    "cve-detection",
+    "devsecops",
+    "llm-security",
+    "mcp",
+    "nextjs",
+    "open-source",
+    "python"
+   ],
+   "html_url": "https://github.com/Pantheon-Security/medusa"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "cyberkaida/reverse-engineering-assistant",
+   "description": "MCP server for reverse engineering tasks in Ghidra 👩‍💻",
+   "stars": 876,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-13",
+   "topics": [
+    "assistant",
+    "binaryninja",
+    "ghidra",
+    "llm",
+    "mcp",
+    "mcp-server",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/cyberkaida/reverse-engineering-assistant"
+  },
+  {
+   "kind": "skills",
+   "full_name": "gotempsh/temps",
+   "description": "AI-native open-source alternative to Vercel + Sentry + PostHog + Pingdom + Resend + E2B. 440+ CLI operations with drop-in skills for Claude Code, Codex & OpenCode — deployments, analytics, session rep",
+   "stars": 847,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "ai-agents",
+    "ai-gateway",
+    "analytics",
+    "ci-cd",
+    "claude-code",
+    "coolify-alternative",
+    "deployment-platform",
+    "devops",
+    "docker",
+    "error-tracking"
+   ],
+   "html_url": "https://github.com/gotempsh/temps"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "Kymo-MCP/mcpcan",
+   "description": "MCPCAN is a centralized management platform for MCP services. It deploys each MCP service using a container deployment method. The platform supports container monitoring and MCP service token verifica",
+   "stars": 728,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-04-03",
+   "topics": [
+    "ai",
+    "apitomcp",
+    "container",
+    "dify-synchronous",
+    "docker",
+    "helm",
+    "kubernetes",
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol"
+   ],
+   "html_url": "https://github.com/Kymo-MCP/mcpcan"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "0xK3vin/MegaMemory",
+   "description": "Persistent project knowledge graph for coding agents. MCP server with semantic search, in-process embeddings, and web explorer.",
+   "stars": 725,
+   "license": "MIT",
+   "pushed_at": "2026-05-03",
+   "topics": [
+    "agentic-coding",
+    "ai",
+    "ai-agents",
+    "claude-code",
+    "code-context",
+    "coding-agent",
+    "embeddings",
+    "knowledge-graph",
+    "llm",
+    "mcp"
+   ],
+   "html_url": "https://github.com/0xK3vin/MegaMemory"
+  },
+  {
+   "kind": "skills",
+   "full_name": "zhuyansen/awesome-claude-video-skills",
+   "description": "Open-source skills and toolkits that let Claude Code, Codex and other coding agents make video. 180 repos by type, each security-graded. English / 中文.",
+   "stars": 683,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "agent-skills",
+    "awesome-list",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "hyperframes",
+    "motion-graphics",
+    "opus-5-5",
+    "remotion",
+    "video"
+   ],
+   "html_url": "https://github.com/zhuyansen/awesome-claude-video-skills"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "zinja-coder/apktool-mcp-server",
+   "description": "A MCP Server for APK Tool (Part of Android Reverse Engineering MCP Suites)",
+   "stars": 672,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-07-02",
+   "topics": [
+    "ai",
+    "android",
+    "apktool",
+    "llm",
+    "mcp",
+    "mcp-server",
+    "mobile",
+    "reverse-engineering",
+    "vapt"
+   ],
+   "html_url": "https://github.com/zinja-coder/apktool-mcp-server"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "morluto/awesome-reverse-engineering",
+   "description": "Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols.",
+   "stars": 657,
+   "license": "CC0-1.0",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "awesome",
+    "awesome-list",
+    "binary-analysis",
+    "ctf",
+    "cybersecurity",
+    "debugging",
+    "decompiler",
+    "disassembler"
+   ],
+   "html_url": "https://github.com/morluto/awesome-reverse-engineering"
+  },
+  {
+   "kind": "skills",
+   "full_name": "7onez/cti-expert",
+   "description": "CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys requ",
+   "stars": 613,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-09-21",
+   "topics": [
+    "claude-code",
+    "claude-code-skill",
+    "cti",
+    "cyber-threat-intelligence",
+    "digital-forensics",
+    "investigation",
+    "mcp-server",
+    "osint",
+    "osint-tool",
+    "reconnaissance"
+   ],
+   "html_url": "https://github.com/7onez/cti-expert"
+  },
+  {
+   "kind": "skills",
+   "full_name": "LunarXuan/image-prompt-reverse",
+   "description": "High-fidelity AI image prompt reverse-engineering skill for Codex",
+   "stars": 580,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-09-06",
+   "topics": [
+    "codex",
+    "skill",
+    "skill-md",
+    "skills"
+   ],
+   "html_url": "https://github.com/LunarXuan/image-prompt-reverse"
+  },
+  {
+   "kind": "skills",
+   "full_name": "transilienceai/communitytools",
+   "description": "Open-source Claude Code skills, agents, and slash commands for AI-powered penetration testing, bug bounty hunting, and security research",
+   "stars": 575,
+   "license": "MIT",
+   "pushed_at": "2026-07-29",
+   "topics": [
+    "bounty-hunters",
+    "hackerone",
+    "pentest",
+    "pentest-tool",
+    "security",
+    "security-research",
+    "security-tools"
+   ],
+   "html_url": "https://github.com/transilienceai/communitytools"
+  },
+  {
+   "kind": "skills",
+   "full_name": "CreditTone/android-reverse-engineering-skill",
+   "description": "这是一套专为 Codex 适配的 Android 逆向分析 skill，支持在 Codex 会话中反编译 APK、XAPK、JAR、AAR，并结合 jadx、Fernflower/Vineflower 梳理   Manifest、包结构、网络层和调用链。它可辅助提取接口、URL、鉴权头、token 与签名逻辑，并提供 Frida、抓包、JNI/SO 分析前的静态侦察方法，适合接口分   析、安全研",
+   "stars": 549,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-05-07",
+   "topics": [
+    "android",
+    "claude-code",
+    "codex",
+    "frida",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/CreditTone/android-reverse-engineering-skill"
+  },
+  {
+   "kind": "skills",
+   "full_name": "codexstar69/bug-hunter",
+   "description": "Adversarial AI bug hunter with auto-fix skill for Claude Code, Cursor, Codex CLI, GitHub Copilot CLI, Kiro CLI, Opencode, Pi Coding Agent, and more. Multi-agent pipeline finds security vulnerabilities",
+   "stars": 524,
+   "license": "MIT",
+   "pushed_at": "2026-08-17",
+   "topics": [
+    "adversarial-ai",
+    "ai-code-review",
+    "auto-fix",
+    "bug-detection",
+    "claude",
+    "claude-code",
+    "code-quality",
+    "codex-cli",
+    "coding-agent",
+    "cursor"
+   ],
+   "html_url": "https://github.com/codexstar69/bug-hunter"
+  },
+  {
+   "kind": "skills",
+   "full_name": "Masriyan/Claude-Code-CyberSecurity-Skill",
+   "description": "22 production-quality Claude Code Skills for cybersecurity professionals , covering offensive security, defensive operations, reverse engineering, threat hunting, threat intelligence, purple team / ad",
+   "stars": 484,
+   "license": "MIT",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "claude-skills",
+    "claudecode"
+   ],
+   "html_url": "https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "ratel-ai/ratel",
+   "description": "Context engineering for AI agents. ~80% fewer tokens. Fix tool overload. Skills and memory with in-process BM25 and semantic retrieval. Progressive Disclosure. No vector DB.",
+   "stars": 478,
+   "license": "MIT",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "accuracy",
+    "agents",
+    "claude-skills",
+    "context",
+    "harness",
+    "llm",
+    "llm-routing",
+    "mcp",
+    "mcp-server",
+    "memory"
+   ],
+   "html_url": "https://github.com/ratel-ai/ratel"
+  },
+  {
+   "kind": "skills",
+   "full_name": "aiskillstore/marketplace",
+   "description": "Security-audited skills for Claude, Codex & Claude Code. One-click install, quality verified.",
+   "stars": 437,
+   "license": "",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "ai-skills",
+    "claude",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "codex-skills",
+    "skills"
+   ],
+   "html_url": "https://github.com/aiskillstore/marketplace"
+  },
+  {
+   "kind": "skills",
+   "full_name": "sssmmmwww/wxmini-security-audit",
+   "description": "微信小程序全自动安全审计 Skill，基于 Claude Code Agent Teams。7 Agent 协作，覆盖敏感信息、API接口、加密分析、漏洞分析四大维度。采用脚本+LLM双层架构，脚本保证覆盖率，LLM保证准确率。",
+   "stars": 408,
+   "license": "",
+   "pushed_at": "2026-04-03",
+   "topics": [],
+   "html_url": "https://github.com/sssmmmwww/wxmini-security-audit"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "bl4ckr0ss3/knife",
+   "description": "A terminal-first reverse engineering toolkit in Rust: PE/ELF/Mach-O analysis through CLI, TUI, and MCP. Installs as knife.",
+   "stars": 381,
+   "license": "MIT",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "binary-analysis",
+    "cli",
+    "disassembler",
+    "elf",
+    "macho",
+    "malware-analysis",
+    "pe",
+    "reverse-engineering",
+    "rust",
+    "security-tools"
+   ],
+   "html_url": "https://github.com/bl4ckr0ss3/knife"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "getagentseal/agentseal",
+   "description": "Security toolkit for AI agents. Scan your machine for dangerous skills and MCP configs, monitor for supply chain attacks, test prompt injection resistance, and audit live MCP servers for tool poisonin",
+   "stars": 377,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-06-11",
+   "topics": [
+    "agent-security",
+    "ai-agent",
+    "ai-agents",
+    "ai-security",
+    "cli",
+    "llm",
+    "llm-security",
+    "mcp",
+    "mcp-security",
+    "modelcontextprotocol"
+   ],
+   "html_url": "https://github.com/getagentseal/agentseal"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "mrphrazer/agentic-malware-analysis",
+   "description": "Agentic malware analysis environment with MCP-connected disassemblers, RE tooling, and structured workflows for Claude Code and Codex CLI.",
+   "stars": 316,
+   "license": "GPL-2.0",
+   "pushed_at": "2026-03-22",
+   "topics": [],
+   "html_url": "https://github.com/mrphrazer/agentic-malware-analysis"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "mrphrazer/binary-ninja-headless-mcp",
+   "description": "Headless Binary Ninja MCP server — giving AI agents deep reverse-engineering capabilities via 180 tools.",
+   "stars": 257,
+   "license": "GPL-2.0",
+   "pushed_at": "2026-09-19",
+   "topics": [],
+   "html_url": "https://github.com/mrphrazer/binary-ninja-headless-mcp"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "JameZUK/Arkana",
+   "description": "Arkana - Your entire malware analysis lab, behind one AI prompt. 250+ MCP tools for binary analysis with Claude Code or other MCP",
+   "stars": 248,
+   "license": "MIT",
+   "pushed_at": "2026-09-12",
+   "topics": [
+    "binary",
+    "cybersecurity-tools",
+    "malware-analysis",
+    "malware-analyzer",
+    "malware-research",
+    "mcp-server",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/JameZUK/Arkana"
+  },
+  {
+   "kind": "skills",
+   "full_name": "blader/schematic",
+   "description": "Claude Code / Codex skill: reverse engineer a product & technical spec from a git branch",
+   "stars": 246,
+   "license": "MIT",
+   "pushed_at": "2026-03-11",
+   "topics": [],
+   "html_url": "https://github.com/blader/schematic"
+  },
+  {
+   "kind": "skills",
+   "full_name": "miunasu/IDA-Skill",
+   "description": "使用skill让 AI Agent 像安全分析师一样分析恶意样本 | AI Agent skill for automated malware analysis using IDA Pro",
+   "stars": 237,
+   "license": "AGPL-3.0",
+   "pushed_at": "2026-08-21",
+   "topics": [
+    "ai-agent",
+    "binary-analysis",
+    "cybersecurity",
+    "ida-pro",
+    "idapython",
+    "malware-analysis",
+    "security-research",
+    "threat-intelligence"
+   ],
+   "html_url": "https://github.com/miunasu/IDA-Skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "JeanExtreme002/PyMemoryEditor",
+   "description": "A pure-Python library that lets you inspect, modify and search the memory of any running process in a few lines of Python :snake: .",
+   "stars": 225,
+   "license": "MIT",
+   "pushed_at": "2026-10-12",
+   "topics": [
+    "ai-tools",
+    "cheat-engine",
+    "library",
+    "linux",
+    "macos",
+    "mcp",
+    "memory",
+    "memory-scanner",
+    "process",
+    "python"
+   ],
+   "html_url": "https://github.com/JeanExtreme002/PyMemoryEditor"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "sjkim1127/Reversecore_MCP",
+   "description": "A security-first MCP server that empowers AI agents to perform automated reverse engineering, malware analysis, forensics, vulnerability research, and SAST — powered by Radare2, YARA, LIEF, Capstone, ",
+   "stars": 211,
+   "license": "MIT",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "mcp",
+    "mcp-security",
+    "mcp-server",
+    "radare2",
+    "reverse-engineering",
+    "sast",
+    "security"
+   ],
+   "html_url": "https://github.com/sjkim1127/Reversecore_MCP"
+  },
+  {
+   "kind": "skills",
+   "full_name": "CSS-Electronics/can-bus-reverse-engineering-skills",
+   "description": "Claude Code skills for reverse-engineering CAN bus signals into DBC files using the CANsub CAN bus interface",
+   "stars": 198,
+   "license": "MIT",
+   "pushed_at": "2026-10-10",
+   "topics": [],
+   "html_url": "https://github.com/CSS-Electronics/can-bus-reverse-engineering-skills"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "index-login/MobileRE-Skill",
+   "description": "AI Agent 驱动的移动端逆向技能集：Frida hook、一键脱壳、反检测绕过、内存 DEX dump、Ghidra MCP 符号/结构恢复。AI-agent skill system for mobile reverse engineering.",
+   "stars": 194,
+   "license": "MIT",
+   "pushed_at": "2026-10-10",
+   "topics": [
+    "agent-skills",
+    "ai-agent",
+    "android-security",
+    "anti-debug",
+    "dex",
+    "dynamic-instrumentation",
+    "frida",
+    "frida-scripts",
+    "frida-skills",
+    "ghidra"
+   ],
+   "html_url": "https://github.com/index-login/MobileRE-Skill"
+  },
+  {
+   "kind": "skills",
+   "full_name": "vgrichina/re-skill",
+   "description": "Claude Code skill for reverse engineering retro games — disassemble, annotate, extract assets, web port",
+   "stars": 171,
+   "license": "MIT",
+   "pushed_at": "2026-03-05",
+   "topics": [],
+   "html_url": "https://github.com/vgrichina/re-skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "ngwg/ceasta",
+   "description": "disassembler, decompiler and debugger in one, with a built-in mcp server: point an ai at a binary and it can debug it, not just read it. ida-style listing, pseudocode (f5), x64dbg-style debugger (wind",
+   "stars": 170,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-09-26",
+   "topics": [
+    "capstone",
+    "capstone-project",
+    "cpp",
+    "debugger",
+    "decompiler",
+    "disassembler",
+    "elf",
+    "imgui",
+    "lua",
+    "macos"
+   ],
+   "html_url": "https://github.com/ngwg/ceasta"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "ricardoquesada/regenerator2000",
+   "description": "An interactive disassembler for the CPU 6502, focused on Commodore 8-bit computers. Features a TUI with modern features like x-ref, undo/redo, flow arrows, keyboard-driven, MCP server for auto analysi",
+   "stars": 164,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-08-25",
+   "topics": [
+    "6502",
+    "6502-disassembly",
+    "commodore-64",
+    "commodore64",
+    "disassembler",
+    "mcp-server"
+   ],
+   "html_url": "https://github.com/ricardoquesada/regenerator2000"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "Dicklesworthstone/ultimate_mcp_server",
+   "description": "Comprehensive MCP server exposing dozens of capabilities to AI agents: multi-provider LLM delegation, browser automation, document processing, vector ops, and cognitive memory systems",
+   "stars": 161,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-14",
+   "topics": [
+    "agent",
+    "llm",
+    "mcp",
+    "mcp-server"
+   ],
+   "html_url": "https://github.com/Dicklesworthstone/ultimate_mcp_server"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "juspay/neurolink",
+   "description": "The pipe layer of an AI nervous system — one interface connecting provider neurons to your application, across three inference types: generate, stream, and a calibrated decide (via TypeSafe Jev). MCP-",
+   "stars": 157,
+   "license": "MIT",
+   "pushed_at": "2026-10-17",
+   "topics": [
+    "agents",
+    "ai",
+    "ai-sdk",
+    "anthropic",
+    "automation",
+    "decision-model",
+    "developer-tools",
+    "jev",
+    "llm",
+    "local-first"
+   ],
+   "html_url": "https://github.com/juspay/neurolink"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "1-3-7/disrobe",
+   "description": "Static decompiler, deobfuscator, and unpacker for reverse engineering and malware analysis: Python decompiler (3.8-3.15), PyInstaller extractor, PyArmor unpacker, JavaScript deobfuscator (obfuscator.i",
+   "stars": 153,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-15",
+   "topics": [
+    "android-reverse-engineering",
+    "apk-decompiler",
+    "ctf-tools",
+    "decompiler",
+    "deobfuscation",
+    "deobfuscator",
+    "dotnet",
+    "javascript-deobfuscator",
+    "malware-analysis",
+    "mcp-server"
+   ],
+   "html_url": "https://github.com/1-3-7/disrobe"
+  },
+  {
+   "kind": "skills",
+   "full_name": "alex-on-ai/WebReaper",
+   "description": "AI-native web scraper. Single binary with a bundled Claude Code skill. MIT-licensed alternative to Firecrawl.",
+   "stars": 151,
+   "license": "MIT",
+   "pushed_at": "2026-10-04",
+   "topics": [
+    "ai-agents-automation",
+    "claude-code",
+    "crawler",
+    "dotnet",
+    "firecrawl-alternative",
+    "llm",
+    "markdown",
+    "mcp",
+    "parser",
+    "parsing"
+   ],
+   "html_url": "https://github.com/alex-on-ai/WebReaper"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "makalin/SecureMCP",
+   "description": "SecureMCP is a security auditing tool designed to detect vulnerabilities and misconfigurations in applications using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction). I",
+   "stars": 140,
+   "license": "MIT",
+   "pushed_at": "2025-06-07",
+   "topics": [
+    "ai-security",
+    "cli-tool",
+    "cli-tools",
+    "golang",
+    "llm-security",
+    "mcp",
+    "oauth",
+    "prompt-injection",
+    "security-scanner"
+   ],
+   "html_url": "https://github.com/makalin/SecureMCP"
+  },
+  {
+   "kind": "skills",
+   "full_name": "yanliudesign/product-teardown-skill",
+   "description": "Principal-PM-level product-teardown skill — reverse-engineer any product as a system and render a bilingual (EN + ZH) HTML report with a product-screenshot gallery.",
+   "stars": 130,
+   "license": "",
+   "pushed_at": "2026-07-23",
+   "topics": [
+    "ai-agent",
+    "bilingual",
+    "claude-code",
+    "claude-skill",
+    "codex",
+    "html-report",
+    "opencode",
+    "product-management",
+    "product-teardown",
+    "prompt-engineering"
+   ],
+   "html_url": "https://github.com/yanliudesign/product-teardown-skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "REMnux/remnux-mcp-server",
+   "description": "MCP server for using the REMnux malware analysis toolkit via AI assistants",
+   "stars": 128,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-16",
+   "topics": [],
+   "html_url": "https://github.com/REMnux/remnux-mcp-server"
+  },
+  {
+   "kind": "skills",
+   "full_name": "incogbyte/android-reverse-engineering-claude-skill",
+   "description": "Claude Code skill that automates Android application reverse engineering",
+   "stars": 126,
+   "license": "Unlicense",
+   "pushed_at": "2026-06-20",
+   "topics": [
+    "ai-tools",
+    "android",
+    "claude-skills",
+    "pentest",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/incogbyte/android-reverse-engineering-claude-skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "cycraft-corp/BinaryAnalysisMCPs",
+   "description": "Binary analysis MCPs collections ",
+   "stars": 117,
+   "license": "MIT",
+   "pushed_at": "2025-08-26",
+   "topics": [],
+   "html_url": "https://github.com/cycraft-corp/BinaryAnalysisMCPs"
+  },
+  {
+   "kind": "skills",
+   "full_name": "yasminefolo/reverse-engineering-is-over",
+   "description": "LLMs have ended reverse engineering as a high-barrier skill. Case study: reconstructing 6/7 custom HTTP signing parameters of Douyin (TikTok CN) v38.1.0 native library in 30 days using Claude Opus. 大型",
+   "stars": 110,
+   "license": "",
+   "pushed_at": "2026-05-25",
+   "topics": [
+    "ai-assisted",
+    "android-security",
+    "bytecode-vm",
+    "cryptography",
+    "frida",
+    "llm",
+    "mobile-security",
+    "ollvm",
+    "reverse-engineering",
+    "security-research"
+   ],
+   "html_url": "https://github.com/yasminefolo/reverse-engineering-is-over"
+  },
+  {
+   "kind": "skills",
+   "full_name": "incogbyte/iOS-reverse-engineering-claude-skill",
+   "description": "Claude Code skill that enables Claude to extract, analyze, reverse engineer iOS apps",
+   "stars": 107,
+   "license": "Unlicense",
+   "pushed_at": "2026-07-01",
+   "topics": [
+    "ai-agents",
+    "claude",
+    "ios-app",
+    "reverse-engineering",
+    "security"
+   ],
+   "html_url": "https://github.com/incogbyte/iOS-reverse-engineering-claude-skill"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "fdrechsler/mcp-server-idapro",
+   "description": "A Model Context Protocol (MCP) server that enables AI assistants to interact with IDA Pro for reverse engineering and binary analysis tasks.",
+   "stars": 101,
+   "license": "MIT",
+   "pushed_at": "2025-03-26",
+   "topics": [
+    "ai",
+    "aiagent",
+    "binary-analysis",
+    "dissaseembly",
+    "ida-plugin",
+    "idapython",
+    "mcp-server",
+    "reverse-engineering"
+   ],
+   "html_url": "https://github.com/fdrechsler/mcp-server-idapro"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "highflame-ai/ramparts",
+   "description": "MCP & SKILL scanner that scans any mcp server or skills for indirect attack vectors and security or configuration vulnerabilities. Aligned with OWASP SKILL Top 10 and OWASP MCP Top 10 threats & vulner",
+   "stars": 98,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-08",
+   "topics": [
+    "agent",
+    "ai",
+    "llm",
+    "mcp",
+    "mcpscan",
+    "modelcontextprotocol",
+    "security",
+    "skills"
+   ],
+   "html_url": "https://github.com/highflame-ai/ramparts"
+  },
+  {
+   "kind": "skills",
+   "full_name": "2389-research/claude-plugins",
+   "description": "28 plugins and MCP servers for Claude Code — TDD, multi-agent orchestration, iterative refinement, binary RE, structured decisions. Install any skill in one command.",
+   "stars": 97,
+   "license": "MIT",
+   "pushed_at": "2026-10-16",
+   "topics": [
+    "agentic",
+    "ai-agents",
+    "ai-coding",
+    "anthropic",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-code-plugins",
+    "claude-code-skills",
+    "developer-tools"
+   ],
+   "html_url": "https://github.com/2389-research/claude-plugins"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "dflatline/HopperPyMCP",
+   "description": "A Python-Based MCP Server for Hopper Disassembler",
+   "stars": 85,
+   "license": "MIT",
+   "pushed_at": "2025-09-04",
+   "topics": [],
+   "html_url": "https://github.com/dflatline/HopperPyMCP"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "smadi0x86/MDB-MCP",
+   "description": "Multi Debugger MCP server that enables LLMs to interact with GDB and LLDB for binary debugging and analysis.",
+   "stars": 74,
+   "license": "GPL-3.0",
+   "pushed_at": "2026-10-07",
+   "topics": [
+    "debugging",
+    "gdb",
+    "mcp",
+    "mcp-server"
+   ],
+   "html_url": "https://github.com/smadi0x86/MDB-MCP"
+  },
+  {
+   "kind": "skills",
+   "full_name": "bug-ops/zeph",
+   "description": "A memory-first AI agent that remembers why decisions were made — not just the last message. Runs local (Ollama), cloud (Claude · OpenAI · Gemini), or decentralized TEE. Graph memory, self-learning ski",
+   "stars": 65,
+   "license": "MIT",
+   "pushed_at": "2026-10-06",
+   "topics": [
+    "a2a",
+    "acp",
+    "ai-agent",
+    "claude",
+    "cli",
+    "gemini",
+    "graph-memory",
+    "llm",
+    "local-llm",
+    "mcp"
+   ],
+   "html_url": "https://github.com/bug-ops/zeph"
+  },
+  {
+   "kind": "skills",
+   "full_name": "LunarXuan/video-prompt-reverse",
+   "description": "High-fidelity AI video prompt reverse-engineering skill for Codex",
+   "stars": 58,
+   "license": "",
+   "pushed_at": "2026-09-04",
+   "topics": [
+    "codex",
+    "skill",
+    "skill-md",
+    "skills"
+   ],
+   "html_url": "https://github.com/LunarXuan/video-prompt-reverse"
+  },
+  {
+   "kind": "skills",
+   "full_name": "zhengzhentao86/reverse-video-prompt",
+   "description": "Codex skill for reverse-engineering and iterating AI video prompts from reference videos.",
+   "stars": 56,
+   "license": "MIT",
+   "pushed_at": "2026-07-17",
+   "topics": [
+    "ai-video",
+    "codex-skill",
+    "tiktok-shop",
+    "video-prompt"
+   ],
+   "html_url": "https://github.com/zhengzhentao86/reverse-video-prompt"
+  },
+  {
+   "kind": "mcp",
+   "full_name": "acuvity/minibridge",
+   "description": "Make your MCP servers secure and production ready",
+   "stars": 55,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-08-19",
+   "topics": [
+    "acuvity",
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "mtls",
+    "security"
+   ],
+   "html_url": "https://github.com/acuvity/minibridge"
+  },
+  {
+   "kind": "skills",
+   "full_name": "gl0bal01/malware-analysis-claude-skills",
+   "description": "Complete Claude skills toolkit for professional malware analysis. 5 specialized skills covering triage, dynamic analysis, detection engineering, and reporting. Works with   REMnux/FlareVM offline envi",
+   "stars": 52,
+   "license": "MIT",
+   "pushed_at": "2026-09-05",
+   "topics": [
+    "blue-team",
+    "claude-ai",
+    "claude-skills",
+    "cybersecurity",
+    "flarevm",
+    "incident-response",
+    "malware-analysis",
+    "malware-detection",
+    "malware-research",
+    "malware-triage"
+   ],
+   "html_url": "https://github.com/gl0bal01/malware-analysis-claude-skills"
+  },
+  {
+   "kind": "skills",
+   "full_name": "firstrui/codex-reverse-skills",
+   "description": "Open-source Codex skills for complex Web/JS reverse engineering workflows and case-based routing.",
+   "stars": 45,
+   "license": "MIT",
+   "pushed_at": "2026-03-26",
+   "topics": [],
+   "html_url": "https://github.com/firstrui/codex-reverse-skills"
+  },
+  {
+   "kind": "skills",
+   "full_name": "Crain99/cocos-reverse-engineering-skill",
+   "description": "Claude Code plugin — reverse engineer Cocos Creator 2.3.x/2.4.x/3.x games",
+   "stars": 44,
+   "license": "MIT",
+   "pushed_at": "2026-04-22",
+   "topics": [],
+   "html_url": "https://github.com/Crain99/cocos-reverse-engineering-skill"
+  },
+  {
+   "kind": "skills",
+   "full_name": "enkryptai/skill-sentinel",
+   "description": "A security scanner for Agent Skill packages. Skill Sentinel uses multi-agent AI analysis to detect prompt injection, data exfiltration, command injection, malware, and other threats hiding in skill pa",
+   "stars": 43,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-09-19",
+   "topics": [],
+   "html_url": "https://github.com/enkryptai/skill-sentinel"
+  },
+  {
+   "kind": "skills",
+   "full_name": "noahneancy-byte/product-architecture-reverse-engineering",
+   "description": "Evidence-driven Codex skill for reverse-engineering product journeys, panorama architecture, and Agent contracts.",
+   "stars": 42,
+   "license": "",
+   "pushed_at": "2026-08-16",
+   "topics": [],
+   "html_url": "https://github.com/noahneancy-byte/product-architecture-reverse-engineering"
+  },
+  {
+   "kind": "skills",
+   "full_name": "meirm/reverse-engineering-skill",
+   "description": "Claude skill for reverse engineering",
+   "stars": 40,
+   "license": "MIT",
+   "pushed_at": "2026-10-02",
+   "topics": [],
+   "html_url": "https://github.com/meirm/reverse-engineering-skill"
+  },
+  {
+   "kind": "skills",
+   "full_name": "hkmodd/ps2-recomp-Agent-SKILL",
+   "description": "Transform your AI Agent into a PlayStation 2 Reverse Engineering God. An autonomous Claude Code skill packing the MIPS R5900 ISA, topological multimodal vision, and the complete PS2Recomp knowledge.",
+   "stars": 37,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-07-23",
+   "topics": [
+    "agent",
+    "antigravity",
+    "autonomous-agent",
+    "claude-code",
+    "code",
+    "cursor",
+    "ps2",
+    "ps2-docs",
+    "ps2recomp",
+    "skills"
+   ],
+   "html_url": "https://github.com/hkmodd/ps2-recomp-Agent-SKILL"
+  },
+  {
+   "kind": "skills",
+   "full_name": "scriptscrypt/animation-reverse-engineering",
+   "description": "Claude Code skill: reverse-engineer any motion reference into production animation code via frame-level dissection",
+   "stars": 33,
+   "license": "",
+   "pushed_at": "2026-07-31",
+   "topics": [],
+   "html_url": "https://github.com/scriptscrypt/animation-reverse-engineering"
+  }
+ ]
+}
