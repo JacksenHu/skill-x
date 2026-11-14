@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Security research, Red Team, Blue Team DFIR, and Reverse Engineering skills for all AI agents (Agent Skills open spec).",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "skillhub-core",
       "source": "./",
-      "description": "Core security & reverse-engineering skill library (110 skills across Red Team, Blue Team DFIR, Malware & Binary RE).",
+      "description": "Core skill library (110 skills).",
       "skills": [
         "./skills/asm-analysis",
         "./skills/binary-reverse-engineering",
@@ -128,7 +128,7 @@
     {
       "name": "skillhub-packs",
       "source": "./",
-      "description": "Expert packs: persona-driven multi-skill & MCP orchestration meta-skills (12 packs).",
+      "description": "Expert packs (14 persona-driven squads).",
       "skills": [
         "./skills/pack-abyss-deep-reverse",
         "./skills/pack-aegis-blueteam",
@@ -138,7 +138,9 @@
         "./skills/pack-ctf",
         "./skills/pack-game-security",
         "./skills/pack-phantom-firmware",
+        "./skills/pack-red-adversary",
         "./skills/pack-rift-pentest",
+        "./skills/pack-sentinel-secops",
         "./skills/pack-threat-intel",
         "./skills/pack-trace-malware",
         "./skills/pack-webcrawler"

@@ -7,10 +7,11 @@
 
 - 规模基线(2026-11-15 构建实测):
   - **本站核心技能**:110 个(`skills/*/SKILL.md`)
-  - **专家团(Expert Packs)**:12 个(含新增蓝队「苍盾 Aegis」与移动/固件逆向「幽影 Phantom」,0 降级)
+  - **专家团(Expert Packs)**:14 个(新增「赤刃 Red Adversary」与「天盾 Sentinel」,全部 14 团均已跨全站五大资源[本站技能/社区技能/MCP/工具商店/知识库]全量升级,0 降级)
   - **社区精选套件**:`external.json` 登记 35 个套件(过审上线 31 个套件,精选技能 1,850+ 个,100% 中文双语与多分支套件导图覆盖)
   - **MCP 服务与插件**:`mcp-registry.json` 共 125 个过审条目(108 MCP + 17 插件,100% 补齐 `tools` / `useCases` / `tags`)
   - **安全工具商店**:`tools-store/api-import-payload.json` 共 322 个工具 / 11 大分类(涵盖 GitHub / GitLab / Codeberg / Gitee 四大代码托管平台,全量独立详情页 + 五分支 SVG 导图)
+  - **安全知识库导航**:`kb-registry.json` + `/kb.html` 收录蒸馏 20 个国内外红队/蓝队/逆向破解/红蓝攻防比赛(AWD/AWDP/护网/CTF)知识库
   - **整站产物**:2,505 个 HTML 页 + 469 个独立 SVG 思维导图;CSP 内联 `style=` = 0、内联 `<script>` = 0、死链/断图 = 0、全站导航 100% 含 `/tools.html`。
 - 校验全绿:`validate.py`(122 skill + 3 注册表 0 失败)、`audit_skill.py --check`、`pack_ingest.py --check`、`sync_api_registry.py --check`、`verify_dl_repack.py` 全部 exit 0。
 

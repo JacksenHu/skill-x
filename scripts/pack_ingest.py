@@ -97,7 +97,7 @@ def validate_external(pack: dict, index: dict) -> list:
     if not pack.get("members"):
         errs.append("members 不能为空")
     for m in pack.get("members") or []:
-        if m.get("type") not in {"own-skill", "ext-skill", "mcp", "cli", "api"}:
+        if m.get("type") not in {"own-skill", "ext-skill", "mcp", "tool", "kb", "cli", "api"}:
             errs.append(f"成员类型非法: {m.get('type')} ({m.get('ref')})")
         if not m.get("ref"):
             errs.append("成员缺 ref")

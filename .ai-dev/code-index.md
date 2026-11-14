@@ -190,3 +190,7 @@ skills/
 - `skills/pack-phantom-firmware/SKILL.md` — 移动端 APK/JNI 与嵌入式固件逆向专家团编排剧本(幽影 Phantom)
 - `showcase/assets/avatars/aegis-blueteam.svg` — 苍盾专家团几何徽记 SVG
 - `showcase/assets/avatars/phantom-firmware.svg` — 幽影专家团几何徽记 SVG
+- `kb-registry.json` — 全网/外网红队、蓝队、逆向破解与红蓝比赛知识库注册表
+- `scripts/render_kb.py` — 安全知识库导航与蒸馏详情页静态生成器
+- `skills/pack-red-adversary/SKILL.md` — 现代红队 C2 与 AD 域攻防专家团编排剧本(赤刃 Red Adversary)
+- `skills/pack-sentinel-secops/SKILL.md` — 蓝队安全运营与云原生检测专家团编排剧本(天盾 Sentinel)

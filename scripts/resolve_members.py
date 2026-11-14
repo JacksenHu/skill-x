@@ -28,7 +28,7 @@ EXTERNAL = ROOT / "external.json"
 CURATION = ROOT / "showcase" / "curation.json"
 MCP_REGISTRY = ROOT / "mcp-registry.json"
 
-MEMBER_TYPES = {"own-skill", "ext-skill", "mcp", "cli", "api"}
+MEMBER_TYPES = {"own-skill", "ext-skill", "mcp", "tool", "kb", "cli", "api"}
 PACK_OWN_REPO = "JacksenHu/skill-x"
 
 
@@ -138,7 +138,51 @@ def load_index(root: Path = ROOT) -> dict:
             "riskLevel": cur.get("riskLevel", "medium"),
             "installPath": f"/v0/servers/{name}/install",
         }
-    return {"own": own, "ext": ext, "mcp": mcp}
+    tool, kb = {}, {}
+    tool_cat_css = {
+        "recon": "data", "vuln": "pentest", "lab": "dev-workflow",
+        "tunnel": "malware", "defense": "forensics", "intel": "reverse-engineering",
+    }
+    tp = _read_json(root / "tools-store" / "api-import-payload.json", {"tools": []})
+    for t in tp.get("tools", []):
+        slug = t.get("slug")
+        if not slug:
+            continue
+        cid = t.get("category_id", "pentest")
+        tool[slug] = {
+            "name": slug,
+            "title": t.get("name_zh") or t.get("name") or slug,
+            "description-zh": t.get("summary") or t.get("description") or "",
+            "description": t.get("description") or t.get("summary") or "",
+            "category": tool_cat_css.get(cid, cid),
+            "page": f"/tools/{slug}.html",
+            "install": (t.get("deploy") or {}).get("command", ""),
+            "docsUrl": t.get("docs_url", ""),
+        }
+    kb_cat_css = {
+        "red-team": "pentest",
+        "blue-team": "forensics",
+        "reverse-engineering": "reverse-engineering",
+        "competition": "malware",
+    }
+    kb_doc = _read_json(root / "kb-registry.json", {"entries": []})
+    for e in kb_doc.get("entries", []):
+        slug = e.get("slug")
+        if not slug:
+            continue
+        cid = e.get("category", "red-team")
+        kb[slug] = {
+            "name": slug,
+            "title": e.get("title") or slug,
+            "description-zh": e.get("summary") or "",
+            "description": e.get("summary") or "",
+            "category": kb_cat_css.get(cid, "pentest"),
+            "page": f"/kb/{slug}.html",
+            "install": e.get("gitmcp_url") or e.get("url") or "",
+            "url": e.get("url", ""),
+            "gitmcpUrl": e.get("gitmcp_url", ""),
+        }
+    return {"own": own, "ext": ext, "mcp": mcp, "tool": tool, "kb": kb}
 
 
 def resolve_member(member: dict, index: dict) -> dict:
@@ -157,6 +201,10 @@ def resolve_member(member: dict, index: dict) -> dict:
         d = index["ext"].get(ref)
     elif mtype == "mcp":
         d = index["mcp"].get(ref)
+    elif mtype == "tool":
+        d = index["tool"].get(ref)
+    elif mtype == "kb":
+        d = index["kb"].get(ref)
     else:  # cli / api:第一期仅支持内联声明
         if member.get("name") and member.get("install"):
             out.update({

@@ -1,0 +1,12 @@
+root: 赤刃 · 现代红队 C2 与 AD 域攻防专家团
+children:
+  - label: 协同技能与 MCP
+    children:
+      - label: pentest-methodology
+      - label: eni-edr-bypass
+      - label: verification-run-hygiene
+  - label: 工具与知识库
+    children:
+      - label: 工具商店实战联动
+      - label: 国内外知识库支撑
+      - label: 可复现验证闭环

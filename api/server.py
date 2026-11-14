@@ -573,8 +573,9 @@ def pack_install_md(p) -> str:
          "", "## 专家团", "",
          f"- 角色:{persona.get('role', '')}",
          f"- 简介:{p.get('summary', '')}",
-         "- 成员:{n} 个(本站 {own} / 收录 {ext} / MCP {mcp})".format(
-             n=len(members), own=counts.get("own-skill", 0), ext=counts.get("ext-skill", 0), mcp=counts.get("mcp", 0)),
+         "- 成员:{n} 个(本站技能 {own} / 社区技能 {ext} / MCP {mcp} / 工具 {tool} / 知识库 {kb})".format(
+             n=len(members), own=counts.get("own-skill", 0), ext=counts.get("ext-skill", 0),
+             mcp=counts.get("mcp", 0), tool=counts.get("tool", 0), kb=counts.get("kb", 0)),
          ]
     if p.get("degraded"):
         L.append(f"- 注意:成员暂不可用({', '.join(p.get('missingMembers') or [])}),安装时跳过并说明")

@@ -1702,6 +1702,8 @@ MEMBER_TYPE_LABEL = {
     "own-skill": ("本站收录", "Skill X", "kind-own"),
     "ext-skill": ("社区精选", "Curated", "kind-ext"),
     "mcp": ("MCP 服务", "MCP server", "kind-mcp"),
+    "tool": ("安全工具", "Security Tool", "kind-mcp"),
+    "kb": ("知识库", "Knowledge Base", "kind-auth"),
     "cli": ("CLI 工具", "CLI tool", "kind-preview"),
     "api": ("远程 API", "Remote API", "kind-preview"),
 }
@@ -1828,7 +1830,7 @@ def render_packs(packs):
     body = cards if cards else ('<p class="hint-dim" data-zh="专家团正在收录中。" data-en="Expert packs are being curated.">专家团正在收录中。</p>')
     inner = f'''
 <h2 data-zh="专家团" data-en="Expert Packs">专家团 <span class="n">{len(packs)} 个 · 人设 + 编排剧本 + 一键安装</span></h2>
-<p class="hint-dim" data-zh="专家团 = 带完整人设的编排层:把本站技能库、社区精选与 MCP 服务按场景组队,配一份可直接执行的协作剧本。支持本站与收录两种来源;安装走安装契约文档,Agent 读文档即会安装,第三方应用也可直接调 API。" data-en="An expert pack is a persona-driven orchestration layer: Skill X library, curated skills and MCP servers grouped by scenario, with an executable collaboration script. Skill X and curated packs are both supported; installs follow the install contract doc, and third-party apps can call the API directly.">专家团 = 带完整人设的编排层:把本站技能库、社区精选与 MCP 服务按场景组队,配一份可直接执行的协作剧本。支持本站与收录两种来源;安装走安装契约文档,Agent 读文档即会安装,第三方应用也可直接调 API。</p>
+<p class="hint-dim" data-zh="专家团 = 带完整人设的编排层:把本站技能库、社区精选、MCP 服务、安全工具与知识库按场景组队,配一份可直接执行的协作剧本。支持本站与收录两种来源;安装走安装契约文档,Agent 读文档即会安装,第三方应用也可直接调 API。" data-en="An expert pack is a persona-driven orchestration layer: Skill X skills, curated skills, MCP servers, security tools and knowledge bases grouped by scenario, with an executable collaboration script. Skill X and curated packs are both supported; installs follow the install contract doc, and third-party apps can call the API directly.">专家团 = 带完整人设的编排层:把本站技能库、社区精选与 MCP 服务按场景组队,配一份可直接执行的协作剧本。支持本站与收录两种来源;安装走安装契约文档,Agent 读文档即会安装,第三方应用也可直接调 API。</p>
 <div class="search"><input id="q" type="search" data-zh="按名称或关键词筛选专家团…" data-en="Filter expert packs…" data-attr="placeholder" placeholder="按名称或关键词筛选专家团…"></div>
 {chips_html()}
 <div class="grid grid-mt">{body}</div>
@@ -1861,6 +1863,12 @@ def render_pack_detail(p):
             cmd_block = (f'<p class="hint-dim" data-zh="接入描述:GET {path}(含客户端配置片段与密钥声明)" '
                          f'data-en="Install descriptor: GET {path}">接入描述:<code class="inl">GET {path}</code>(含客户端配置片段与密钥声明)</p>')
             copy_btn = ""
+        elif m.get("type") == "kb" and cmd:
+            lbl_zh = "复制 GitMCP 上下文" if "gitmcp.io" in cmd else "复制知识库地址"
+            lbl_en = "Copy GitMCP URL" if "gitmcp.io" in cmd else "Copy KB URL"
+            cmd_block = f'<div class="cmd">{esc(cmd)}</div>'
+            copy_btn = (f'<button class="chip on copy-btn" data-copy="{esc(cmd)}" data-skill="kb:{esc(m.get("ref", ""))}" '
+                        f'data-zh="{lbl_zh}" data-en="{lbl_en}">{lbl_zh}</button>')
         elif cmd:
             cmd_block = f'<div class="cmd">{esc(cmd)}</div>'
             copy_btn = (f'<button class="chip on copy-btn" data-copy="{esc(cmd)}" data-skill="{esc(m.get("name", m.get("ref", "")))}" '

@@ -9,7 +9,7 @@
   - **社区精选套件**：31 个过审开源套件（精选 1,850+ 个安全与逆向技能，100% 中文双语与多分支结构导图）
   - **MCP 服务与插件**：125 个过审条目（108 个 MCP Server + 17 个 IDE/逆向插件，含完整工具列表与接入配置描述符）
   - **安全工具商店**：322 个开源工具，覆盖 11 大领域（逆向与破解工程 / 红队攻防与后渗透 / 蓝队取证与狩猎 / 网络与工程防御 / 侦察测绘 / 漏洞扫描 / 蜜罐与防守 / 威胁情报 / 内网与隧道 / 靶场实验 / 双机内存与映像隐藏）
-  - **专家团（Expert Packs）**：12 个带人设的多技能 + MCP 编排团队（红队裂空、逆向深潜、脱壳密枢、蓝队苍盾、移动固件幽影、样本溯源等）
+  - **专家团（Expert Packs）**：14 个带人设的跨全站资源（技能 + MCP + 工具 + 知识库）编排团队（红队裂空、逆向深潜、脱壳密枢、蓝队苍盾、移动固件幽影、样本溯源等）
 
 ## 快速安装
 
@@ -31,7 +31,7 @@ npx skills add JacksenHu/skill-x --skill pack-phantom-firmware
 ## 目录结构
 
 ```text
-skills/<skill-name>/     # 本站 110 个核心技能 + 12 个专家团 meta-skill(含可选纯标准库 scripts/)
+skills/<skill-name>/     # 本站 110 个核心技能 + 14 个专家团 meta-skill(含可选纯标准库 scripts/)
 tools-store/             # 安全工具商店数据源(322 工具 / 11 分类) + Docker Compose 模板 + 4 个自研 stdio MCP
 showcase/                # 零依赖静态站构建器(build_index.py / svg_map.py / apidocs.py / i18n-*.json / mindmaps/)
 api/                     # 零依赖后端(server.py: 统计、多实体智能推荐、/dl 多平台代理重打包、/v0 MCP & Packs 注册表)
